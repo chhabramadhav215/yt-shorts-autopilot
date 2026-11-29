@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-11-29T14:36:54.733Z",
+  "lastUpdated": "2026-11-29T16:19:41.860Z",
   "publishedTopics": [
     {
       "hash": "db622f8691f867816be2fce231dce821",
@@ -817,6 +817,22 @@
       "headline": "Explained: Which Asian Team Last Won a Test Match in New 🚨",
       "url": "https://youtube.com/shorts/BJH2sBbJk6E",
       "publishedAt": "2026-11-29T14:36:54.733Z"
+    },
+    {
+      "hash": "cf40cdcaf3089ca90336953919d770fe",
+      "slot": "slot5",
+      "title": "'It Hurts' Suryakumar Yadav Opens up on India 🏏🔥",
+      "headline": "'It Hurts' Suryakumar Yadav Opens up on India",
+      "url": "",
+      "publishedAt": "2026-11-29T16:19:39.910Z"
+    },
+    {
+      "hash": "e4559421e7948dac37029e8371a12ed9",
+      "slot": "slot5",
+      "title": "'It Hurts' Suryakumar Yadav Opens up on India 🏏🔥",
+      "headline": "'It Hurts' Suryakumar Yadav Opens up on India 🏏🔥",
+      "url": "https://youtube.com/shorts/6EGwwxo1hZ8",
+      "publishedAt": "2026-11-29T16:19:41.860Z"
     }
   ],
   "usedVideoClips": [
@@ -2155,6 +2171,30 @@
       "slot": "slot3",
       "type": "video",
       "usedAt": "2026-11-29T14:36:11.991Z"
+    },
+    {
+      "id": "cricket_nets_practice.mp4",
+      "slot": "slot5",
+      "type": "video",
+      "usedAt": "2026-11-29T16:18:28.890Z"
+    },
+    {
+      "id": "cricket_match_action.mp4",
+      "slot": "slot5",
+      "type": "video",
+      "usedAt": "2026-11-29T16:18:29.125Z"
+    },
+    {
+      "id": "cricket_hardik_allrounder.mp4",
+      "slot": "slot5",
+      "type": "video",
+      "usedAt": "2026-11-29T16:18:29.302Z"
+    },
+    {
+      "id": "cricket_dhoni_legend.mp4",
+      "slot": "slot5",
+      "type": "video",
+      "usedAt": "2026-11-29T16:18:29.493Z"
     }
   ],
   "usedScriptures": [],
