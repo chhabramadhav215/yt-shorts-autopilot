@@ -499,6 +499,9 @@ async function uploadInstagramReel({ igAccountId, accessToken, videoPath, captio
         const mediaId = pubData.id;
         logger.success(`[Instagram Reels] Published successfully! Media ID: ${mediaId}`);
 
+        // Best-effort attempt to disable public like & view counts on the published Reel
+        await hideReelLikesBestEffort({ mediaId, accessToken, platform: 'Instagram Reels' });
+
         // Step 5: Retrieve permalink
         let permalink = `https://www.instagram.com/reel/`;
         try {
@@ -662,6 +665,10 @@ async function uploadFacebookVideoFallback({ fbPageId, accessToken, videoPath, t
 
   const permalink = `https://www.facebook.com/watch/?v=${data.id}`;
   logger.success(`[Facebook Video Fallback] Published successfully via Page video endpoint! Link: ${permalink}`);
+
+  // Best-effort attempt to hide public likes/reactions on the published video
+  await hideReelLikesBestEffort({ mediaId: data.id, accessToken, platform: 'Facebook Video' });
+
   return { id: data.id, permalink, isFallback: true };
 }
 
@@ -759,6 +766,9 @@ async function uploadFacebookReel({ fbPageId, accessToken, videoPath, title, cap
   const permalink = `https://www.facebook.com/watch/?v=${videoId}`;
   logger.success(`[Facebook Reels] Published successfully! Link: ${permalink}`);
 
+  // Best-effort attempt to hide public likes/reactions on the published Reel
+  await hideReelLikesBestEffort({ mediaId: videoId, accessToken, platform: 'Facebook Reels' });
+
   return { id: videoId, permalink };
 }
 
@@ -804,6 +814,62 @@ export async function verifyMetaAccessToken(accessToken) {
   } catch (err) {
     logger.warn(`[Meta API] Could not verify access token via network: ${err.message}`);
     return { valid: true, warning: err.message };
+  }
+}
+
+/**
+ * Best-effort helper to hide public likes/reactions on an uploaded Instagram or Facebook Reel via Graph API.
+ * Non-blocking: if Meta Graph API rejects the field on Reels (e.g., unsupported parameter),
+ * it logs an informative note pointing the user to account-level settings without failing the upload.
+ * @param {Object} params
+ * @param {string} params.mediaId - Media ID or Video ID
+ * @param {string} params.accessToken - Meta Graph API Access Token
+ * @param {string} [params.platform='Instagram Reels'] - Platform description for logging
+ * @returns {Promise<boolean>}
+ */
+export async function hideReelLikesBestEffort({ mediaId, accessToken, platform = 'Instagram Reels' }) {
+  if (!mediaId || !accessToken) return false;
+  const isInstagram = platform.toLowerCase().includes('instagram');
+  const targetEndpoint = `${GRAPH_API_BASE}/${mediaId}`;
+
+  try {
+    const updateBody = isInstagram
+      ? new URLSearchParams({ like_count_disabled: 'true', access_token: accessToken })
+      : new URLSearchParams({ hide_likes: 'true', access_token: accessToken });
+
+    const res = await fetch(targetEndpoint, {
+      method: 'POST',
+      body: updateBody,
+    });
+
+    const data = await res.json();
+    if (res.ok && (data.success || data.id || !data.error)) {
+      logger.info(`[${platform}] Public likes/view count hidden successfully on Reel ${mediaId}.`);
+      return true;
+    } else {
+      const errMsg = data?.error?.message || JSON.stringify(data);
+      if (isInstagram) {
+        logger.info(
+          `[${platform}] Note on like count hiding: Meta Graph API returned (${errMsg}). Note: Account-level "Hide like and view counts" in Instagram settings (Settings > What you see > Like and share counts) automatically hides counts across all Reels.`
+        );
+      } else {
+        logger.info(
+          `[${platform}] Note on like count hiding: Meta Graph API returned (${errMsg}). To hide reaction counts, enable "Hide number of reactions" in Facebook Page/Profile Reaction Preferences.`
+        );
+      }
+      return false;
+    }
+  } catch (err) {
+    if (isInstagram) {
+      logger.info(
+        `[${platform}] Note on like count hiding: Could not update Reel ${mediaId} (${err.message}). Account-level "Hide like and view counts" in Instagram settings covers all Reels automatically.`
+      );
+    } else {
+      logger.info(
+        `[${platform}] Note on like count hiding: Could not update Reel ${mediaId} (${err.message}). Account-level Reaction Preferences in Facebook settings covers all Page videos automatically.`
+      );
+    }
+    return false;
   }
 }
 

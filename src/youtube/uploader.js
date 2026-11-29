@@ -106,6 +106,7 @@ export async function uploadShort({
           privacyStatus: privacyStatus || 'public',
           selfDeclaredMadeForKids: false,
           embeddable: true,
+          publicStatsViewable: false,
         },
       },
       media: {
@@ -118,6 +119,29 @@ export async function uploadShort({
 
     logger.success(`Upload complete! Video ID: ${videoId}`);
     logger.success(`Shorts URL: ${shortsUrl}`);
+
+    // Enforce publicStatsViewable: false on post-upload update if needed
+    try {
+      if (res.data.status?.publicStatsViewable !== false) {
+        await youtube.videos.update({
+          part: ['status'],
+          requestBody: {
+            id: videoId,
+            status: {
+              privacyStatus: privacyStatus || 'public',
+              selfDeclaredMadeForKids: false,
+              embeddable: true,
+              publicStatsViewable: false,
+            },
+          },
+        });
+        logger.info(`[YouTube Shorts] Enforced publicStatsViewable: false on video ${videoId}.`);
+      } else {
+        logger.info(`[YouTube Shorts] Public stats/likes hidden on video ${videoId} (publicStatsViewable: false).`);
+      }
+    } catch (updateErr) {
+      logger.warn(`[YouTube Shorts] Note on publicStatsViewable verification: ${updateErr.message}`);
+    }
 
     return {
       success: true,
