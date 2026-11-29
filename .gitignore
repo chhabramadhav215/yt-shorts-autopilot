@@ -6,6 +6,7 @@ node_modules/
 client_secret.json
 client_secret.json.json
 token.json
+*token*.txt
 
 # Build Outputs & Generated Video Files
 output/
