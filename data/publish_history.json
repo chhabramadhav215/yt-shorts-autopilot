@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-11-29T09:26:00.071Z",
+  "lastUpdated": "2026-11-29T14:36:54.733Z",
   "publishedTopics": [
     {
       "hash": "db622f8691f867816be2fce231dce821",
@@ -801,6 +801,22 @@
       "headline": "Mata Lakshmi & Adi Shankaracharya: Divine Grace & Sacred Wisdom 🕉️",
       "url": "https://youtube.com/shorts/fX10iWZSva8",
       "publishedAt": "2026-11-29T09:26:00.071Z"
+    },
+    {
+      "hash": "8285c876efa17f8a3e23a079ac7a2e9d",
+      "slot": "slot3",
+      "title": "Explained: Which Asian Team Last Won a Test Match in New 🚨",
+      "headline": "Which Asian Team Last Won a Test Match in New",
+      "url": "",
+      "publishedAt": "2026-11-29T14:36:53.282Z"
+    },
+    {
+      "hash": "c544a180ff884ddb33fde33c81341df3",
+      "slot": "slot3",
+      "title": "Explained: Which Asian Team Last Won a Test Match in New 🚨",
+      "headline": "Explained: Which Asian Team Last Won a Test Match in New 🚨",
+      "url": "https://youtube.com/shorts/BJH2sBbJk6E",
+      "publishedAt": "2026-11-29T14:36:54.733Z"
     }
   ],
   "usedVideoClips": [
@@ -2115,6 +2131,30 @@
       "slot": "slot2",
       "type": "video",
       "usedAt": "2026-11-29T09:24:56.678Z"
+    },
+    {
+      "id": "financial_markets_radar.mp4",
+      "slot": "slot3",
+      "type": "video",
+      "usedAt": "2026-11-29T14:36:11.550Z"
+    },
+    {
+      "id": "city_traffic.mp4",
+      "slot": "slot3",
+      "type": "video",
+      "usedAt": "2026-11-29T14:36:11.694Z"
+    },
+    {
+      "id": "tech_digital_globe.mp4",
+      "slot": "slot3",
+      "type": "video",
+      "usedAt": "2026-11-29T14:36:11.847Z"
+    },
+    {
+      "id": "newsroom_studio.mp4",
+      "slot": "slot3",
+      "type": "video",
+      "usedAt": "2026-11-29T14:36:11.991Z"
     }
   ],
   "usedScriptures": [],
