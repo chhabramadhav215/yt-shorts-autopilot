@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-11-30T12:32:48.399Z",
+  "lastUpdated": "2026-11-30T14:55:02.375Z",
   "publishedTopics": [
     {
       "hash": "db622f8691f867816be2fce231dce821",
@@ -881,6 +881,22 @@
       "headline": "Explained: India Strategic Economic & Tech Infrastructure 🚨",
       "url": "https://youtube.com/shorts/ZBQ9n_iaTTE",
       "publishedAt": "2026-11-30T12:32:48.399Z"
+    },
+    {
+      "hash": "151dd4b6eb2aa06defd7a18445b80cca",
+      "slot": "slot3",
+      "title": "Explained: PM Modi Celebrates India's 7.9% GDP Growth 🚨",
+      "headline": "PM Modi Celebrates India's 7.9% GDP Growth",
+      "url": "",
+      "publishedAt": "2026-11-30T14:55:00.829Z"
+    },
+    {
+      "hash": "fbc0055fa13be1c82d59f81ca55ce60c",
+      "slot": "slot3",
+      "title": "Explained: PM Modi Celebrates India's 7.9% GDP Growth 🚨",
+      "headline": "Explained: PM Modi Celebrates India's 7.9% GDP Growth 🚨",
+      "url": "https://youtube.com/shorts/PIDqFsmsk0Y",
+      "publishedAt": "2026-11-30T14:55:02.375Z"
     }
   ],
   "usedVideoClips": [
@@ -2315,6 +2331,30 @@
       "slot": "slot3",
       "type": "video",
       "usedAt": "2026-11-30T12:32:06.669Z"
+    },
+    {
+      "id": "tech_digital_globe.mp4",
+      "slot": "slot3",
+      "type": "video",
+      "usedAt": "2026-11-30T14:54:19.678Z"
+    },
+    {
+      "id": "newsroom_studio.mp4",
+      "slot": "slot3",
+      "type": "video",
+      "usedAt": "2026-11-30T14:54:19.821Z"
+    },
+    {
+      "id": "breaking_news_anchor.mp4",
+      "slot": "slot3",
+      "type": "video",
+      "usedAt": "2026-11-30T14:54:19.965Z"
+    },
+    {
+      "id": "global_geopolitics_network.mp4",
+      "slot": "slot3",
+      "type": "video",
+      "usedAt": "2026-11-30T14:54:20.093Z"
     }
   ],
   "usedScriptures": [],
