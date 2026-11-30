@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-11-30T14:55:02.375Z",
+  "lastUpdated": "2026-11-30T16:32:38.600Z",
   "publishedTopics": [
     {
       "hash": "db622f8691f867816be2fce231dce821",
@@ -897,6 +897,22 @@
       "headline": "Explained: PM Modi Celebrates India's 7.9% GDP Growth 🚨",
       "url": "https://youtube.com/shorts/PIDqFsmsk0Y",
       "publishedAt": "2026-11-30T14:55:02.375Z"
+    },
+    {
+      "hash": "c7b641507d5e1c51ef830883e678a8ca",
+      "slot": "slot5",
+      "title": "Cricket Match Squads | Afg vs Ind, 1st T20i 🏏🔥",
+      "headline": "Cricket Match Squads | Afg vs Ind, 1st T20i",
+      "url": "",
+      "publishedAt": "2026-11-30T16:32:37.406Z"
+    },
+    {
+      "hash": "c402d3cd4cb890ca6de7e8e9c96f776a",
+      "slot": "slot5",
+      "title": "Cricket Match Squads | Afg vs Ind, 1st T20i 🏏🔥",
+      "headline": "Cricket Match Squads | Afg vs Ind, 1st T20i 🏏🔥",
+      "url": "https://youtube.com/shorts/CpECKWsoyQE",
+      "publishedAt": "2026-11-30T16:32:38.600Z"
     }
   ],
   "usedVideoClips": [
@@ -2355,6 +2371,30 @@
       "slot": "slot3",
       "type": "video",
       "usedAt": "2026-11-30T14:54:20.093Z"
+    },
+    {
+      "id": "cricket_bumrah_action.mp4",
+      "slot": "slot5",
+      "type": "video",
+      "usedAt": "2026-11-30T16:31:22.995Z"
+    },
+    {
+      "id": "cricket_ground_action.mp4",
+      "slot": "slot5",
+      "type": "video",
+      "usedAt": "2026-11-30T16:31:23.167Z"
+    },
+    {
+      "id": "cricket_pant_power.mp4",
+      "slot": "slot5",
+      "type": "video",
+      "usedAt": "2026-11-30T16:31:23.382Z"
+    },
+    {
+      "id": "cricket_rohit_tactics.mp4",
+      "slot": "slot5",
+      "type": "video",
+      "usedAt": "2026-11-30T16:31:23.554Z"
     }
   ],
   "usedScriptures": [],
