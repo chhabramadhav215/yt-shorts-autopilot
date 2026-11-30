@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-11-30T09:55:56.914Z",
+  "lastUpdated": "2026-11-30T12:32:48.399Z",
   "publishedTopics": [
     {
       "hash": "db622f8691f867816be2fce231dce821",
@@ -865,6 +865,22 @@
       "headline": "Lord Krishna & Sudama: Divine Grace & Sacred Wisdom 🕉️",
       "url": "https://youtube.com/shorts/5m-fEQ-r6BY",
       "publishedAt": "2026-11-30T09:55:56.914Z"
+    },
+    {
+      "hash": "52f8928dd1969491e95ac71264c3b38a",
+      "slot": "slot3",
+      "title": "Explained: India Strategic Economic & Tech Infrastructure 🚨",
+      "headline": "India Strategic Economic & Tech Infrastructure",
+      "url": "",
+      "publishedAt": "2026-11-30T12:32:46.969Z"
+    },
+    {
+      "hash": "1b5d8f182f21647637406beabba6ac03",
+      "slot": "slot3",
+      "title": "Explained: India Strategic Economic & Tech Infrastructure 🚨",
+      "headline": "Explained: India Strategic Economic & Tech Infrastructure 🚨",
+      "url": "https://youtube.com/shorts/ZBQ9n_iaTTE",
+      "publishedAt": "2026-11-30T12:32:48.399Z"
     }
   ],
   "usedVideoClips": [
@@ -2275,6 +2291,30 @@
       "slot": "slot2",
       "type": "video",
       "usedAt": "2026-11-30T09:55:07.113Z"
+    },
+    {
+      "id": "breaking_news_anchor.mp4",
+      "slot": "slot3",
+      "type": "video",
+      "usedAt": "2026-11-30T12:32:06.231Z"
+    },
+    {
+      "id": "global_geopolitics_network.mp4",
+      "slot": "slot3",
+      "type": "video",
+      "usedAt": "2026-11-30T12:32:06.364Z"
+    },
+    {
+      "id": "financial_markets_radar.mp4",
+      "slot": "slot3",
+      "type": "video",
+      "usedAt": "2026-11-30T12:32:06.503Z"
+    },
+    {
+      "id": "city_traffic.mp4",
+      "slot": "slot3",
+      "type": "video",
+      "usedAt": "2026-11-30T12:32:06.669Z"
     }
   ],
   "usedScriptures": [],
