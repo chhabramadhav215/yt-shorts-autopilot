@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-01T16:00:28.377Z",
+  "lastUpdated": "2026-12-01T17:18:06.203Z",
   "publishedTopics": [
     {
       "hash": "db622f8691f867816be2fce231dce821",
@@ -977,6 +977,22 @@
       "headline": "Asian Games 2026 Cricket, Hockey Semifinals Headline 🏏🔥",
       "url": "https://youtube.com/shorts/--QmhqPrWYM",
       "publishedAt": "2026-12-01T16:00:28.377Z"
+    },
+    {
+      "hash": "a0531e98c7f03bcbd9ecd1c20fa09a9a",
+      "slot": "slot5",
+      "title": "Wheelchair Cricket Association Chandigarh Tricitys 🏏🔥",
+      "headline": "Wheelchair Cricket Association Chandigarh Tricitys",
+      "url": "",
+      "publishedAt": "2026-12-01T17:18:04.700Z"
+    },
+    {
+      "hash": "666d90fa7596413691b872aae2965d99",
+      "slot": "slot5",
+      "title": "Wheelchair Cricket Association Chandigarh Tricitys 🏏🔥",
+      "headline": "Wheelchair Cricket Association Chandigarh Tricitys 🏏🔥",
+      "url": "https://youtube.com/shorts/W2y98N6Yb0E",
+      "publishedAt": "2026-12-01T17:18:06.203Z"
     }
   ],
   "usedVideoClips": [
@@ -2555,6 +2571,30 @@
       "slot": "slot5",
       "type": "video",
       "usedAt": "2026-12-01T15:59:20.996Z"
+    },
+    {
+      "id": "cricket_pitch_action.mp4",
+      "slot": "slot5",
+      "type": "video",
+      "usedAt": "2026-12-01T17:16:53.478Z"
+    },
+    {
+      "id": "cricket_stadium_celebration.mp4",
+      "slot": "slot5",
+      "type": "video",
+      "usedAt": "2026-12-01T17:16:53.679Z"
+    },
+    {
+      "id": "cricket_nets_practice.mp4",
+      "slot": "slot5",
+      "type": "video",
+      "usedAt": "2026-12-01T17:16:53.886Z"
+    },
+    {
+      "id": "cricket_match_action.mp4",
+      "slot": "slot5",
+      "type": "video",
+      "usedAt": "2026-12-01T17:16:54.099Z"
     }
   ],
   "usedScriptures": [],
