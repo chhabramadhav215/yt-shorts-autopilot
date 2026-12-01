@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-11-30T16:32:38.600Z",
+  "lastUpdated": "2026-12-01T05:38:25.996Z",
   "publishedTopics": [
     {
       "hash": "db622f8691f867816be2fce231dce821",
@@ -913,6 +913,22 @@
       "headline": "Cricket Match Squads | Afg vs Ind, 1st T20i 🏏🔥",
       "url": "https://youtube.com/shorts/CpECKWsoyQE",
       "publishedAt": "2026-11-30T16:32:38.600Z"
+    },
+    {
+      "hash": "582ce8cc6964eb5477490320151bafd9",
+      "slot": "slot1",
+      "title": "Papa vs Baby! 👶💥 The Shoe Fashion Revolution",
+      "headline": "FASHION REVOLUTION 👟👶",
+      "url": "",
+      "publishedAt": "2026-12-01T05:38:24.569Z"
+    },
+    {
+      "hash": "0eee63289cd51d2cb68826c734cd40b5",
+      "slot": "slot1",
+      "title": "Papa vs Baby! 👶💥 The Shoe Fashion Revolution",
+      "headline": "Papa vs Baby! 👶💥 The Shoe Fashion Revolution",
+      "url": "https://youtube.com/shorts/KKq-OdFTLUk",
+      "publishedAt": "2026-12-01T05:38:25.996Z"
     }
   ],
   "usedVideoClips": [
@@ -2395,6 +2411,30 @@
       "slot": "slot5",
       "type": "video",
       "usedAt": "2026-11-30T16:31:23.554Z"
+    },
+    {
+      "id": "05_toddler_wobble.mp4",
+      "slot": "slot1",
+      "type": "video",
+      "usedAt": "2026-12-01T05:37:33.374Z"
+    },
+    {
+      "id": "09_toy_adventure.mp4",
+      "slot": "slot1",
+      "type": "video",
+      "usedAt": "2026-12-01T05:37:33.605Z"
+    },
+    {
+      "id": "04_baby_laughing.mp4",
+      "slot": "slot1",
+      "type": "video",
+      "usedAt": "2026-12-01T05:37:33.836Z"
+    },
+    {
+      "id": "01_baby_classic.mp4",
+      "slot": "slot1",
+      "type": "video",
+      "usedAt": "2026-12-01T05:38:24.571Z"
     }
   ],
   "usedScriptures": [],
@@ -2536,6 +2576,12 @@
       "slot": "slot2",
       "title": "Lord Krishna & Sudama: Divine Grace & Sacred Wisdom 🕉️",
       "usedAt": "2026-11-30T09:54:55.498Z"
+    },
+    {
+      "id": "shoes_on_hands",
+      "slot": "slot1",
+      "title": "Papa vs Baby! 👶💥 The Shoe Fashion Revolution",
+      "usedAt": "2026-12-01T05:37:29.537Z"
     }
   ]
 }
