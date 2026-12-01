@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-01T11:02:49.229Z",
+  "lastUpdated": "2026-12-01T13:30:54.620Z",
   "publishedTopics": [
     {
       "hash": "db622f8691f867816be2fce231dce821",
@@ -945,6 +945,22 @@
       "headline": "Karna Noble Loyalty to Duryodhana 🕉️ Epic Wisdom | Mahabharata",
       "url": "https://youtube.com/shorts/hJL0Ijtv56w",
       "publishedAt": "2026-12-01T11:02:49.229Z"
+    },
+    {
+      "hash": "8d9f089954a25983afee4e906ba78b6b",
+      "slot": "slot3",
+      "title": "Explained: Trump Just Did Some Gerrymandering 🚨",
+      "headline": "Trump Just Did Some Gerrymandering",
+      "url": "",
+      "publishedAt": "2026-12-01T13:30:53.512Z"
+    },
+    {
+      "hash": "e2a84a9be02aa82e0324f00c9c3b0366",
+      "slot": "slot3",
+      "title": "Explained: Trump Just Did Some Gerrymandering 🚨",
+      "headline": "Explained: Trump Just Did Some Gerrymandering 🚨",
+      "url": "https://youtube.com/shorts/omP85V_x9oI",
+      "publishedAt": "2026-12-01T13:30:54.620Z"
     }
   ],
   "usedVideoClips": [
@@ -2475,6 +2491,30 @@
       "slot": "slot4",
       "type": "video",
       "usedAt": "2026-12-01T11:02:12.091Z"
+    },
+    {
+      "id": "financial_markets_radar.mp4",
+      "slot": "slot3",
+      "type": "video",
+      "usedAt": "2026-12-01T13:29:49.526Z"
+    },
+    {
+      "id": "city_traffic.mp4",
+      "slot": "slot3",
+      "type": "video",
+      "usedAt": "2026-12-01T13:29:49.719Z"
+    },
+    {
+      "id": "tech_digital_globe.mp4",
+      "slot": "slot3",
+      "type": "video",
+      "usedAt": "2026-12-01T13:29:49.927Z"
+    },
+    {
+      "id": "newsroom_studio.mp4",
+      "slot": "slot3",
+      "type": "video",
+      "usedAt": "2026-12-01T13:29:50.108Z"
     }
   ],
   "usedScriptures": [],
