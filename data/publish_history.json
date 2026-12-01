@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-01T05:38:25.996Z",
+  "lastUpdated": "2026-12-01T11:02:49.229Z",
   "publishedTopics": [
     {
       "hash": "db622f8691f867816be2fce231dce821",
@@ -929,6 +929,22 @@
       "headline": "Papa vs Baby! 👶💥 The Shoe Fashion Revolution",
       "url": "https://youtube.com/shorts/KKq-OdFTLUk",
       "publishedAt": "2026-12-01T05:38:25.996Z"
+    },
+    {
+      "hash": "d86bc718e27bd8dc108395984d4fa727",
+      "slot": "slot4",
+      "title": "Karna Noble Loyalty to Duryodhana 🕉️ Epic Wisdom | Mahabharata",
+      "headline": "Karna Noble Loyalty to Duryodhana ️ Epic Wisdom | ",
+      "url": "",
+      "publishedAt": "2026-12-01T11:02:48.079Z"
+    },
+    {
+      "hash": "1967fee752a13e3ffe704bd4df14bcc4",
+      "slot": "slot4",
+      "title": "Karna Noble Loyalty to Duryodhana 🕉️ Epic Wisdom | Mahabharata",
+      "headline": "Karna Noble Loyalty to Duryodhana 🕉️ Epic Wisdom | Mahabharata",
+      "url": "https://youtube.com/shorts/hJL0Ijtv56w",
+      "publishedAt": "2026-12-01T11:02:49.229Z"
     }
   ],
   "usedVideoClips": [
@@ -2435,6 +2451,30 @@
       "slot": "slot1",
       "type": "video",
       "usedAt": "2026-12-01T05:38:24.571Z"
+    },
+    {
+      "id": "bhishma_pratigya.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-01T11:02:11.527Z"
+    },
+    {
+      "id": "arjuna_dhanush_focus.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-01T11:02:11.723Z"
+    },
+    {
+      "id": "bhishma_gangaputra_oath.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-01T11:02:11.906Z"
+    },
+    {
+      "id": "kurukshetra_geeta_updesh.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-01T11:02:12.091Z"
     }
   ],
   "usedScriptures": [],
@@ -2582,6 +2622,12 @@
       "slot": "slot1",
       "title": "Papa vs Baby! 👶💥 The Shoe Fashion Revolution",
       "usedAt": "2026-12-01T05:37:29.537Z"
+    },
+    {
+      "id": "karna_unshakable_friendship",
+      "slot": "slot4",
+      "title": "Karna Noble Loyalty to Duryodhana 🕉️ Epic Wisdom | Mahabharata",
+      "usedAt": "2026-12-01T11:02:09.839Z"
     }
   ]
 }
