@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-01T13:30:54.620Z",
+  "lastUpdated": "2026-12-01T16:00:28.377Z",
   "publishedTopics": [
     {
       "hash": "db622f8691f867816be2fce231dce821",
@@ -961,6 +961,22 @@
       "headline": "Explained: Trump Just Did Some Gerrymandering 🚨",
       "url": "https://youtube.com/shorts/omP85V_x9oI",
       "publishedAt": "2026-12-01T13:30:54.620Z"
+    },
+    {
+      "hash": "4dfc2971cd8ddce944287b01c4565a69",
+      "slot": "slot5",
+      "title": "Asian Games 2026 Cricket, Hockey Semifinals Headline 🏏🔥",
+      "headline": "Asian Games 2026 Cricket, Hockey Semifinals Headline",
+      "url": "",
+      "publishedAt": "2026-12-01T16:00:26.845Z"
+    },
+    {
+      "hash": "c85833527ba37ca77d59ad9bbabd6b41",
+      "slot": "slot5",
+      "title": "Asian Games 2026 Cricket, Hockey Semifinals Headline 🏏🔥",
+      "headline": "Asian Games 2026 Cricket, Hockey Semifinals Headline 🏏🔥",
+      "url": "https://youtube.com/shorts/--QmhqPrWYM",
+      "publishedAt": "2026-12-01T16:00:28.377Z"
     }
   ],
   "usedVideoClips": [
@@ -2515,6 +2531,30 @@
       "slot": "slot3",
       "type": "video",
       "usedAt": "2026-12-01T13:29:50.108Z"
+    },
+    {
+      "id": "cricket_kohli_intensity.mp4",
+      "slot": "slot5",
+      "type": "video",
+      "usedAt": "2026-12-01T15:59:20.391Z"
+    },
+    {
+      "id": "stadium_crowd_lights.mp4",
+      "slot": "slot5",
+      "type": "video",
+      "usedAt": "2026-12-01T15:59:20.597Z"
+    },
+    {
+      "id": "stadium_atmosphere_night.mp4",
+      "slot": "slot5",
+      "type": "video",
+      "usedAt": "2026-12-01T15:59:20.802Z"
+    },
+    {
+      "id": "stadium_bg.mp4",
+      "slot": "slot5",
+      "type": "video",
+      "usedAt": "2026-12-01T15:59:20.996Z"
     }
   ],
   "usedScriptures": [],
