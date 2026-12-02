@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-02T16:03:50.767Z",
+  "lastUpdated": "2026-12-02T17:29:08.318Z",
   "publishedTopics": [
     {
       "hash": "db622f8691f867816be2fce231dce821",
@@ -1057,6 +1057,22 @@
       "headline": "Marco Jansen Walks Away from the IPL, and He May Not 🏏🔥",
       "url": "https://youtube.com/shorts/SBDOM6yiGjw",
       "publishedAt": "2026-12-02T16:03:50.767Z"
+    },
+    {
+      "hash": "c9e75c14cc2bf679cd8f056231fea7a8",
+      "slot": "slot5",
+      "title": "India Begin Womens Champions Trophy vs England 🏏🔥",
+      "headline": "India Begin Womens Champions Trophy vs England",
+      "url": "",
+      "publishedAt": "2026-12-02T17:29:06.770Z"
+    },
+    {
+      "hash": "2c02b3c939d5be61d2389edccf61f49c",
+      "slot": "slot5",
+      "title": "India Begin Womens Champions Trophy vs England 🏏🔥",
+      "headline": "India Begin Womens Champions Trophy vs England 🏏🔥",
+      "url": "https://youtube.com/shorts/sigBHqaefi8",
+      "publishedAt": "2026-12-02T17:29:08.318Z"
     }
   ],
   "usedVideoClips": [
@@ -2755,6 +2771,30 @@
       "slot": "slot5",
       "type": "video",
       "usedAt": "2026-12-02T16:02:56.389Z"
+    },
+    {
+      "id": "cricket_pant_power.mp4",
+      "slot": "slot5",
+      "type": "video",
+      "usedAt": "2026-12-02T17:28:12.294Z"
+    },
+    {
+      "id": "cricket_rohit_tactics.mp4",
+      "slot": "slot5",
+      "type": "video",
+      "usedAt": "2026-12-02T17:28:12.432Z"
+    },
+    {
+      "id": "cricket_kohli_intensity.mp4",
+      "slot": "slot5",
+      "type": "video",
+      "usedAt": "2026-12-02T17:28:12.578Z"
+    },
+    {
+      "id": "stadium_crowd_lights.mp4",
+      "slot": "slot5",
+      "type": "video",
+      "usedAt": "2026-12-02T17:28:12.749Z"
     }
   ],
   "usedScriptures": [],
