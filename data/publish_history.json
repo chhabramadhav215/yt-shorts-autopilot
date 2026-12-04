@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-04T14:56:44.070Z",
+  "lastUpdated": "2026-12-04T16:31:48.291Z",
   "publishedTopics": [
     {
       "hash": "db622f8691f867816be2fce231dce821",
@@ -1201,6 +1201,22 @@
       "headline": "Explained: India Calls for Immediate End to Attacks 🚨",
       "url": "https://youtube.com/shorts/dHJEFBGl-TY",
       "publishedAt": "2026-12-04T14:56:44.070Z"
+    },
+    {
+      "hash": "ac9b37bbee7404b5bc2299deafbe25de",
+      "slot": "slot5",
+      "title": "Virat Kohli Shouldnt Have Retired from Tests, Still 🏏🔥",
+      "headline": "Virat Kohli Shouldnt Have Retired from Tests, Still",
+      "url": "",
+      "publishedAt": "2026-12-04T16:31:46.854Z"
+    },
+    {
+      "hash": "dd356869372317b71a2e609fef9f8089",
+      "slot": "slot5",
+      "title": "Virat Kohli Shouldnt Have Retired from Tests, Still 🏏🔥",
+      "headline": "Virat Kohli Shouldnt Have Retired from Tests, Still 🏏🔥",
+      "url": "https://youtube.com/shorts/6mk8L29-bmI",
+      "publishedAt": "2026-12-04T16:31:48.291Z"
     }
   ],
   "usedVideoClips": [
@@ -3115,6 +3131,30 @@
       "slot": "slot3",
       "type": "video",
       "usedAt": "2026-12-04T14:55:50.821Z"
+    },
+    {
+      "id": "cricket_bumrah_action.mp4",
+      "slot": "slot5",
+      "type": "video",
+      "usedAt": "2026-12-04T16:30:44.231Z"
+    },
+    {
+      "id": "cricket_ground_action.mp4",
+      "slot": "slot5",
+      "type": "video",
+      "usedAt": "2026-12-04T16:30:44.395Z"
+    },
+    {
+      "id": "cricket_pant_power.mp4",
+      "slot": "slot5",
+      "type": "video",
+      "usedAt": "2026-12-04T16:30:44.588Z"
+    },
+    {
+      "id": "cricket_rohit_tactics.mp4",
+      "slot": "slot5",
+      "type": "video",
+      "usedAt": "2026-12-04T16:30:44.756Z"
     }
   ],
   "usedScriptures": [],
