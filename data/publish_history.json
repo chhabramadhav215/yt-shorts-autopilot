@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-04T09:46:20.418Z",
+  "lastUpdated": "2026-12-04T12:30:24.450Z",
   "publishedTopics": [
     {
       "hash": "db622f8691f867816be2fce231dce821",
@@ -1169,6 +1169,22 @@
       "headline": "Lord Vishnu & Sage Bhrigu: Divine Grace & Sacred Wisdom 🕉️",
       "url": "https://youtube.com/shorts/8R75GTSfMaE",
       "publishedAt": "2026-12-04T09:46:20.418Z"
+    },
+    {
+      "hash": "d86bc718e27bd8dc108395984d4fa727",
+      "slot": "slot4",
+      "title": "Karna Noble Loyalty to Duryodhana 🕉️ Epic Wisdom | Mahabharata",
+      "headline": "Karna Noble Loyalty to Duryodhana ️ Epic Wisdom | ",
+      "url": "",
+      "publishedAt": "2026-12-04T12:30:22.662Z"
+    },
+    {
+      "hash": "1967fee752a13e3ffe704bd4df14bcc4",
+      "slot": "slot4",
+      "title": "Karna Noble Loyalty to Duryodhana 🕉️ Epic Wisdom | Mahabharata",
+      "headline": "Karna Noble Loyalty to Duryodhana 🕉️ Epic Wisdom | Mahabharata",
+      "url": "https://youtube.com/shorts/6M-0W7vkrig",
+      "publishedAt": "2026-12-04T12:30:24.450Z"
     }
   ],
   "usedVideoClips": [
@@ -3035,6 +3051,30 @@
       "slot": "slot2",
       "type": "video",
       "usedAt": "2026-12-04T09:45:26.110Z"
+    },
+    {
+      "id": "bhishma_pratigya.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-04T12:29:45.574Z"
+    },
+    {
+      "id": "arjuna_dhanush_focus.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-04T12:29:45.764Z"
+    },
+    {
+      "id": "bhishma_gangaputra_oath.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-04T12:29:45.945Z"
+    },
+    {
+      "id": "kurukshetra_geeta_updesh.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-04T12:29:46.136Z"
     }
   ],
   "usedScriptures": [],
@@ -3224,6 +3264,12 @@
       "slot": "slot2",
       "title": "Lord Vishnu & Sage Bhrigu: Divine Grace & Sacred Wisdom 🕉️",
       "usedAt": "2026-12-04T09:45:13.825Z"
+    },
+    {
+      "id": "karna_unshakable_friendship",
+      "slot": "slot4",
+      "title": "Karna Noble Loyalty to Duryodhana 🕉️ Epic Wisdom | Mahabharata",
+      "usedAt": "2026-12-04T12:29:43.329Z"
     }
   ]
 }
