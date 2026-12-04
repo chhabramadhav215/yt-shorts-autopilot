@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-03T17:31:43.456Z",
+  "lastUpdated": "2026-12-04T04:45:19.392Z",
   "publishedTopics": [
     {
       "hash": "db622f8691f867816be2fce231dce821",
@@ -1137,6 +1137,22 @@
       "headline": "India vs China in Cricket? Throw Pakistan 🏏🔥",
       "url": "https://youtube.com/shorts/qhbqLSvZo6E",
       "publishedAt": "2026-12-03T17:31:43.456Z"
+    },
+    {
+      "hash": "582ce8cc6964eb5477490320151bafd9",
+      "slot": "slot1",
+      "title": "Papa vs Baby! 👶💥 The Shoe Fashion Revolution",
+      "headline": "FASHION REVOLUTION 👟👶",
+      "url": "",
+      "publishedAt": "2026-12-04T04:45:17.523Z"
+    },
+    {
+      "hash": "0eee63289cd51d2cb68826c734cd40b5",
+      "slot": "slot1",
+      "title": "Papa vs Baby! 👶💥 The Shoe Fashion Revolution",
+      "headline": "Papa vs Baby! 👶💥 The Shoe Fashion Revolution",
+      "url": "https://youtube.com/shorts/u5fYVOrdp3U",
+      "publishedAt": "2026-12-04T04:45:19.392Z"
     }
   ],
   "usedVideoClips": [
@@ -2955,6 +2971,30 @@
       "slot": "slot5",
       "type": "video",
       "usedAt": "2026-12-03T17:30:36.627Z"
+    },
+    {
+      "id": "04_baby_laughing.mp4",
+      "slot": "slot1",
+      "type": "video",
+      "usedAt": "2026-12-04T04:44:38.043Z"
+    },
+    {
+      "id": "01_baby_classic.mp4",
+      "slot": "slot1",
+      "type": "video",
+      "usedAt": "2026-12-04T04:44:38.201Z"
+    },
+    {
+      "id": "08_naughty_smile.mp4",
+      "slot": "slot1",
+      "type": "video",
+      "usedAt": "2026-12-04T04:44:38.383Z"
+    },
+    {
+      "id": "06_baby_curiosity.mp4",
+      "slot": "slot1",
+      "type": "video",
+      "usedAt": "2026-12-04T04:45:17.524Z"
     }
   ],
   "usedScriptures": [],
@@ -3132,6 +3172,12 @@
       "slot": "slot4",
       "title": "Yaksha Prashna: The Ultimate Questions of Life 🕉️ Epic Wisdom | Mahabharata",
       "usedAt": "2026-12-03T11:04:21.862Z"
+    },
+    {
+      "id": "shoes_on_hands",
+      "slot": "slot1",
+      "title": "Papa vs Baby! 👶💥 The Shoe Fashion Revolution",
+      "usedAt": "2026-12-04T04:44:36.381Z"
     }
   ]
 }
