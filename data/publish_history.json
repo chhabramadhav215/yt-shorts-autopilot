@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-05T04:31:30.858Z",
+  "lastUpdated": "2026-12-05T09:28:05.661Z",
   "publishedTopics": [
     {
       "hash": "db622f8691f867816be2fce231dce821",
@@ -1233,6 +1233,22 @@
       "headline": "Papa vs Baby! 👶💥 Forbidden Lemon Heist",
       "url": "https://youtube.com/shorts/zClE2-YEbB0",
       "publishedAt": "2026-12-05T04:31:30.858Z"
+    },
+    {
+      "hash": "b6dba11cc4277bea175831f88a77cf29",
+      "slot": "slot2",
+      "title": "Lord Yama & Nachiketa: Divine Grace & Sacred Wisdom 🕉️",
+      "headline": "Lord Yama & Nachiketa: Divine Grace & Sacred Wisdo",
+      "url": "",
+      "publishedAt": "2026-12-05T09:28:04.142Z"
+    },
+    {
+      "hash": "bf73d534fef6cb8bab49ea45c64f1eb0",
+      "slot": "slot2",
+      "title": "Lord Yama & Nachiketa: Divine Grace & Sacred Wisdom 🕉️",
+      "headline": "Lord Yama & Nachiketa: Divine Grace & Sacred Wisdom 🕉️",
+      "url": "https://youtube.com/shorts/gAqTjyMXsF8",
+      "publishedAt": "2026-12-05T09:28:05.661Z"
     }
   ],
   "usedVideoClips": [
@@ -3195,6 +3211,30 @@
       "slot": "slot1",
       "type": "video",
       "usedAt": "2026-12-05T04:31:29.390Z"
+    },
+    {
+      "id": "shiva_lingam_sanctum.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-05T09:27:08.455Z"
+    },
+    {
+      "id": "shiva_mahadev_darshan.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-05T09:27:08.720Z"
+    },
+    {
+      "id": "shiva_tandav_energy.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-05T09:27:08.991Z"
+    },
+    {
+      "id": "himalayas_kedarnath_shrine.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-05T09:27:09.210Z"
     }
   ],
   "usedScriptures": [],
@@ -3396,6 +3436,12 @@
       "slot": "slot1",
       "title": "Papa vs Baby! 👶💥 Forbidden Lemon Heist",
       "usedAt": "2026-12-05T04:30:48.016Z"
+    },
+    {
+      "id": "nachiketa_three_boons",
+      "slot": "slot2",
+      "title": "Lord Yama & Nachiketa: Divine Grace & Sacred Wisdom 🕉️",
+      "usedAt": "2026-12-05T09:26:56.432Z"
     }
   ]
 }
