@@ -1,6 +1,6 @@
 import { generateShortVideo } from './pipeline.js';
 import { uploadShort, isUploadLimitExceeded } from './youtube/uploader.js';
-import { config } from './config.js';
+import { config, isYouTubeUploadEnabled } from './config.js';
 import { logger } from './utils/logger.js';
 import { checkYouTubeAuth } from './youtube/client.js';
 import { publishToMetaReels } from './social/meta_publisher.js';
@@ -50,53 +50,70 @@ async function run() {
   const slot = resolveTargetSlot();
   const customTopic = process.env.CUSTOM_TOPIC || process.argv[3] || null;
   const privacyStatus = process.env.PRIVACY_STATUS || process.env.UPLOAD_PRIVACY || 'public';
+  const youtubeEnabled = isYouTubeUploadEnabled();
 
   console.log('\n=============================================================');
   console.log(` 🚀 GITHUB ACTIONS CLOUD SHORTS PUBLISHER `);
   console.log(` Target Slot:    [${slot.toUpperCase()}]`);
   console.log(` Privacy Status: [${privacyStatus.toUpperCase()}]`);
+  console.log(` YouTube Upload: [${youtubeEnabled ? 'ENABLED' : 'DISABLED (Meta Reels Only)'}]`);
   if (customTopic) console.log(` Custom Topic:   "${customTopic}"`);
   console.log('=============================================================\n');
 
-  // Verify YouTube Authentication headlessly before starting heavy rendering
-  logger.info('Verifying YouTube OAuth authentication credentials...');
-  const authStatus = await checkYouTubeAuth();
-  if (!authStatus.authenticated) {
-    throw new Error(`YouTube authentication check failed: ${authStatus.error}`);
+  // Verify YouTube Authentication headlessly before starting heavy rendering only when enabled
+  if (youtubeEnabled) {
+    logger.info('Verifying YouTube OAuth authentication credentials...');
+    const authStatus = await checkYouTubeAuth();
+    if (!authStatus.authenticated) {
+      throw new Error(`YouTube authentication check failed: ${authStatus.error}`);
+    }
+    logger.success(`Authenticated Channel: "${authStatus.channelTitle}" (ID: ${authStatus.channelId})`);
+  } else {
+    logger.info('YouTube upload disabled (ENABLE_YOUTUBE_UPLOAD !== "true"). Skipping YouTube OAuth credential verification.');
   }
-  logger.success(`Authenticated Channel: "${authStatus.channelTitle}" (ID: ${authStatus.channelId})`);
 
   // 1. Run media pipeline: content -> TTS -> subtitles -> video synthesis
   const startTime = Date.now();
   const generated = await generateShortVideo(slot, customTopic);
 
-  // 2. Wrap YouTube upload in a dedicated try/catch block
+  // 2. Upload to YouTube only when ENABLE_YOUTUBE_UPLOAD === 'true'
   let uploadResult = null;
-  try {
-    logger.info('Uploading Short to YouTube...');
-    uploadResult = await uploadShort({
-      videoPath: generated.videoPath,
-      title: generated.title,
-      description: generated.description,
-      tags: generated.tags,
-      categoryId: generated.categoryId,
-      privacyStatus: privacyStatus || config.youtube.privacyStatus,
-      slot: generated.slot || slot,
-    });
-  } catch (err) {
-    if (isUploadLimitExceeded(err)) {
-      logger.warn('⚠️ YouTube daily upload limit reached. Skipping YouTube upload and continuing with Instagram and Facebook Reels.');
-      uploadResult = {
-        success: false,
-        skipped: true,
-        reason: 'uploadLimitExceeded',
-        url: 'Skipped (YouTube daily upload limit reached)',
+  if (youtubeEnabled) {
+    try {
+      logger.info('Uploading Short to YouTube...');
+      uploadResult = await uploadShort({
+        videoPath: generated.videoPath,
         title: generated.title,
+        description: generated.description,
+        tags: generated.tags,
+        categoryId: generated.categoryId,
         privacyStatus: privacyStatus || config.youtube.privacyStatus,
-      };
-    } else {
-      throw err;
+        slot: generated.slot || slot,
+      });
+    } catch (err) {
+      if (isUploadLimitExceeded(err)) {
+        logger.warn('⚠️ YouTube daily upload limit reached. Skipping YouTube upload and continuing with Instagram and Facebook Reels.');
+        uploadResult = {
+          success: false,
+          skipped: true,
+          reason: 'uploadLimitExceeded',
+          url: 'Skipped (YouTube daily upload limit reached)',
+          title: generated.title,
+          privacyStatus: privacyStatus || config.youtube.privacyStatus,
+        };
+      } else {
+        throw err;
+      }
     }
+  } else {
+    uploadResult = {
+      success: false,
+      skipped: true,
+      reason: 'disabled',
+      url: 'Skipped (disabled via ENABLE_YOUTUBE_UPLOAD)',
+      title: generated.title,
+      privacyStatus: privacyStatus || config.youtube.privacyStatus,
+    };
   }
 
   const result = {
@@ -112,6 +129,11 @@ async function run() {
     console.log(`• Title:        ${result.title}`);
     console.log(`• Privacy:      ${result.upload.privacyStatus.toUpperCase()}`);
     console.log(`• YouTube URL:  ${result.upload.url}`);
+  } else if (result.upload?.reason === 'disabled') {
+    logger.info(`🎬 Video Generated in ${elapsed}s! YouTube upload disabled; publishing directly to Instagram and Facebook Reels.`);
+    console.log(`• Slot:         ${result.slotName}`);
+    console.log(`• Title:        ${result.title}`);
+    console.log(`• YouTube:      Skipped (disabled via ENABLE_YOUTUBE_UPLOAD)`);
   } else {
     logger.warn('⚠️ YouTube daily upload limit reached. Skipping YouTube upload and continuing with Instagram and Facebook Reels.');
     console.log(`• Slot:         ${result.slotName}`);
@@ -119,15 +141,6 @@ async function run() {
     console.log(`• YouTube:      Skipped (YouTube daily upload limit reached)`);
   }
   console.log('-------------------------------------------------------------\n');
-
-  try {
-    recordPublishedTopic({
-      slot,
-      title: result.title,
-      headline: result.headline || result.title,
-      url: result.upload?.url || '',
-    });
-  } catch (_) {}
 
   // Immediately publish to Instagram Reels & Facebook Reels if Meta credentials configured
   let metaResult = null;
@@ -166,14 +179,38 @@ async function run() {
     console.log(`• Facebook:     FAILED -> ${err.message}`);
   }
 
+  // Record published URLs (YouTube and/or Meta Reels) into publish_history.json
+  const youtubeUrl = result.upload?.success ? result.upload.url : '';
+  const instagramUrl = metaResult?.instagram?.permalink || '';
+  const facebookUrl = metaResult?.facebook?.permalink || '';
+  if (youtubeUrl || instagramUrl || facebookUrl) {
+    try {
+      recordPublishedTopic({
+        slot,
+        title: result.title,
+        headline: result.headline || result.title,
+        url: youtubeUrl || instagramUrl || facebookUrl,
+        youtubeUrl,
+        instagramUrl,
+        facebookUrl,
+      });
+    } catch (_) {}
+  }
+
   // Optional: Send Telegram notification if configured
   if (process.env.TELEGRAM_BOT_TOKEN && (process.env.TELEGRAM_ALLOWED_USER_ID || process.env.TELEGRAM_CHAT_ID)) {
     try {
       const chatId = process.env.TELEGRAM_ALLOWED_USER_ID || process.env.TELEGRAM_CHAT_ID;
       let text = `🎬 *Short Published Across Platforms*\n\n` +
         `*Slot:* ${result.slotName}\n` +
-        `*Title:* ${result.title}\n` +
-        `*YouTube:* ${result.upload?.url || 'Skipped (YouTube daily upload limit reached)'}\n`;
+        `*Title:* ${result.title}\n`;
+      if (result.upload?.success) {
+        text += `*YouTube:* ${result.upload.url}\n`;
+      } else if (result.upload?.reason === 'disabled') {
+        text += `*YouTube:* Disabled (Meta Reels mode)\n`;
+      } else {
+        text += `*YouTube:* ${result.upload?.url || 'Skipped'}\n`;
+      }
       if (metaResult?.instagram?.permalink) {
         text += `*Instagram Reel:* ${metaResult.instagram.permalink}\n`;
       } else if (metaResult?.instagramError) {

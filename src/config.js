@@ -19,12 +19,21 @@ const tokenPath = process.env.YOUTUBE_TOKEN_PATH
   ? path.resolve(process.env.YOUTUBE_TOKEN_PATH)
   : path.join(ROOT_DIR, 'token.json');
 
+/**
+ * Checks whether YouTube upload is enabled via ENABLE_YOUTUBE_UPLOAD env var (default: false)
+ * @returns {boolean}
+ */
+export function isYouTubeUploadEnabled() {
+  return String(process.env.ENABLE_YOUTUBE_UPLOAD || '').trim().toLowerCase() === 'true';
+}
+
 export const config = {
   rootDir: ROOT_DIR,
   outputDir: path.join(ROOT_DIR, 'output'),
   assetsDir: path.join(ROOT_DIR, 'assets'),
   
   youtube: {
+    enableUpload: isYouTubeUploadEnabled(),
     clientSecretPath,
     tokenPath,
     privacyStatus: process.env.UPLOAD_PRIVACY || process.env.YOUTUBE_PRIVACY_STATUS || 'public', // 'public' for permanent automatic live uploads

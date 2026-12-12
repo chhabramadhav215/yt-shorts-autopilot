@@ -1,5 +1,5 @@
 import fs from 'fs';
-import { config } from './config.js';
+import { config, isYouTubeUploadEnabled } from './config.js';
 import { logger } from './utils/logger.js';
 import { ensureAudioBeds } from './utils/audio_beds.js';
 import { checkYouTubeAuth } from './youtube/client.js';
@@ -11,8 +11,10 @@ async function main() {
   console.log('       YOUTUBE SHORTS AUTOMATED 3-SLOT PUBLISHING PIPELINE   ');
   console.log('=============================================================\n');
 
-  // 1. Check YouTube Token
-  if (!fs.existsSync(config.youtube.tokenPath)) {
+  // 1. Check YouTube Token (only if YouTube upload is enabled)
+  if (!isYouTubeUploadEnabled()) {
+    logger.info('YouTube upload disabled (ENABLE_YOUTUBE_UPLOAD !== "true"). Running in Meta Reels-only mode.');
+  } else if (!fs.existsSync(config.youtube.tokenPath)) {
     logger.warn(`token.json NOT found at ${config.youtube.tokenPath}`);
     logger.info('Please run the one-time authentication script first:');
     console.log('\x1b[33m  npm run auth\x1b[0m\n');

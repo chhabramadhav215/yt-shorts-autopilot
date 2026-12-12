@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { config } from './config.js';
+import { config, isYouTubeUploadEnabled } from './config.js';
 import { logger } from './utils/logger.js';
 import { ensureAudioBeds } from './utils/audio_beds.js';
 import { generateSlot1Content } from './content/slot1_entertainment.js';
@@ -14,6 +14,7 @@ import { generateAssSubtitles } from './generator/subtitles.js';
 import { generateVisualBackground } from './generator/visual_synth.js';
 import { buildShortVideo, getMediaDuration } from './generator/video_builder.js';
 import { uploadShort, isUploadLimitExceeded } from './youtube/uploader.js';
+import { publishToMetaReels } from './social/meta_publisher.js';
 import { recordPublishedTopic, recordUsedClip } from './utils/publish_history.js';
 
 /**
@@ -154,6 +155,7 @@ export async function generateShortVideo(slot, customTopic = null) {
     slot,
     slotName: content.slotName,
     title: content.title,
+    headline: content.headline || content.title,
     description: content.description,
     tags: content.tags,
     categoryId: content.categoryId,
@@ -165,44 +167,94 @@ export async function generateShortVideo(slot, customTopic = null) {
 }
 
 /**
- * Generates and immediately uploads a Short to YouTube
- * @param {string} slot - 'slot1' | 'slot2' | 'slot3'
+ * Generates and publishes a Short across configured platforms.
+ * YouTube upload is controlled by ENABLE_YOUTUBE_UPLOAD (default: false).
+ * Proceeds directly to Meta Reels (Instagram & Facebook) when YouTube upload is disabled.
+ * @param {string} slot - 'slot1' | 'slot2' | 'slot3' | 'slot4' | 'slot5' | 'slot6'
  * @param {string} [customTopic] - Optional topic
  * @param {string} [privacyStatus] - Optional privacy override
  */
 export async function publishShort(slot, customTopic = null, privacyStatus = null) {
   const generated = await generateShortVideo(slot, customTopic);
+  const youtubeEnabled = isYouTubeUploadEnabled();
 
-  logger.info(`Uploading Short to YouTube...`);
   let uploadResult = null;
+  if (youtubeEnabled) {
+    logger.info(`Uploading Short to YouTube...`);
+    try {
+      uploadResult = await uploadShort({
+        videoPath: generated.videoPath,
+        title: generated.title,
+        description: generated.description,
+        tags: generated.tags,
+        categoryId: generated.categoryId,
+        privacyStatus: privacyStatus || config.youtube.privacyStatus,
+        slot: generated.slot || slot,
+      });
+    } catch (err) {
+      if (isUploadLimitExceeded(err)) {
+        logger.warn('⚠️ YouTube daily upload limit reached. Skipping YouTube upload and continuing with Instagram and Facebook Reels.');
+        uploadResult = {
+          success: false,
+          skipped: true,
+          reason: 'uploadLimitExceeded',
+          url: 'Skipped (YouTube daily upload limit reached)',
+          title: generated.title,
+          privacyStatus: privacyStatus || config.youtube.privacyStatus,
+        };
+      } else {
+        throw err;
+      }
+    }
+  } else {
+    logger.info('YouTube upload disabled (ENABLE_YOUTUBE_UPLOAD !== "true"). Skipping YouTube upload and proceeding to Meta Reels...');
+    uploadResult = {
+      success: false,
+      skipped: true,
+      reason: 'disabled',
+      url: 'Skipped (disabled via ENABLE_YOUTUBE_UPLOAD)',
+      title: generated.title,
+      privacyStatus: privacyStatus || config.youtube.privacyStatus,
+    };
+  }
+
+  let metaResult = null;
   try {
-    uploadResult = await uploadShort({
+    metaResult = await publishToMetaReels({
       videoPath: generated.videoPath,
       title: generated.title,
       description: generated.description,
       tags: generated.tags,
-      categoryId: generated.categoryId,
-      privacyStatus: privacyStatus || config.youtube.privacyStatus,
       slot: generated.slot || slot,
     });
-  } catch (err) {
-    if (isUploadLimitExceeded(err)) {
-      logger.warn('⚠️ YouTube daily upload limit reached. Skipping YouTube upload and continuing with Instagram and Facebook Reels.');
-      uploadResult = {
-        success: false,
-        skipped: true,
-        reason: 'uploadLimitExceeded',
-        url: 'Skipped (YouTube daily upload limit reached)',
+  } catch (metaErr) {
+    logger.warn(`Meta publishing encountered an error: ${metaErr.message}`);
+    metaResult = { published: false, error: metaErr.message };
+  }
+
+  const youtubeUrl = uploadResult?.success ? uploadResult.url : '';
+  const instagramUrl = metaResult?.instagram?.permalink || '';
+  const facebookUrl = metaResult?.facebook?.permalink || '';
+
+  if (youtubeUrl || instagramUrl || facebookUrl) {
+    try {
+      recordPublishedTopic({
+        slot,
         title: generated.title,
-        privacyStatus: privacyStatus || config.youtube.privacyStatus,
-      };
-    } else {
-      throw err;
+        headline: generated.headline || generated.title,
+        url: youtubeUrl || instagramUrl || facebookUrl,
+        youtubeUrl,
+        instagramUrl,
+        facebookUrl,
+      });
+    } catch (err) {
+      logger.warn(`Failed to update publish history with URLs: ${err.message}`);
     }
   }
 
   return {
     ...generated,
     upload: uploadResult,
+    meta: metaResult,
   };
 }

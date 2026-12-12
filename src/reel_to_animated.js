@@ -4,7 +4,7 @@ import { execFile } from 'child_process';
 import ffmpegStatic from 'ffmpeg-static';
 import ffprobeStatic from 'ffprobe-static';
 import { logger } from './utils/logger.js';
-import { config } from './config.js';
+import { config, isYouTubeUploadEnabled } from './config.js';
 import { uploadShort, isUploadLimitExceeded } from './youtube/uploader.js';
 
 // Meta Graph API v21.0 configuration
@@ -770,9 +770,12 @@ async function main() {
 
   const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
 
-  // 4. Upload to YouTube Shorts via YouTube Data API v3 Resumable Upload
+  // 4. Upload to YouTube Shorts via YouTube Data API v3 Resumable Upload (only if enabled)
   let youtubeResult = null;
-  if (isYouTubeConfigured()) {
+  if (!isYouTubeUploadEnabled()) {
+    logger.info('[YouTube] YouTube upload disabled (ENABLE_YOUTUBE_UPLOAD !== "true"). Skipping YouTube Shorts upload.');
+    youtubeResult = { success: false, skipped: true, reason: 'Disabled via ENABLE_YOUTUBE_UPLOAD' };
+  } else if (isYouTubeConfigured()) {
     try {
       logger.info('=== Starting YouTube Shorts Upload (Resumable) ===');
       youtubeResult = await uploadShort({

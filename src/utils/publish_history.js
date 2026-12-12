@@ -131,20 +131,54 @@ export function isTopicRecentlyPublished(headlineOrTitle, days = 60) {
 }
 
 /**
- * Records a published topic to prevent reuse for 60 days
+ * Records a published topic to prevent reuse for 60 days.
+ * Updates a just-recorded entry in-place when platform URLs arrive after generation.
  */
-export function recordPublishedTopic({ slot, title = '', headline = '', url = '' }) {
+export function recordPublishedTopic({
+  slot,
+  title = '',
+  headline = '',
+  url = '',
+  youtubeUrl = '',
+  instagramUrl = '',
+  facebookUrl = '',
+}) {
   const history = loadPublishHistory();
   const hash = crypto.createHash('md5').update(`${slot}_${title}_${headline}`).digest('hex');
 
-  history.publishedTopics.push({
+  const resolvedPrimaryUrl = url || youtubeUrl || instagramUrl || facebookUrl || '';
+  const entry = {
     hash,
     slot,
     title: (title || '').slice(0, 120),
     headline: (headline || '').slice(0, 120),
-    url: url || '',
+    url: resolvedPrimaryUrl,
     publishedAt: new Date().toISOString(),
-  });
+  };
+
+  if (youtubeUrl) entry.youtubeUrl = youtubeUrl;
+  if (instagramUrl) entry.instagramUrl = instagramUrl;
+  if (facebookUrl) entry.facebookUrl = facebookUrl;
+
+  const recentWindowMs = 30 * 60 * 1000;
+  let existingIdx = -1;
+  for (let i = history.publishedTopics.length - 1; i >= 0; i--) {
+    const item = history.publishedTopics[i];
+    if (item.hash === hash && Date.now() - new Date(item.publishedAt).getTime() < recentWindowMs) {
+      existingIdx = i;
+      break;
+    }
+  }
+
+  if (existingIdx !== -1) {
+    history.publishedTopics[existingIdx] = {
+      ...history.publishedTopics[existingIdx],
+      ...entry,
+      url: resolvedPrimaryUrl || history.publishedTopics[existingIdx].url || '',
+    };
+  } else {
+    history.publishedTopics.push(entry);
+  }
 
   savePublishHistory(history);
   logger.info(`[Publish History] Recorded topic: "${(headline || title).slice(0, 50)}..." [Slot: ${slot}]`);

@@ -1,6 +1,6 @@
 import TelegramBot from 'node-telegram-bot-api';
 import fs from 'fs';
-import { config } from '../config.js';
+import { config, isYouTubeUploadEnabled } from '../config.js';
 import { logger } from '../utils/logger.js';
 import { publishShort, generateShortVideo } from '../pipeline.js';
 import { checkYouTubeAuth } from '../youtube/client.js';
@@ -197,11 +197,27 @@ async function triggerUpload(bot, chatId, slot, customTopic = null) {
 
   try {
     const result = await publishShort(slot, customTopic);
-    bot.sendMessage(
-      chatId,
-      `🎉 *YouTube Short Published Successfully!*\n\n• *Title:* ${result.title}\n• *Slot:* ${result.slotName}\n• *Privacy:* \`${result.upload.privacyStatus}\`\n• *Duration:* ${result.duration.toFixed(1)}s\n\n🔗 *Shorts Link:* ${result.upload.url}`,
-      { parse_mode: 'Markdown' }
-    );
+    const lines = [
+      `🎉 *Short Published Successfully!*`,
+      ``,
+      `• *Title:* ${result.title}`,
+      `• *Slot:* ${result.slotName}`,
+      `• *Duration:* ${result.duration.toFixed(1)}s`,
+    ];
+    if (result.upload?.success) {
+      lines.push(`• *YouTube:* ${result.upload.url}`);
+    } else if (result.upload?.reason === 'disabled') {
+      lines.push(`• *YouTube:* Disabled (Meta Reels only)`);
+    } else if (result.upload?.url) {
+      lines.push(`• *YouTube:* ${result.upload.url}`);
+    }
+    if (result.meta?.instagram?.permalink) {
+      lines.push(`• *Instagram Reel:* ${result.meta.instagram.permalink}`);
+    }
+    if (result.meta?.facebook?.permalink) {
+      lines.push(`• *Facebook Reel:* ${result.meta.facebook.permalink}`);
+    }
+    bot.sendMessage(chatId, lines.join('\n'), { parse_mode: 'Markdown' });
   } catch (err) {
     logger.error('Telegram triggered upload failed:', err);
     bot.sendMessage(
@@ -219,16 +235,23 @@ export async function notifyTelegramUpload(result) {
   if (!botInstance || !config.telegram.allowedUserId) return;
   const chatIds = config.telegram.allowedUserId.split(',').map((id) => id.trim());
 
-  const message = `
-⏰ *Scheduled Daily Short Uploaded!* 🚀
-
-• *Slot:* ${result.slotName}
-• *Title:* ${result.title}
-• *Privacy:* \`${result.upload.privacyStatus}\`
-• *Duration:* ${result.duration.toFixed(1)}s
-
-🔗 *Watch on YouTube Shorts:* ${result.upload.url}
-`;
+  const lines = [
+    `⏰ *Scheduled Daily Short Published!* 🚀`,
+    ``,
+    `• *Slot:* ${result.slotName}`,
+    `• *Title:* ${result.title}`,
+    `• *Duration:* ${result.duration.toFixed(1)}s`,
+  ];
+  if (result.upload?.success) {
+    lines.push(`🔗 *YouTube Shorts:* ${result.upload.url}`);
+  }
+  if (result.meta?.instagram?.permalink) {
+    lines.push(`📸 *Instagram Reel:* ${result.meta.instagram.permalink}`);
+  }
+  if (result.meta?.facebook?.permalink) {
+    lines.push(`📘 *Facebook Reel:* ${result.meta.facebook.permalink}`);
+  }
+  const message = lines.join('\n');
 
   for (const chatId of chatIds) {
     try {
