@@ -7,29 +7,31 @@ import { publishToMetaReels } from './social/meta_publisher.js';
 import { recordPublishedTopic } from './utils/publish_history.js';
 
 /**
- * Resolves target slot from CLI args, environment variables, or GitHub Actions schedule cron
+ * Resolves target slot from CLI args, environment variables, GitHub Actions schedule cron, or IST time.
+ * Channel niche is locked to Mythology / Sanatan Stories (slot2 & slot4) for automatic runs,
+ * while preserving explicit manual workflow_dispatch slot overrides.
  */
 function resolveTargetSlot() {
   const explicitSlot = (process.env.TARGET_SLOT || process.argv[2] || '').trim().toLowerCase();
   if (explicitSlot && explicitSlot !== 'auto') {
     if (explicitSlot.includes('1')) return 'slot1';
-    if (explicitSlot.includes('2')) return 'slot2';
+    if (explicitSlot.includes('2') || explicitSlot.includes('devo') || explicitSlot.includes('sanatan')) return 'slot2';
     if (explicitSlot.includes('3')) return 'slot3';
-    if (explicitSlot.includes('4')) return 'slot4';
+    if (explicitSlot.includes('4') || explicitSlot.includes('scrip') || explicitSlot.includes('myth') || explicitSlot.includes('epic')) return 'slot4';
     if (explicitSlot.includes('5') || explicitSlot.includes('cric') || explicitSlot.includes('ipl')) return 'slot5';
     if (explicitSlot.includes('6') || explicitSlot.includes('explain') || explicitSlot.includes('tact') || explicitSlot.includes('auction')) return 'slot6';
   }
 
   const cronSchedule = (process.env.SCHEDULE_CRON || '').trim();
   if (cronSchedule) {
-    if (cronSchedule.includes('30 3')) return 'slot1';
-    if (cronSchedule.includes('30 8')) return 'slot2';
-    if (cronSchedule.includes('30 11')) return 'slot4';
-    if (cronSchedule.includes('0 14')) return 'slot3';
-    if (cronSchedule.includes('30 15') || cronSchedule.includes('0 16')) return 'slot5';
+    // 9:30 AM IST (04:00 UTC) -> slot2 (Devotional / Sanatan Dharma)
+    if (cronSchedule.includes('0 4')) return 'slot2';
+    // 7:30 PM IST (14:00 UTC) -> slot4 (Epic Scriptures: Mahabharata, Ramayana, Bhagavad Gita)
+    if (cronSchedule.includes('0 14')) return 'slot4';
   }
 
   // Fallback: Resolve by current Indian Standard Time (UTC + 5:30)
+  // Morning / pre-noon runs -> slot2; afternoon / evening runs -> slot4
   const now = new Date();
   const utcHours = now.getUTCHours();
   const utcMinutes = now.getUTCMinutes();
@@ -37,13 +39,10 @@ function resolveTargetSlot() {
   const istHour = Math.floor((istMinutesTotal % 1440) / 60);
   const istMin = String(istMinutesTotal % 60).padStart(2, '0');
 
-  logger.info(`Resolving slot based on current IST time: ${istHour}:${istMin}`);
+  logger.info(`Resolving Mythology/Sanatan slot based on current IST time: ${String(istHour).padStart(2, '0')}:${istMin}`);
 
-  if (istHour >= 7 && istHour < 12) return 'slot1';  // 09:00 AM IST window
-  if (istHour >= 12 && istHour < 16) return 'slot2'; // 02:00 PM IST window
-  if (istHour >= 16 && istHour < 18) return 'slot4'; // 05:00 PM IST window
-  if (istHour >= 18 && istHour < 21) return 'slot3'; // 07:30 PM IST evening news window
-  return 'slot5'; // 09:00 PM - 11:30 PM IST night window (IPL & Cricket Buzz)
+  if (istHour < 12) return 'slot2'; // Morning / Pre-noon peak (09:30 AM IST) -> Devotional / Sanatan Dharma
+  return 'slot4';                     // Afternoon / Evening peak (07:30 PM IST) -> Epic Scriptures
 }
 
 async function run() {
@@ -151,6 +150,9 @@ async function run() {
       description: result.description,
       tags: result.tags,
       slot: result.slot || slot,
+      captionHook: result.captionHook || '',
+      commentQuestion: result.commentQuestion || '',
+      hashtags: result.hashtags || [],
     });
 
     // Explicitly print status for each platform so no failures or skips are silent

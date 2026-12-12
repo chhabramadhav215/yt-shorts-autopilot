@@ -10,127 +10,137 @@ import {
   isTopicRecentlyPublished,
 } from '../utils/publish_history.js';
 import { generateGeminiJson } from '../utils/gemini_client.js';
+import { formatHighDiscoveryCaption, getFocusedSlotHashtags } from '../utils/text_utils.js';
 
 /**
- * Expansive pool of authentic Vedic / Puranic episodes for dynamic procedural synthesis.
- * Zero canned dialogues: used as story seeds when generating fresh scripts.
+ * Expansive pool of authentic Vedic / Puranic episodes for high-retention 25-35s storytelling.
+ * Each seed delivers a 0-2s scroll-stopper hook, crisp turning point, and a 2-option comment trigger.
  */
 const VEDIC_EPISODE_SEEDS = [
   {
     id: 'karna_golden_tooth_test',
     deity: 'Lord Krishna & Karna',
-    hook: 'कुरुक्षेत्र की रणभूमि में जब कर्ण मृत्युशैया पर थे, तब भगवान श्री कृष्ण ने उनके दानवीर होने की अंतिम परीक्षा ली।',
-    hookEnglish: 'On the battlefield of Kurukshetra, Lord Krishna tested dying Karna for his supreme generosity.',
-    storyHindi: 'प्रभु ने ब्राह्मण रूप में दान मांगा तो कर्ण ने बिना संकोच पत्थर उठाकर अपना सोने का दांत तोड़कर अर्पित कर दिया। प्रभु उनकी अटूट दानवीरता देखकर नतमस्तक हो गए।',
-    storyEnglish: 'When Krishna asked for charity in guise of a brahmin, dying Karna broke his own gold tooth with a stone to offer it selflessly.',
-    lesson: 'सच्चा दान वही है जो सबसे कठिन परिस्थिति में भी निस्वार्थ भाव से दिया जाए।',
-    lessonEnglish: 'True charity never wavers even in the face of death; selfless giving transcends all.',
+    headline: 'DYING KARNA PASSED KRISHNA TEST!',
+    hook: 'कुरुक्षेत्र में मरणासन्न कर्ण से श्री कृष्ण ने अचानक ऐसा दान क्यों मांगा?',
+    hookEnglish: 'Why did Lord Krishna ask dying Karna for charity on the Kurukshetra battlefield?',
+    storyHindi: 'ब्राह्मण वेश में कृष्ण ने जब सोना मांगा, तो घायल कर्ण ने पत्थर से अपना सोने का दांत तोड़कर दे दिया। यह देखकर स्वयं नारायण भी नतमस्तक हो गए।',
+    storyEnglish: 'When Krishna in brahmin guise asked for gold, dying Karna broke his own gold tooth with a stone, leaving even Lord Narayana amazed.',
+    lesson: 'बताइए—बड़ा दान धन से होता है या भाव से? कमेंट में एक या दो लिखें!',
+    lessonEnglish: 'Tell us—is true charity measured by wealth or pure intent? Comment 1 or 2!',
+    captionHook: 'Why did Lord Krishna test dying Karna on the battlefield of Kurukshetra? 🕉️',
+    commentQuestion: 'Bada daan dhan se hota hai ya bhaav se — 1 ya 2? Comment mein likho 👇',
+    hashtags: ['#SanatanDharma', '#LordKrishna', '#Mahabharata', '#HinduMythology', '#BhaktiStories'],
     visuals: ['karna kurukshetra battlefield sunset golden armor', 'lord krishna disguised as brahmin blessing', 'dying warrior giving golden tooth charity', 'sacred battlefield divine light mahabharata'],
   },
   {
     id: 'sudama_third_morsel',
     deity: 'Lord Krishna & Sudama',
-    hook: 'जब श्री कृष्ण सुदामा के सूखे चावल खा रहे थे, तो माता रुक्मिणी ने उनका हाथ अचानक क्यों पकड़ लिया?',
-    hookEnglish: 'Why did Mother Rukmini suddenly stop Lord Krishna from eating the third handful of rice from Sudama?',
-    storyHindi: 'श्री कृष्ण ने सुदामा के दो मुट्ठी चावल खाकर उन्हें दोनों लोकों का ऐश्वर्य दे दिया। जब वे तीसरी मुट्ठी खाने लगे, तो रुक्मिणी जी ने उनका हाथ प्रेम से थाम लिया।',
-    storyEnglish: 'Eating two handfuls of dry rice, Krishna bestowed earth and heaven upon Sudama, but Rukmini held his hand before the third.',
-    lesson: 'भगवान को सोने के मुकुट नहीं, सच्चे हृदय से दिया गया एक कण भी पूरा ब्रह्मांड जीत लेता है।',
-    lessonEnglish: 'God seeks not grand gold, but a single grain offered with pure, loving devotion.',
+    headline: 'WHY RUKMINI STOPPED KRISHNA?!',
+    hook: 'सुदामा के चावल खाते समय माता रुक्मिणी ने श्री कृष्ण का हाथ क्यों रोका?',
+    hookEnglish: 'Why did Goddess Rukmini stop Lord Krishna while eating Sudama dry rice?',
+    storyHindi: 'दो मुट्ठी चावल खाकर ही कृष्ण ने सुदामा को स्वर्ग और पृथ्वी का वैभव दे दिया। तीसरी मुट्ठी पर रुक्मिणी बोलीं—प्रभु, वरना तीनों लोक सुदामा के हो जाएंगे!',
+    storyEnglish: 'With just two handfuls of rice, Krishna granted earth and heaven! Before the third, Rukmini held his hand—lest all three worlds pass to Sudama.',
+    lesson: 'क्या सच्ची मित्रता आज भी ऐसी हो सकती है? कमेंट में हां या ना लिखें!',
+    lessonEnglish: 'Can pure selfless friendship still exist today? Comment YES or NO!',
+    captionHook: 'Why did Goddess Rukmini stop Lord Krishna at the third handful of Sudama rice? 🌸',
+    commentQuestion: 'Kya aaj bhi Sudama aur Krishna jaisi sachchi dosti ho sakti hai? Comment mein likho 👇',
+    hashtags: ['#SanatanDharma', '#LordKrishna', '#Sudama', '#HinduMythology', '#BhaktiStories'],
     visuals: ['sudama poor brahmin holding dry rice cloth', 'lord krishna welcoming humble friend dwarka palace', 'mata rukmini holding krishna hand divine smile', 'dwarka golden palace glowing lamps holy darshan'],
   },
   {
     id: 'bhrigu_testing_trinity',
     deity: 'Lord Vishnu & Sage Bhrigu',
-    hook: 'जब महर्षि भृगु ने भगवान विष्णु की छाती पर लात मारी, तो बैकुंठ में जो हुआ उसने पूरे ब्रह्मांड को स्तब्ध कर दिया!',
-    hookEnglish: 'When Sage Bhrigu kicked Lord Vishnu on the chest, Vishnu divine reaction stunned the universe!',
-    storyHindi: 'क्रोध में आए भृगु मुनि के इस कृत्य पर भगवान नारायण ने शांत भाव से उनके चरण दबाते हुए पूछा कि कहीं आपके कोमल चरण में चोट तो नहीं लगी।',
-    storyEnglish: 'Instead of wrath, Lord Vishnu gently massaged the sage foot asking with divine tenderness if his foot was hurt.',
-    lesson: 'सच्ची महानता क्रोध में नहीं, अपार क्षमा और विनम्रता में बसती है।',
-    lessonEnglish: 'True supreme divinity lies not in wrath, but in boundless patience and forgiveness.',
+    headline: 'SAGE KICKED LORD VISHNU CHEST!',
+    hook: 'जब ऋषि भृगु ने भगवान विष्णु की छाती पर लात मारी, तो बैकुंठ में क्या हुआ?',
+    hookEnglish: 'When Sage Bhrigu kicked Lord Vishnu on the chest, what shocked the entire universe?',
+    storyHindi: 'त्रिदेवों की परीक्षा लेने आए ऋषि के प्रहार पर भी विष्णु क्रोधित नहीं हुए, बल्कि उनके चरण दबाकर पूछा—मुनिवर, मेरे कठोर वक्ष से आपके कोमल पैर में चोट तो नहीं लगी?',
+    storyEnglish: 'Testing the Trinity, Bhrigu struck Vishnu chest—yet Narayana gently pressed his foot asking, Sage, did my hard chest hurt your tender foot?',
+    lesson: 'महानता किसमें है—क्रोध दिखाने में या क्षमा करने में? कमेंट में बताएं!',
+    lessonEnglish: 'Where does real greatness lie—in anger or forgiveness? Share below!',
+    captionHook: 'Lord Vishnu astonishing reaction when Sage Bhrigu tested the Trinity! 🕉️',
+    commentQuestion: 'Asli mahaanta krodh mein hai ya kshama mein — 1 ya 2? Comment mein likho 👇',
+    hashtags: ['#SanatanDharma', '#LordVishnu', '#HinduMythology', '#VedicWisdom', '#BhaktiStories'],
     visuals: ['sage bhrigu entering vaikuntha golden gates', 'lord vishnu resting on sheshnag divine aura', 'sage bhrigu realizing humility divine grace', 'sacred vaikuntha realm lotus flowers cosmic light'],
   },
   {
     id: 'nachiketa_three_boons',
     deity: 'Lord Yama & Nachiketa',
-    hook: 'एक बारह वर्ष के बालक ने मृत्यु के देवता यमराज के सामने खड़े होकर स्वर्ग का साम्राज्य ठुकरा दिया!',
-    hookEnglish: 'A 12-year-old boy stood before the Lord of Death and turned down kingdoms of gold!',
-    storyHindi: 'यमराज ने नचिकेता को अपार धन, सुंदर अप्सराएं और राजसिंहासन का प्रलोभन दिया, परंतु बालक ने केवल आत्मज्ञान और मोक्ष का अमर सत्य मांगा।',
-    storyEnglish: 'Yama offered Nachiketa vast kingdoms, gold, and worldly pleasures, yet the resolute youth demanded only the supreme knowledge of the soul.',
-    lesson: 'शरीर नश्वर है, परंतु आत्मा अविनाशी और अमर है—यही सनातन का मूल सत्य है।',
-    lessonEnglish: 'The physical body perishes, but the inner Atman is eternal and indestructible.',
+    headline: '12-YEAR-OLD REJECTED GOLD FROM YAMA!',
+    hook: 'सिर्फ बारह साल के बालक ने यमराज का दिया सोने का साम्राज्य क्यों ठुकरा दिया?',
+    hookEnglish: 'Why did a 12-year-old boy reject vast kingdoms of gold from the Lord of Death?',
+    storyHindi: 'मृत्यु के देवता यम ने नचिकेता को अपार धन, लंबी उम्र और स्वर्ग के सुख दिए। पर बालक अडिग रहा—बोला, मुझे सिर्फ आत्मा और मृत्यु के बाद का सत्य बताइए!',
+    storyEnglish: 'Yama offered Nachiketa endless gold, long life, and celestial bliss. Yet the fearless boy replied—give me only the eternal secret of the soul!',
+    lesson: 'अगर यमराज आपको एक वरदान दें—तो आप धन चुनेंगे या ज्ञान? कमेंट करें!',
+    lessonEnglish: 'If Yama offered one boon—would you pick wealth or wisdom? Comment below!',
+    captionHook: 'When 12-year-old Nachiketa stood fearless before Lord Yama and refused gold! 🔱',
+    commentQuestion: 'Agar aapko ek vardaan mile toh aap Dhan chunte ya Gyaan? Comment mein likho 👇',
+    hashtags: ['#SanatanDharma', '#Upanishads', '#Nachiketa', '#HinduMythology', '#VedicWisdom'],
     visuals: ['young ascetic nachiketa fearless glowing tilak', 'lord yama imposing throne staff of justice', 'golden chariot illusion rejected by yogi', 'spiritual atman glowing cosmic divine sphere'],
   },
   {
     id: 'shabari_tasted_berries',
     deity: 'Lord Rama & Shabari',
-    hook: 'भगवान श्री राम ने माता शबरी के जूठे बेर क्यों खाए, जबकि लक्ष्मण जी आश्चर्य से देखते रह गए?',
-    hookEnglish: 'Why did Lord Rama joyfully accept berries pre-tasted by Mother Shabari, stunning Lakshmana?',
-    storyHindi: 'माता शबरी ने प्रभु को कोई खट्टा फल न मिले, इसलिए हर बेर को चखकर मीठे बेर एकत्र किए। मर्यादा पुरुषोत्तम राम ने उनके प्रेमपूर्ण भाव को अश्रुपूर्ण नेत्रों से स्वीकार किया।',
-    storyEnglish: 'Devotee Shabari tasted every fruit to ensure only sweet berries reached Rama, and the Lord received them with tears of pure love.',
-    lesson: 'भक्ति में जाति, पद और मर्यादा से ऊपर केवल आत्मा का शुद्ध प्रेम ही प्रभु को प्रिय है।',
-    lessonEnglish: 'Divine love values pure devotion above all social status and external rituals.',
+    headline: 'WHY SHRI RAM ATE TASTED BERRIES?',
+    hook: 'लक्ष्मण जी देखते रह गए, पर प्रभु श्री राम ने शबरी के जूठे बेर क्यों खाए?',
+    hookEnglish: 'Why did Lord Rama joyfully eat half-tasted berries while Lakshmana watched in awe?',
+    storyHindi: 'माता शबरी को डर था कि प्रभु को कोई खट्टा बेर न मिले, इसलिए उन्होंने हर बेर खुद चखकर मीठे फल बचाए। राम ने उनके निस्वार्थ प्रेम को अश्रुओं के साथ स्वीकार किया।',
+    storyEnglish: 'Fearing a single sour fruit might reach Rama, Shabari tasted every berry herself—and the Lord ate them with tears honoring her pure devotion.',
+    lesson: 'भगवान को क्या प्रिय है—महंगा चढ़ावा या सच्ची भक्ति? कमेंट में जय श्री राम लिखें!',
+    lessonEnglish: 'What touches God more—grand offerings or pure devotion? Comment Jai Shri Ram!',
+    captionHook: 'The heartwarming reason Lord Rama ate Mother Shabari pre-tasted berries! 🏹',
+    commentQuestion: 'Bhagwan ko kya sabse zyada priya hai — chadhava ya sachcha prem? Comment mein likho 👇',
+    hashtags: ['#SanatanDharma', '#Ramayana', '#JaiShriRam', '#HinduMythology', '#BhaktiStories'],
     visuals: ['elderly devotee shabari forest hermitage smiling', 'lord rama lakshmana accepting forest berries joy', 'sacred dandakaranya forest golden sunlight', 'lord rama blessing shabari tears of joy'],
-  },
-  {
-    id: 'gajendra_moksha_prayer',
-    deity: 'Lord Vishnu & Gajendra',
-    hook: 'जब महाबली गजेंद्र को मगरमच्छ ने गहरे जल में खींच लिया, तब उन्होंने अपनी अंतिम सांस में क्या किया?',
-    hookEnglish: 'When mighty Gajendra was dragged underwater by the crocodile, what saved him in his final breath?',
-    storyHindi: 'जब गजेंद्र का सारा बल समाप्त हो गया, तो उन्होंने जल में खिले एक कमल को अपनी सूंड से उठाकर भगवान नारायण को समर्पित किया और प्रभु तत्काल गरुड़ पर पधारे।',
-    storyEnglish: 'When his strength failed, Gajendra lifted a sacred lotus to Narayana with his trunk, and the Lord descended instantly on Garuda.',
-    lesson: 'जब अहंकार टूटता है और पूर्ण शरणागति होती है, तो परमात्मा एक क्षण में दौड़े चले आते हैं।',
-    lessonEnglish: 'When all ego surrenders completely to the Divine, help arrives in a single heartbeat.',
-    visuals: ['elephant king gajendra lifting lotus flower in river', 'golden garuda bird soaring across stormy skies', 'lord vishnu releasing sudarshan chakra divine glow', 'sacred lotus flower glowing divine river ganga'],
   },
   {
     id: 'markandeya_maha_mrityunjaya',
     deity: 'Lord Shiva & Sage Markandeya',
-    hook: 'जब यमराज ने सोलह वर्ष के ऋषि मार्कंडेय पर मृत्यु का पाश फेंका, तो साक्षात महादेव शिवलिंग से प्रकट हो गए!',
-    hookEnglish: 'When Yama cast his noose of death on 16-year-old Markandeya, Mahadev burst forth from the Shiva Lingam!',
-    storyHindi: 'सोलह वर्ष की अल्पायु में जब यमराज मार्कंडेय के प्राण हरने आए, तो बालक ने शिवलिंग को बाहों में भर लिया और त्रिशूलधारी महादेव ने प्रकट होकर यमराज को रोक दिया।',
-    storyEnglish: 'When Yama arrived for young Markandeya, the boy clasped the Shiva Lingam, and Mahadev manifested with his Trident to conquer death.',
-    lesson: 'महामृत्युंजय मंत्र और शिव की शरण में काल का भय भी शून्य हो जाता है।',
-    lessonEnglish: 'With true surrender to Mahadev, even the terror of time and mortality dissolves.',
+    headline: 'MAHADEV STOPPED YAMA FOR DEVOTEE!',
+    hook: 'जब यमराज बालक मार्कंडेय के प्राण लेने आए, तो शिवलिंग से क्या प्रकट हुआ?',
+    hookEnglish: 'When Death came for young Markandeya, what burst out of the Shiva Lingam?',
+    storyHindi: 'सोलह साल की उम्र में यमराज ने जैसे ही मृत्यु का पाश फेंका, मार्कंडेय शिवलिंग से लिपट गए। तभी त्रिशूल लेकर साक्षात महादेव प्रकट हुए और काल को भी रोक दिया!',
+    storyEnglish: 'As Yama cast his deadly noose on 16-year-old Markandeya, he clung to the Shiva Lingam—and Mahadev emerged with his Trident to conquer death itself!',
+    lesson: 'क्या सच्ची भक्ति काल को भी बदल सकती है? कमेंट में हर हर महादेव लिखें!',
+    lessonEnglish: 'Can pure devotion conquer even fate and time? Comment Har Har Mahadev!',
+    captionHook: 'When Yama arrived to claim Sage Markandeya—and Mahadev emerged from the Shivling! 🔱',
+    commentQuestion: 'Kya sachchi bhakti bhagya bhi badal sakti hai? Comment mein Har Har Mahadev likho 👇',
+    hashtags: ['#SanatanDharma', '#HarHarMahadev', '#LordShiva', '#HinduMythology', '#ShivKatha'],
     visuals: ['youth sage markandeya embracing shiva lingam', 'lord shiva appearing from glowing lingam trishul', 'sacred om namah shivaya glowing mantra smoke', 'lord yama offering prostration to mahadev'],
   },
   {
     id: 'prahlada_pillar_avatar',
     deity: 'Lord Narasimha & Prahlada',
-    hook: 'जब हिरण्यकश्यप ने खंभे पर प्रहार करके पूछा—कहाँ है तेरा भगवान? तब जो प्रकट हुआ उसने दैत्यराज का अहंकार चूर कर दिया!',
-    hookEnglish: 'When the tyrant struck the stone pillar demanding where God is, Lord Narasimha burst forth!',
-    storyHindi: 'दैत्यराज हिरण्यकश्यप ने गर्जना करते हुए खंभे पर गदा मारी तो खंभा चीरते हुए भगवान नृसिंह प्रकट हुए और भक्त प्रह्लाद की अटूट निष्ठा की रक्षा की।',
-    storyEnglish: 'When tyrant Hiranyakashipu struck the palace pillar, Lord Narasimha burst forth with a cosmic roar to shield his beloved devotee.',
-    lesson: 'भक्त की रक्षा के लिए परमात्मा हर कण में उपस्थित हैं—सत्य की कभी पराजय नहीं होती।',
-    lessonEnglish: 'The Divine resides in every atom to shield the righteous; truth can never be defeated.',
+    headline: 'WHERE IS YOUR GOD? PILLAR BROKE!',
+    hook: 'हिरण्यकश्यप ने पूछा—कहां है तेरा भगवान? और खंभे से जो निकला उसने होश उड़ा दिए!',
+    hookEnglish: 'Where is your God? The tyrant struck the pillar—and what emerged stunned the cosmos!',
+    storyHindi: 'जब दैत्यराज ने प्रह्लाद को मारने के लिए पत्थर के खंभे पर गदा मारी, तो उसी क्षण भगवान नृसिंह गरजते हुए प्रकट हुए और सिद्ध किया कि ईश्वर हर कण में हैं।',
+    storyEnglish: 'When the tyrant struck the stone pillar to kill little Prahlada, Lord Narasimha roared forth—proving the Divine protects devotees from every atom.',
+    lesson: 'क्या संकट में विश्वास ही सबसे बड़ी शक्ति है? कमेंट में हां या जय नरसिंह लिखें!',
+    lessonEnglish: 'Is faith our greatest shield in crisis? Comment YES below!',
+    captionHook: 'When tyrant Hiranyakashipu struck the palace pillar and Lord Narasimha roared forth! 🕉️',
+    commentQuestion: 'Kya mushkil waqt mein vishwas sabse badi taqat hai? Comment mein likho 👇',
+    hashtags: ['#SanatanDharma', '#LordVishnu', '#BhaktaPrahlad', '#HinduMythology', '#BhaktiStories'],
     visuals: ['young devotee prahlada serene folded hands', 'golden palace pillar cracking with blinding light', 'divine lord narasimha roaring halo of cosmic fire', 'sacred flower petals raining from heavens'],
-  },
-  {
-    id: 'dhruva_unwavering_tapasya',
-    deity: 'Lord Vishnu & Child Dhruva',
-    hook: 'एक पांच वर्ष के बालक की ऐसी हठ, जिसने वैकुंठ के सिंहासन को भी हिलाकर रख दिया!',
-    hookEnglish: 'A five-year-old boy whose resolute meditation shook the celestial throne of Vaikuntha!',
-    storyHindi: 'मधुवन के घने जंगल में बालक ध्रुव ने केवल एक पैर पर खड़े होकर नारायण का ऐसा ध्यान किया कि साक्षात वैकुंठनाथ को प्रकट होकर उन्हें अमर पद देना पड़ा।',
-    storyEnglish: 'In deep Madhuvana, young Dhruva meditated on one foot with such devotion that Lord Vishnu descended to grant him the eternal pole star.',
-    lesson: 'दृढ़ संकल्प और निष्काम साधना से असंभव लक्ष्य भी प्राप्त किया जा सकता है।',
-    lessonEnglish: 'With unwavering focus and dedication, even the highest spiritual goal is attained.',
-    visuals: ['child dhruva meditating in sacred forest riverbank', 'om namo bhagavate vasudevaya glowing aura', 'lord vishnu appearing touching child cheek conch', 'shining north star pole star glowing midnight sky'],
   },
   {
     id: 'adi_shankaracharya_kanakadhara',
     deity: 'Mata Lakshmi & Adi Shankaracharya',
-    hook: 'जब एक निर्धन ब्राह्मणी ने अपना एकमात्र सूखा आंवला दान कर दिया, तो उसके आंगन में सोने के आंवलों की वर्षा कैसे हुई?',
-    hookEnglish: 'When a destitute mother gifted her only dry berry in charity, golden berries rained from the skies!',
-    storyHindi: 'निर्धन ब्राह्मणी के पास देने को केवल एक सूखा आंवला था, जिसे देखकर बाल शंकराचार्य द्रवित हो गए और कनकधारा स्तोत्र की रचना करके सोने के आंवलों की वर्षा करा दी।',
-    storyEnglish: 'Moved by a destitute woman offering her only dry gooseberry, young Shankara recited the Kanakadhara hymn, raining golden berries from heaven.',
-    lesson: 'अभाव में भी देने का भाव ही दरिद्रता का नाश करता है और माता लक्ष्मी की कृपा लाता है।',
-    lessonEnglish: 'Generosity in times of scarcity dissolves poverty and invites divine abundance.',
+    headline: 'ONE DRY FRUIT BROUGHT RAIN OF GOLD!',
+    hook: 'सिर्फ एक सूखे आंवले के दान से झोपड़ी में सोने की बारिश कैसे हो गई?',
+    hookEnglish: 'How did donating one single dry fruit bring a rain of gold into a poor hut?',
+    storyHindi: 'एक निर्धन महिला के पास देने को कुछ नहीं था, उसने अपना आखिरी सूखा आंवला बाल शंकराचार्य को दे दिया। द्रवित होकर उन्होंने कनकधारा स्तोत्र गाया और माता लक्ष्मी ने स्वर्ण वर्षा कर दी!',
+    storyEnglish: 'Having nothing else, a poor mother gifted her only dry gooseberry to young Shankara. Moved, he chanted Kanakadhara—and Goddess Lakshmi rained golden fruits!',
+    lesson: 'मदद करने के लिए अमीर होना जरूरी है या बड़ा दिल? कमेंट में 1 या 2 लिखें!',
+    lessonEnglish: 'Does generosity require wealth or a kind heart? Comment 1 or 2!',
+    captionHook: 'How one dry fruit donated with love brought Goddess Lakshmi golden rain! 🌸',
+    commentQuestion: 'Madad karne ke liye paisa chahiye ya bada dil — 1 ya 2? Comment mein likho 👇',
+    hashtags: ['#SanatanDharma', '#MaaLakshmi', '#AdiShankaracharya', '#HinduMythology', '#VedicWisdom'],
     visuals: ['young monk adi shankara chanting sacred stotram', 'humble village hut yard golden light rays', 'golden amla fruits raining from celestial clouds', 'goddess lakshmi smiling golden lotus shower'],
   },
 ];
 
 /**
- * Dynamically synthesizes a fresh, non-repetitive Vedic Katha script.
- * Zero hardcoded scripts: Generates fresh structure and prompts every run.
+ * Dynamically synthesizes a tight 25-35s high-retention Vedic Katha / Sanatan script.
  */
 export async function generateSlot2Content(customTopic = null) {
   const occasion = getTodayOccasion();
@@ -141,46 +151,52 @@ export async function generateSlot2Content(customTopic = null) {
 
   // 1. Attempt dynamic AI generation with Gemini
   let aiData = null;
-  const systemPrompt = `You are an enlightened scholar and master storyteller of Vedic Katha, Sanatan Dharma, and Puranic traditions.
-You write powerful, emotionally moving, and highly engaging short-form video narrations in pure Hindi (Devanagari script for speech) with burned-in English subtitle translations.
-Follow the Vedic Katha Narrative Style:
-1. Hook (0–4s): Start with a dramatic twist, devotion/boon tension, or emotional question that immediately grabs the viewer.
-2. Story Beats (4–35s): Tell one focused mythological episode with clear progression—setup, turning point/conflict, and resolution.
-3. Takeaway (last 3–5s): End with a crisp spiritual lesson or traditional significance tied to the story.
+  const systemPrompt = `You are a master short-form storyteller of Sanatan Dharma, Vedic Katha, and Puranic mysteries.
+Write a TIGHT, high-retention 25-35 second short-form script (STRICTLY 55-68 Hindi words total across hook + story + ending) in pure Devanagari Hindi for Edge TTS, paired with punchy English subtitles.
 
-CRITICAL PRONUNCIATION INSTRUCTION (SPEECH VOICEOVER):
-- The speech will be read by Microsoft Edge TTS Hindi neural voice (hi-IN-MadhurNeural).
-- Write ALL Hindi fields ("hookHindi", "storyHindi", "takeawayHindi") 100% in pure Devanagari script.
-- NEVER use Latin/English letters inside Hindi voiceover fields.
+STRICT HIGH-RETENTION STRUCTURE (ZERO SLOW INTRO OR FILLER):
+1. 0–2s Scroll-Stopper Hook (9-12 Hindi words): Open IMMEDIATELY with a mystery, twist, or shock question. Never start with "नमस्कार" or slow introductions.
+2. Core Story Beats (30-37 Hindi words): Rapid setup, dramatic turning point, and divine climax.
+3. Comment-Trigger Ending (final 3s, 14-18 Hindi words): Brief insight + direct 2-option viewer question or devotional comment prompt to trigger comments and rewatch loops!
 
-CRITICAL SUBTITLE INSTRUCTION:
-- Write crisp, grammatical, cinematic English translations in "hookEnglish", "storyEnglish", and "takeawayEnglish" for burned-in subtitles.
+CRITICAL VOICEOVER RULE:
+- Write ALL Hindi fields ("hookHindi", "storyHindi", "takeawayHindi") 100% in pure Devanagari script (no English letters inside speech fields).
 
-SINGLE-SOURCE VISUAL SCENE QUERIES:
-- Provide "visualSceneQueries": An array of 4 distinct, highly visual queries strictly locked to this exact deity or story. Never mix unrelated deities.`;
+CAPTION & OVERLAY METADATA:
+- "headline": Bold 3-5 English word scroll-stopper banner for top screen (ALL CAPS style, no emojis).
+- "captionHook": 1 crisp curious English/Hinglish sentence with natural keywords (e.g. Krishna, Shiva, Sanatan, Mahabharata).
+- "commentQuestion": 1 short engaging Hinglish question ending with 👇.
+- "hashtags": Array of 4-5 focused hashtags (e.g. ["#SanatanDharma", "#LordShiva", "#HinduMythology", "#BhaktiStories", "#ShivKatha"]).
+- "visualSceneQueries": Array of 6-8 distinct visual scene queries strictly locked to this exact deity/story.`;
 
-  const prompt = `Generate a brand-new, captivating Vedic Katha short-form video script.
-Topic Preference: ${topicSeed || 'Rare and profound episode from Puranas or Ramayana or Mahabharata'}
+  const prompt = `Generate a high-retention 25-35s Vedic Katha / Sanatan Dharma Reel script.
+Topic Preference: ${topicSeed || 'Captivating untold or dramatic episode from Puranas, Shiva Purana, Bhagavatam, or Ramayana'}
 Anti-Repeat Constraint (DO NOT repeat any of these recent topics):
 ${recentTopics.map((t) => `- ${t}`).join('\n')}
 
 Return JSON with this exact schema:
 {
-  "title": "Inspiring Title with Emojis (max 60 chars)",
+  "title": "Curiosity Title with Emoji (max 60 chars)",
+  "headline": "3-5 WORD BOLD HOOK BANNER",
   "deity": "Main Deity or Divine Figure",
-  "hookHindi": "Devanagari Hindi hook (0-4s)",
-  "hookEnglish": "English translation for hook subtitles",
-  "storyHindi": "Devanagari Hindi story beats with setup and turning point (4-35s)",
-  "storyEnglish": "English translation for story subtitles",
-  "takeawayHindi": "Devanagari Hindi spiritual lesson (last 3-5s)",
-  "takeawayEnglish": "English translation for takeaway subtitles",
+  "hookHindi": "Devanagari 0-2s scroll-stopper hook (9-12 words)",
+  "hookEnglish": "Punchy English translation of hook",
+  "storyHindi": "Devanagari fast turning point & climax (30-37 words)",
+  "storyEnglish": "Punchy English translation of story",
+  "takeawayHindi": "Devanagari final 3s insight + direct 2-option viewer question (14-18 words)",
+  "takeawayEnglish": "Punchy English translation of comment-trigger ending",
+  "captionHook": "1-line curious Reel caption hook with natural keywords",
+  "commentQuestion": "Engaging Hinglish comment question ending with 👇",
+  "hashtags": ["#SanatanDharma", "#HinduMythology", "#BhaktiStories", "#VedicWisdom", "#SanatanStories"],
   "visualSceneQueries": [
-    "scene 1 specific visual query matching story hook",
-    "scene 2 specific visual query matching story setup",
-    "scene 3 specific visual query matching turning point",
-    "scene 4 specific visual query matching divine resolution"
+    "scene 1 query matching hook",
+    "scene 2 query matching setting",
+    "scene 3 query matching character tension",
+    "scene 4 query matching turning point",
+    "scene 5 query matching divine climax",
+    "scene 6 query matching sacred resolution"
   ],
-  "tags": ["shorts", "sanatandharma", "devotional", "bhakti", "hinduism"]
+  "tags": ["sanatandharma", "devotional", "bhakti", "hindumythology"]
 }`;
 
   aiData = await generateGeminiJson({
@@ -192,27 +208,29 @@ Return JSON with this exact schema:
 
   // 2. Dynamic Procedural Synthesizer (Fallback when Gemini is offline)
   let chosenData;
-  if (aiData && aiData.title && aiData.hookHindi && aiData.storyHindi) {
+  if (aiData && aiData.title && aiData.hookHindi && aiData.storyHindi && aiData.takeawayHindi) {
     chosenData = aiData;
   } else {
-    logger.info('[Slot 2 Devotional] Using dynamic procedural Vedic katha synthesizer.');
-    // Pick an episode not on cooldown (prefer matching customTopic if provided)
+    logger.info('[Slot 2 Devotional] Using dynamic high-retention Vedic katha synthesizer.');
     let availableSeeds = VEDIC_EPISODE_SEEDS.filter(
       (s) => !isStoryOnCooldown('slot2', s.id, 21) && !isTopicRecentlyPublished(s.deity, 30)
     );
     if (topicSeed) {
-      const matched = VEDIC_EPISODE_SEEDS.filter(s =>
-        s.id.toLowerCase().includes(topicSeed.toLowerCase()) ||
-        s.deity.toLowerCase().includes(topicSeed.toLowerCase())
+      const matched = VEDIC_EPISODE_SEEDS.filter(
+        (s) =>
+          s.id.toLowerCase().includes(topicSeed.toLowerCase()) ||
+          s.deity.toLowerCase().includes(topicSeed.toLowerCase())
       );
       if (matched.length > 0) availableSeeds = matched;
     }
-    const seed = availableSeeds.length > 0
-      ? availableSeeds[Math.floor(Math.random() * availableSeeds.length)]
-      : VEDIC_EPISODE_SEEDS[Math.floor(Math.random() * VEDIC_EPISODE_SEEDS.length)];
+    const seed =
+      availableSeeds.length > 0
+        ? availableSeeds[Math.floor(Math.random() * availableSeeds.length)]
+        : VEDIC_EPISODE_SEEDS[Math.floor(Math.random() * VEDIC_EPISODE_SEEDS.length)];
 
     chosenData = {
-      title: `${seed.deity}: Divine Grace & Sacred Wisdom 🕉️`,
+      title: `${seed.deity}: Untold Sanatan Mystery 🕉️`,
+      headline: seed.headline,
       deity: seed.deity,
       hookHindi: seed.hook,
       hookEnglish: seed.hookEnglish,
@@ -220,8 +238,11 @@ Return JSON with this exact schema:
       storyEnglish: seed.storyEnglish,
       takeawayHindi: seed.lesson,
       takeawayEnglish: seed.lessonEnglish,
+      captionHook: seed.captionHook,
+      commentQuestion: seed.commentQuestion,
+      hashtags: seed.hashtags,
       visualSceneQueries: seed.visuals,
-      tags: ['shorts', 'sanatandharma', 'devotional', 'bhakti', 'dailywisdom', 'hinduism'],
+      tags: ['sanatandharma', 'devotional', 'bhakti', 'hindumythology'],
       seedId: seed.id,
     };
   }
@@ -229,7 +250,7 @@ Return JSON with this exact schema:
   // Record story usage
   recordUsedStory('slot2', chosenData.seedId || chosenData.title, chosenData.title);
 
-  // Format 3-part Vedic Katha progression
+  // Format 3-part high-retention Vedic Katha progression
   const formattedSegments = [
     {
       hindi: chosenData.hookHindi.trim(),
@@ -248,15 +269,16 @@ Return JSON with this exact schema:
   const voiceScript = formattedSegments.map((s) => s.hindi).join(' ');
   const subtitleText = formattedSegments.map((s) => s.english).join(' ');
 
-  // Single-source visual background: 4 scenes strictly locked to deity/story
-  const visualSceneQueries = Array.isArray(chosenData.visualSceneQueries) && chosenData.visualSceneQueries.length >= 3
-    ? chosenData.visualSceneQueries
-    : [
-        `${chosenData.deity} divine temple glowing lamps`,
-        `${chosenData.deity} holy darshan golden aura`,
-        `${chosenData.deity} sacred puja river aarti`,
-        `${chosenData.deity} peaceful spiritual blessings`
-      ];
+  // Single-source visual background: 6-8 scenes strictly locked to deity/story
+  const visualSceneQueries =
+    Array.isArray(chosenData.visualSceneQueries) && chosenData.visualSceneQueries.length >= 4
+      ? chosenData.visualSceneQueries
+      : [
+          `${chosenData.deity} divine temple glowing lamps`,
+          `${chosenData.deity} holy darshan golden aura`,
+          `${chosenData.deity} sacred puja river aarti`,
+          `${chosenData.deity} peaceful spiritual blessings`,
+        ];
 
   const primaryVisualQuery = visualSceneQueries[0];
   const secondaryVisualQuery = visualSceneQueries[1] || `${chosenData.deity} spiritual aura`;
@@ -265,20 +287,42 @@ Return JSON with this exact schema:
   // Background devotional music
   const bgMusicPath = path.join(config.assetsDir, 'audio', 'devotional.mp3');
 
-  const description = `${chosenData.title}\n\n` +
-    `🕉️ Sacred Sanatan Dharma & Vedic Wisdom:\n` +
-    `• Deity / Theme: ${chosenData.deity}\n` +
-    `• Katha: ${chosenData.hookEnglish || chosenData.title}\n` +
-    `• Devotional Hindi narration with burned-in English subtitles.\n\n` +
-    `Follow`;
+  const captionHook = chosenData.captionHook || chosenData.hookEnglish || chosenData.title;
+  const commentQuestion =
+    chosenData.commentQuestion || 'Aap is par kya sochte ho? Comment mein likho 👇';
+  const hashtags = getFocusedSlotHashtags(
+    'slot2',
+    chosenData.hashtags || chosenData.tags || [],
+    `${chosenData.title} ${chosenData.deity} ${captionHook}`
+  );
+
+  const description = formatHighDiscoveryCaption({
+    title: chosenData.title,
+    slot: 'slot2',
+    tags: chosenData.tags || [],
+    captionHook,
+    commentQuestion,
+    hashtags,
+  });
+
+  const rawHeadline = (chosenData.headline || chosenData.title)
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
+    .trim();
+  const headline = rawHeadline.length <= 42
+    ? rawHeadline
+    : rawHeadline.slice(0, 42).replace(/\s+\S*$/, '').trim();
 
   return {
     slot: 'slot2',
     slotName: 'Devotional (Sanatan Dharma Katha)',
     title: chosenData.title.slice(0, 95),
-    headline: chosenData.title.slice(0, 50),
+    headline,
     deity: chosenData.deity,
+    epicBadge: 'SANATAN DHARMA • KATHA',
     description,
+    captionHook,
+    commentQuestion,
+    hashtags,
     voiceScript,
     subtitleText,
     englishSubtitles: subtitleText,
@@ -290,15 +334,13 @@ Return JSON with this exact schema:
     clipPath: null,
     bgMusicPath,
     voice: config.voices.slot2,
-    pitch: '-2Hz',
-    rate: '-2%',
+    pitch: '-1Hz',
+    rate: '+6%',
     tags: [
-      'shorts',
       'sanatandharma',
       'devotional',
       'bhakti',
-      'vedickatha',
-      'hinduism',
+      'hindumythology',
       ...(chosenData.tags || []),
     ],
     categoryId: '22',

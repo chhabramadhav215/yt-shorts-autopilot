@@ -1,31 +1,25 @@
-name: Daily Automated YouTube Shorts Publisher
+name: Daily Automated Sanatan & Mythology Reels Publisher
 
 on:
   schedule:
-    # 5 Daily Slots in UTC (IST = UTC + 5:30):
-    # Slot 1: 09:00 AM IST -> 03:30 AM UTC
-    - cron: '30 3 * * *'
-    # Slot 2: 02:00 PM IST -> 08:30 AM UTC
-    - cron: '30 8 * * *'
-    # Slot 4: 05:00 PM IST -> 11:30 AM UTC
-    - cron: '30 11 * * *'
-    # Slot 3: 07:30 PM IST -> 02:00 PM UTC
+    # 2 Daily Peak IST Slots (IST = UTC + 5:30):
+    # Slot 2: 09:30 AM IST -> 04:00 AM UTC (Devotional / Sanatan Dharma)
+    - cron: '0 4 * * *'
+    # Slot 4: 07:30 PM IST -> 02:00 PM UTC (Epic Scriptures: Mahabharata, Ramayana, Bhagavad Gita)
     - cron: '0 14 * * *'
-    # Slot 5: 09:00 PM IST -> 03:30 PM UTC (Cricket / IPL Buzz)
-    - cron: '30 15 * * *'
 
   workflow_dispatch:
     inputs:
       slot:
         description: 'Target Slot to publish'
         required: true
-        default: 'slot1'
+        default: 'slot2'
         type: choice
         options:
-          - slot1
           - slot2
-          - slot3
           - slot4
+          - slot1
+          - slot3
           - slot5
           - slot6
       customTopic:
@@ -96,6 +90,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TARGET_SLOT: ${{ github.event.inputs.slot }}
+          SCHEDULE_CRON: ${{ github.event.schedule }}
           CUSTOM_TOPIC: ${{ github.event.inputs.customTopic }}
           PRIVACY_STATUS: ${{ github.event.inputs.privacy || 'public' }}
         run: node src/cloud_publisher.js

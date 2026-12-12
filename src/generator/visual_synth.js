@@ -11,7 +11,7 @@ import {
   fetchScriptureClip,
   getCategoryVideoPool,
 } from '../utils/media_fetcher.js';
-import { summarizeNewsHeadline, toTitleCase } from '../utils/text_utils.js';
+import { summarizeNewsHeadline, toTitleCase, wrapText } from '../utils/text_utils.js';
 import { generateCricketVisualBackground } from './cricket_synth.js';
 import { generateExplainerVisualBackground } from './explainer_synth.js';
 
@@ -67,12 +67,12 @@ export async function generateVisualOverlayImage({
     dotColor = '#ff007f';
     textColor = '#ffffff';
   } else if (slotType === 'slot2') {
-    const raw = (epicBadge || title || 'DAILY DIVINE WISDOM')
+    const raw = (epicBadge || 'SANATAN DHARMA • KATHA')
       .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
       .replace(/['":]/g, '')
       .trim()
-      .slice(0, 38);
-    badgeText = escapeXml(raw.toUpperCase() || 'SANATAN DHARMA 🕉️');
+      .slice(0, 36);
+    badgeText = escapeXml(raw.toUpperCase() || 'SANATAN DHARMA');
     borderColor = '#ffaa00';
     dotColor = '#ffd700';
     textColor = '#ffd700';
@@ -87,15 +87,41 @@ export async function generateVisualOverlayImage({
     dotColor = '#ff3333';
     textColor = '#ffffff';
   } else if (slotType === 'slot4') {
-    const raw = (epicBadge || 'SACRED SCRIPTURES & DHARMA')
+    const raw = (epicBadge || 'EPIC SCRIPTURES • UNTOLD')
       .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
       .replace(/['":]/g, '')
       .trim()
       .slice(0, 36);
-    badgeText = escapeXml(raw.toUpperCase() || 'SACRED SCRIPTURES 🔱');
+    badgeText = escapeXml(raw.toUpperCase() || 'SACRED SCRIPTURES');
     borderColor = '#ff9900';
     dotColor = '#ffaa00';
     textColor = '#ffd700';
+  }
+
+  // For Mythology / Sanatan slots (slot2 & slot4), render a bold high-contrast scroll-stopper headline
+  // inside the Instagram Reels top-center safe zone (x=70..910, y=68..288), leaving right-side icons clear.
+  const isMythologySlot = slotType === 'slot2' || slotType === 'slot4';
+  let hookBannerSvg = '';
+  if (isMythologySlot) {
+    const cleanHeadline = (headline || title || '')
+      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
+      .replace(/\|.*$/, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    if (cleanHeadline) {
+      const wrapped = wrapText(cleanHeadline.toUpperCase(), 21).slice(0, 2);
+      if (wrapped.length > 0) {
+        const boxHeight = wrapped.length === 2 ? 132 : 78;
+        const line1 = escapeXml(wrapped[0]);
+        const line2 = wrapped[1] ? escapeXml(wrapped[1]) : '';
+        hookBannerSvg = `
+          <rect x="75" y="138" width="830" height="${boxHeight}" rx="22" fill="#000000" fill-opacity="0.72" stroke="${borderColor}" stroke-opacity="0.65" stroke-width="2" />
+          <text x="490" y="${wrapped.length === 2 ? 194 : 192}" class="hook-line-1" text-anchor="middle">${line1}</text>
+          ${line2 ? `<text x="490" y="250" class="hook-line-2" fill="${textColor}" text-anchor="middle">${line2}</text>` : ''}
+        `;
+      }
+    }
   }
 
   const svg = `
@@ -105,25 +131,39 @@ export async function generateVisualOverlayImage({
           .pill-text {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             font-weight: 900;
-            font-size: 24px;
-            letter-spacing: 0.5px;
+            font-size: 22px;
+            letter-spacing: 0.8px;
+          }
+          .hook-line-1 {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-weight: 900;
+            font-size: 46px;
+            fill: #ffffff;
+            letter-spacing: 0.4px;
+          }
+          .hook-line-2 {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-weight: 900;
+            font-size: 46px;
+            letter-spacing: 0.4px;
           }
         </style>
-        <!-- Sleek Top Vignette Gradient for badge readability -->
+        <!-- Sleek Top Vignette Gradient for badge & headline readability -->
         <linearGradient id="topVignette" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#000000" stop-opacity="0.75" />
-          <stop offset="60%" stop-color="#000000" stop-opacity="0.25" />
+          <stop offset="0%" stop-color="#000000" stop-opacity="0.82" />
+          <stop offset="65%" stop-color="#000000" stop-opacity="0.32" />
           <stop offset="100%" stop-color="#000000" stop-opacity="0.0" />
         </linearGradient>
       </defs>
 
       <!-- Top Subtle Gradient -->
-      <rect x="0" y="0" width="1080" height="240" fill="url(#topVignette)" />
+      <rect x="0" y="0" width="1080" height="330" fill="url(#topVignette)" />
 
-      <!-- Sleek Top Hook Pill at y=110 (Max 1 clean line, clean semi-transparent dark pill) -->
-      <rect x="190" y="85" width="700" height="52" rx="26" fill="#000000" fill-opacity="0.75" stroke="${borderColor}" stroke-width="2" />
-      <circle cx="225" cy="111" r="7" fill="${dotColor}" />
-      <text x="540" y="119" class="pill-text" fill="${textColor}" text-anchor="middle">${badgeText}</text>
+      <!-- Sleek Top Hook Pill (shifted slightly left-centered inside Instagram safe zone x=140..840) -->
+      <rect x="140" y="72" width="700" height="48" rx="24" fill="#000000" fill-opacity="0.78" stroke="${borderColor}" stroke-width="2" />
+      <circle cx="176" cy="96" r="7" fill="${dotColor}" />
+      <text x="490" y="104" class="pill-text" fill="${textColor}" text-anchor="middle">${badgeText}</text>
+      ${hookBannerSvg}
     </svg>
   `;
 
@@ -208,37 +248,60 @@ export async function generateVisualBackground({
   }
 
   // =================================================================
-  // SLOTS 1, 2, 3, 4: Dynamic Multi-Clip Moving Video Sequences (3-5 clips)
-  // Switching scenes every 4-6 seconds with 100% full-bleed vertical moving video
+  // SLOTS 1, 2, 3, 4: Dynamic Multi-Clip Moving Video Sequences
+  // Slots 2 & 4 use fast ~2.5-3.5s scene pacing (8-12 cuts) for high retention.
   // =================================================================
-  logger.info(`Fetching multi-clip moving video sequence for [${slotType.toUpperCase()}] (${roundDur}s)...`);
+  const isFastMythologyPacing = slotType === 'slot2' || slotType === 'slot4';
+  const targetSceneCount = isFastMythologyPacing
+    ? Math.max(8, Math.min(12, Math.round(roundDur / 3.0)))
+    : 4;
 
-  const clips = await fetchMultiClipSequence({
+  logger.info(`Fetching multi-clip moving video sequence for [${slotType.toUpperCase()}] (${roundDur}s, ${targetSceneCount} scenes)...`);
+
+  const rawClips = await fetchMultiClipSequence({
     slotType,
     title: headline || title,
     visualSceneQueries,
-    count: 4,
+    count: isFastMythologyPacing ? Math.min(8, targetSceneCount) : 4,
     clipPath,
     deity,
     epic,
   });
 
-  const numClips = clips.length;
+  // Expand rawClips cleanly to targetSceneCount without consecutive duplicates
+  const timelineClips = [];
+  if (rawClips.length > 0) {
+    let idx = 0;
+    while (timelineClips.length < targetSceneCount) {
+      const candidate = rawClips[idx % rawClips.length];
+      const occurrence = Math.floor(idx / rawClips.length);
+      timelineClips.push({
+        file: candidate,
+        occurrence,
+      });
+      idx++;
+    }
+  }
+
+  const numClips = timelineClips.length;
   const segDur = roundDur / numClips;
-  logger.info(`Stitching ${numClips} moving video clips (~${segDur.toFixed(1)}s per scene) into true 9:16 vertical`);
+  logger.info(`Stitching ${numClips} moving video scenes (~${segDur.toFixed(1)}s per cut) into true 9:16 vertical`);
 
   const ffmpegArgs = ['-y', '-loglevel', 'error'];
   const filterParts = [];
 
-  // True full-bleed center-crop scaling for each clip:
-  // scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30
-  // Fills 100% of the 1080x1920 screen edge-to-edge with zero black bars!
-  clips.forEach((c, idx) => {
-    ffmpegArgs.push('-stream_loop', '-1', '-i', c);
-    filterParts.push(`[${idx}:v]trim=0:${segDur.toFixed(3)},setpts=PTS-STARTPTS,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30[v_seg_${idx}]`);
+  // True full-bleed center-crop scaling for each clip cut:
+  // If a clip is revisited later in the timeline, offset start (-ss 2.5) and apply subtle tighter crop for a fresh angle.
+  timelineClips.forEach((seg, idx) => {
+    const startOffset = seg.occurrence > 0 ? String(((seg.occurrence * 1.5) % 3).toFixed(1)) : '0';
+    ffmpegArgs.push('-stream_loop', '-1', '-ss', startOffset, '-i', seg.file);
+    const cropFilter = seg.occurrence % 2 === 1
+      ? 'scale=1220:2160:force_original_aspect_ratio=increase,crop=1080:1920'
+      : 'scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920';
+    filterParts.push(`[${idx}:v]trim=0:${segDur.toFixed(3)},setpts=PTS-STARTPTS,${cropFilter},setsar=1,fps=30[v_seg_${idx}]`);
   });
 
-  const segConcatInputs = clips.map((_, idx) => `[v_seg_${idx}]`).join('');
+  const segConcatInputs = timelineClips.map((_, idx) => `[v_seg_${idx}]`).join('');
   filterParts.push(`${segConcatInputs}concat=n=${numClips}:v=1:a=0[v_moving]`);
 
   // Render sleek modern overlay PNG (Only top hook pill + subtle top vignette)

@@ -18,12 +18,30 @@ import { publishToMetaReels } from './social/meta_publisher.js';
 import { recordPublishedTopic, recordUsedClip } from './utils/publish_history.js';
 
 /**
+ * Resolves automatic Mythology/Sanatan slot based on IST time (morning/pre-noon -> slot2, afternoon/evening -> slot4).
+ * Keeps explicit manual slot overrides intact when specified.
+ * @param {string} [slot='auto']
+ * @param {Date} [now=new Date()]
+ * @returns {string}
+ */
+export function resolvePipelineSlot(slot = 'auto', now = new Date()) {
+  const normalized = String(slot || 'auto').trim().toLowerCase();
+  if (normalized && normalized !== 'auto') {
+    return normalized;
+  }
+  const istMinutesTotal = now.getUTCHours() * 60 + now.getUTCMinutes() + 330;
+  const istHour = Math.floor((istMinutesTotal % 1440) / 60);
+  return istHour < 12 ? 'slot2' : 'slot4';
+}
+
+/**
  * Generates the complete 1080x1920 Short video without uploading
- * @param {string} slot - 'slot1' | 'slot2' | 'slot3'
+ * @param {string} slot - 'slot1' | 'slot2' | 'slot3' | 'slot4' | 'slot5' | 'slot6' | 'auto'
  * @param {string} [customTopic] - Optional user override
  * @returns {Promise<Object>} Generated video details and metadata
  */
 export async function generateShortVideo(slot, customTopic = null) {
+  slot = resolvePipelineSlot(slot);
   // Ensure background audio beds exist
   await ensureAudioBeds();
 
@@ -157,6 +175,9 @@ export async function generateShortVideo(slot, customTopic = null) {
     title: content.title,
     headline: content.headline || content.title,
     description: content.description,
+    captionHook: content.captionHook || '',
+    commentQuestion: content.commentQuestion || '',
+    hashtags: content.hashtags || [],
     tags: content.tags,
     categoryId: content.categoryId,
     videoPath: finalVideoPath,
@@ -226,6 +247,9 @@ export async function publishShort(slot, customTopic = null, privacyStatus = nul
       description: generated.description,
       tags: generated.tags,
       slot: generated.slot || slot,
+      captionHook: generated.captionHook || '',
+      commentQuestion: generated.commentQuestion || '',
+      hashtags: generated.hashtags || [],
     });
   } catch (metaErr) {
     logger.warn(`Meta publishing encountered an error: ${metaErr.message}`);

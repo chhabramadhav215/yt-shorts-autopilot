@@ -183,13 +183,14 @@ export function generateAssSubtitles({
   const primaryColor = '&H0000FFFF'; // Bright Yellow
   const outlineColor = '&H00000000'; // Deep Black
   const backColor = '&H80000000';
-  const fontSize = 68;
+  const fontSize = 62;
 
-  // Lower-middle safe zone: marginV=500 -> baseline at y = 1920 - 500 = 1420 (fits y=1320 to 1480)
-  // Leaves bottom 15% (y > 1620) and right edge (x > 940) completely empty
-  const marginV = 500;
-  const marginL = 80;
-  const marginR = 160;
+  // Instagram Reels & YouTube Shorts safe zone:
+  // marginV=540 -> baseline at y = 1920 - 540 = 1380 (above bottom caption & audio bar at y > 1520)
+  // marginL=85, marginR=205 -> text width constrained to x = 85..875, away from right-side icons (x > 910)
+  const marginV = 540;
+  const marginL = 85;
+  const marginR = 205;
 
   // Generate ASS script header (1080x1920)
   let ass = `[Script Info]

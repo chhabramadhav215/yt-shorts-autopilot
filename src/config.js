@@ -51,13 +51,18 @@ export const config = {
   },
 
   cron: {
-    slot1: process.env.SLOT1_CRON || '0 9 * * *',   // 9:00 AM Morning
-    slot2: process.env.SLOT2_CRON || '0 14 * * *',  // 2:00 PM Afternoon
-    slot4: process.env.SLOT4_CRON || '0 17 * * *',  // 5:00 PM Evening (Epic Scriptures & Wisdom)
-    slot3: process.env.SLOT3_CRON || '30 19 * * *', // 7:30 PM Night
-    slot5: process.env.SLOT5_CRON || '0 21 * * *',  // 9:00 PM Night (Prime IPL & Cricket Buzz)
-    slot6: process.env.SLOT6_CRON || '30 22 * * *', // 10:30 PM Night (Cricket Tactical Explainer)
+    slot1: process.env.SLOT1_CRON || '0 9 * * *',   // 9:00 AM Morning (manual override only)
+    slot2: process.env.SLOT2_CRON || '30 9 * * *',  // 9:30 AM IST Peak (Devotional / Sanatan Dharma)
+    slot4: process.env.SLOT4_CRON || '30 19 * * *', // 7:30 PM IST Peak (Epic Scriptures: Mahabharata, Ramayana, Gita)
+    slot3: process.env.SLOT3_CRON || '30 19 * * *', // Manual override only
+    slot5: process.env.SLOT5_CRON || '0 21 * * *',  // Manual override only
+    slot6: process.env.SLOT6_CRON || '30 22 * * *', // Manual override only
     timezone: process.env.TIMEZONE || 'Asia/Kolkata',
+  },
+
+  nicheLock: {
+    enabled: process.env.NICHE_LOCK !== 'false',
+    allowedSlots: ['slot2', 'slot4'],
   },
 
   voices: {

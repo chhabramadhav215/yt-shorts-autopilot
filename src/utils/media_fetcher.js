@@ -291,7 +291,7 @@ export async function fetchMultiClipSequence({
   deity = null,
   epic = null,
 }) {
-  const targetCount = Math.max(3, Math.min(5, count));
+  const targetCount = Math.max(3, Math.min(12, count));
   const selectedClips = [];
   const selectedKeys = new Set();
 

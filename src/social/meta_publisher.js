@@ -4,7 +4,7 @@ import { execFile } from 'child_process';
 import ffmpegStatic from 'ffmpeg-static';
 import { logger } from '../utils/logger.js';
 import { config } from '../config.js';
-import { sanitizeCaptionAndAttribution, getSlotTrendingHashtags, formatCaptionWithFollow } from '../utils/text_utils.js';
+import { sanitizeCaptionAndAttribution, getSlotTrendingHashtags, formatHighDiscoveryCaption } from '../utils/text_utils.js';
 
 const META_GRAPH_VERSION = 'v20.0';
 const GRAPH_API_BASE = `https://graph.facebook.com/${META_GRAPH_VERSION}`;
@@ -891,6 +891,9 @@ export async function publishToMetaReels({
   tags = [],
   customCaption = null,
   slot = null,
+  captionHook = '',
+  commentQuestion = '',
+  hashtags = [],
 }) {
   const accessToken =
     process.env.META_ACCESS_TOKEN ||
@@ -931,8 +934,17 @@ export async function publishToMetaReels({
     };
   }
 
-  // Format clean caption ending with "Follow" (removing any generic "Video by ..." or channel credits)
-  const caption = formatCaptionWithFollow({ title, description, customCaption });
+  // Format clean high-discovery 3-part caption (Hook -> Comment-trigger + Follow CTA -> 4-5 focused hashtags)
+  const caption = formatHighDiscoveryCaption({
+    title,
+    description,
+    customCaption,
+    slot,
+    tags,
+    captionHook,
+    commentQuestion,
+    hashtags,
+  });
 
   const results = { published: true };
 

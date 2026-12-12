@@ -575,34 +575,166 @@ export function sanitizeCaptionAndAttribution(text) {
 }
 
 /**
- * Formats a clean caption or description that keeps title/hook/summary clean and simply ends with "Follow".
- * Ensures zero "Video by ..." attribution or spammy hashtag blocks.
+ * Returns 4-5 focused, topic-matched hashtags (with leading #) based on slot, tags, and topic text.
+ * Never returns spammy hashtag dumps.
+ * @param {string} slot
+ * @param {string[]} [customTags=[]]
+ * @param {string} [contextText='']
+ * @returns {string[]}
+ */
+export function getFocusedSlotHashtags(slot = '', customTags = [], contextText = '') {
+  const slotKey = String(slot || '').toLowerCase();
+  const ctx = `${contextText} ${(customTags || []).join(' ')}`.toLowerCase();
+
+  const normalizeHash = (tag) => {
+    const cleaned = String(tag || '').replace(/^#+/, '').replace(/[^a-zA-Z0-9]/g, '');
+    return cleaned.length > 2 ? `#${cleaned}` : null;
+  };
+
+  // Pick curated 5-tag set strictly matched to deity / scripture subject
+  let curated = [];
+  if (/shiva|mahadev|shivling|markandeya|kailash|neelkanth/.test(ctx)) {
+    curated = ['#SanatanDharma', '#HarHarMahadev', '#LordShiva', '#HinduMythology', '#ShivKatha'];
+  } else if (/ramayana|rama\b|ram\b|shabari|bharata|hanuman|ayodhya|paduka/.test(ctx)) {
+    curated = ['#SanatanDharma', '#Ramayana', '#JaiShriRam', '#HinduMythology', '#SanatanStories'];
+  } else if (/mahabharata|karna|yudhishthira|yaksha|vidura|arjuna|dronacharya|bhishma|kurukshetra|shibi/.test(ctx)) {
+    curated = ['#SanatanDharma', '#Mahabharata', '#HinduMythology', '#BhagavadGita', '#SanatanStories'];
+  } else if (/krishna|sudama|rukmini|gita|dwarka|vrindavan/.test(ctx)) {
+    curated = ['#SanatanDharma', '#LordKrishna', '#Mahabharata', '#BhagavadGita', '#HinduMythology'];
+  } else if (/vishnu|narasimha|prahlada|dhruva|gajendra|bhrigu|yama|nachiketa/.test(ctx)) {
+    curated = ['#SanatanDharma', '#LordVishnu', '#HinduMythology', '#BhaktiStories', '#VedicWisdom'];
+  } else if (/lakshmi|shankaracharya|kanakadhara|devi/.test(ctx)) {
+    curated = ['#SanatanDharma', '#HinduMythology', '#BhaktiStories', '#VedicWisdom', '#SanatanStories'];
+  } else if (slotKey.includes('slot2') || slotKey.includes('devotional')) {
+    curated = ['#SanatanDharma', '#HinduMythology', '#BhaktiStories', '#VedicWisdom', '#SanatanStories'];
+  } else if (slotKey.includes('slot4') || slotKey.includes('scriptures')) {
+    curated = ['#SanatanDharma', '#Mahabharata', '#Ramayana', '#HinduMythology', '#BhagavadGita'];
+  } else {
+    curated = getSlotTrendingHashtags(slot, customTags).slice(0, 5).map((t) => `#${t.replace(/^#+/, '')}`);
+  }
+
+  // Merge any valid explicit hashtags from customTags (skipping generic #shorts), capping at 5
+  const seen = new Set();
+  const result = [];
+  for (const raw of customTags || []) {
+    const h = normalizeHash(raw);
+    if (!h) continue;
+    const lower = h.toLowerCase();
+    if (lower === '#shorts' || lower === '#reels' || lower === '#viralshorts') continue;
+    if (!seen.has(lower) && result.length < 5) {
+      seen.add(lower);
+      result.push(h);
+    }
+  }
+
+  for (const h of curated) {
+    const lower = h.toLowerCase();
+    if (!seen.has(lower) && result.length < 5) {
+      seen.add(lower);
+      result.push(h);
+    }
+  }
+
+  return result.slice(0, 5);
+}
+
+/**
+ * Formats a clean, high-discovery 3-part caption:
+ *   Line 1: 1-line curious hook/summary with natural topic keywords
+ *   Line 2: Direct comment-trigger question + short follow CTA
+ *   Line 3: Exactly 4-5 focused, topic-matched hashtags
+ * Strips all "Video by ...", channel credits, and fair-use boilerplate.
  * @param {Object} params
  * @param {string} params.title
  * @param {string} [params.description='']
  * @param {string} [params.customCaption=null]
+ * @param {string} [params.slot='']
+ * @param {string[]} [params.tags=[]]
+ * @param {string} [params.captionHook='']
+ * @param {string} [params.commentQuestion='']
+ * @param {string[]} [params.hashtags=[]]
  * @returns {string}
  */
-export function formatCaptionWithFollow({ title, description = '', customCaption = null }) {
+export function formatHighDiscoveryCaption({
+  title = '',
+  description = '',
+  customCaption = null,
+  slot = '',
+  tags = [],
+  captionHook = '',
+  commentQuestion = '',
+  hashtags = [],
+}) {
   if (customCaption) {
     const cleanCustom = sanitizeCaptionAndAttribution(customCaption);
-    return `${cleanCustom}\n\nFollow`.replace(/(?:\n\s*Follow\s*)+$/i, '\n\nFollow').trim();
+    const existingTags = (customCaption.match(/#[a-zA-Z0-9_]+/g) || []).slice(0, 5);
+    const finalTags =
+      existingTags.length >= 4
+        ? existingTags
+        : getFocusedSlotHashtags(slot, [...hashtags, ...tags], `${title} ${customCaption}`);
+    const hasFollow = /follow\s+for\s+daily/i.test(cleanCustom);
+    const body = hasFollow
+      ? cleanCustom
+      : `${cleanCustom}\n\n${commentQuestion || 'Aap is par kya sochte ho? Comment mein likho 👇'}\nFollow for daily Sanatan stories.`;
+    return `${body}\n\n${finalTags.join(' ')}`.trim();
   }
 
-  const cleanDesc = sanitizeCaptionAndAttribution(description);
-  let baseText = '';
+  // Line 1: 1-line curious hook/summary
+  let rawLine1 = (captionHook || '').trim();
+  if (!rawLine1) {
+    const cleanDesc = sanitizeCaptionAndAttribution(description);
+    const meaningfulLines = cleanDesc
+      .split('\n')
+      .map((l) => l.trim())
+      .filter((l) => l && !/^follow\b/i.test(l) && !/comment\s+mein\s+likho/i.test(l));
+    rawLine1 = meaningfulLines[0] || title || '';
+  }
+  const line1 = sanitizeCaptionAndAttribution(rawLine1)
+    .replace(/\s*\n+\s*/g, ' ')
+    .trim();
 
-  if (cleanDesc) {
-    if (title && !cleanDesc.toLowerCase().startsWith(title.toLowerCase().slice(0, 30))) {
-      baseText = `${title}\n\n${cleanDesc}`;
-    } else {
-      baseText = cleanDesc;
+  // Line 2: Comment-trigger question + short follow line
+  let resolvedQuestion = sanitizeCaptionAndAttribution(commentQuestion || '')
+    .replace(/\s*\n+\s*/g, ' ')
+    .trim();
+  if (!resolvedQuestion && description) {
+    const descQuestionLine = sanitizeCaptionAndAttribution(description)
+      .split('\n')
+      .map((l) => l.trim())
+      .find((l) => l.includes('?') || /comment\s+mein\s+likho/i.test(l));
+    if (descQuestionLine && descQuestionLine !== line1) {
+      resolvedQuestion = descQuestionLine;
     }
-  } else {
-    baseText = title || '';
+  }
+  if (!resolvedQuestion) {
+    resolvedQuestion = 'Aap is par kya sochte ho? Comment mein likho 👇';
   }
 
-  return `${baseText}\n\nFollow`.replace(/(?:\n\s*Follow\s*)+$/i, '\n\nFollow').trim();
+  const slotKey = String(slot || '').toLowerCase();
+  const isMythologySlot =
+    !slotKey ||
+    slotKey.includes('slot2') ||
+    slotKey.includes('slot4') ||
+    slotKey.includes('devo') ||
+    slotKey.includes('scrip');
+  const followLine = isMythologySlot
+    ? 'Follow for daily Sanatan stories.'
+    : 'Follow for daily stories.';
+  const line2 = `${resolvedQuestion}\n${followLine}`;
+
+  // Line 3: Exactly 4-5 focused, topic-matched hashtags
+  const tagInputs = hashtags && hashtags.length > 0 ? hashtags : tags;
+  const line3 = getFocusedSlotHashtags(slot, tagInputs, `${title} ${line1} ${description}`).join(' ');
+
+  return `${line1}\n\n${line2}\n\n${line3}`.trim();
+}
+
+/**
+ * Formats caption using the High-Discovery 3-part format (hook summary, comment trigger + Follow CTA, 4-5 hashtags).
+ * Kept exported as formatCaptionWithFollow for backward compatibility across callers.
+ */
+export function formatCaptionWithFollow(options) {
+  return formatHighDiscoveryCaption(options);
 }
 
 /**
