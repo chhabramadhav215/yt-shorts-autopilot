@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-13T05:29:06.424Z",
+  "lastUpdated": "2026-12-13T18:51:05.047Z",
   "publishedTopics": [
     {
       "hash": "db622f8691f867816be2fce231dce821",
@@ -1333,6 +1333,16 @@
       "publishedAt": "2026-12-13T05:29:06.424Z",
       "instagramUrl": "https://www.instagram.com/reel/Dg4IMCTh8e0/",
       "facebookUrl": "https://www.facebook.com/watch/?v=2131240581611862"
+    },
+    {
+      "hash": "b4728f0c49b4163a9a9f11fe18a81c37",
+      "slot": "slot2",
+      "title": "Lord Rama & Shabari: Untold Sanatan Mystery 🕉️",
+      "headline": "WHY SHRI RAM ATE TASTED BERRIES?",
+      "url": "https://www.instagram.com/reel/Dg5j98nxSbG/",
+      "publishedAt": "2026-12-13T18:51:05.047Z",
+      "instagramUrl": "https://www.instagram.com/reel/Dg5j98nxSbG/",
+      "facebookUrl": "https://www.facebook.com/watch/?v=1569979365162989"
     }
   ],
   "usedVideoClips": [
@@ -3511,6 +3521,36 @@
       "slot": "slot4",
       "type": "video",
       "usedAt": "2026-12-13T05:27:40.034Z"
+    },
+    {
+      "id": "ram_mandir_divine_jyoti.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-13T18:49:12.844Z"
+    },
+    {
+      "id": "ganga_haridwar_aarti.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-13T18:49:13.092Z"
+    },
+    {
+      "id": "temple_sacred_aarti.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-13T18:49:13.349Z"
+    },
+    {
+      "id": "ramayana_lanka_vijay.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-13T18:49:13.574Z"
+    },
+    {
+      "id": "ramayana_rama.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-13T18:49:13.799Z"
     }
   ],
   "usedScriptures": [],
@@ -3742,6 +3782,12 @@
       "slot": "slot4",
       "title": "King Shibi Ultimate Sacrifice 🕉️ | Mahabharata",
       "usedAt": "2026-12-13T05:27:18.942Z"
+    },
+    {
+      "id": "shabari_tasted_berries",
+      "slot": "slot2",
+      "title": "Lord Rama & Shabari: Untold Sanatan Mystery 🕉️",
+      "usedAt": "2026-12-13T18:49:01.470Z"
     }
   ]
 }
