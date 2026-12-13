@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-12T14:16:03.268Z",
+  "lastUpdated": "2026-12-13T05:29:06.424Z",
   "publishedTopics": [
     {
       "hash": "db622f8691f867816be2fce231dce821",
@@ -1323,6 +1323,16 @@
       "publishedAt": "2026-12-12T14:16:03.268Z",
       "instagramUrl": "https://www.instagram.com/reel/Dg2ftKNQh5Z/",
       "facebookUrl": "https://www.facebook.com/watch/?v=1917247693051430"
+    },
+    {
+      "hash": "4a3c97fc5f502db383375ecb5904ba77",
+      "slot": "slot4",
+      "title": "King Shibi Ultimate Sacrifice 🕉️ | Mahabharata",
+      "headline": "KING WEIGHED HIMSELF FOR A DOVE!",
+      "url": "https://www.instagram.com/reel/Dg4IMCTh8e0/",
+      "publishedAt": "2026-12-13T05:29:06.424Z",
+      "instagramUrl": "https://www.instagram.com/reel/Dg4IMCTh8e0/",
+      "facebookUrl": "https://www.facebook.com/watch/?v=2131240581611862"
     }
   ],
   "usedVideoClips": [
@@ -3453,6 +3463,54 @@
       "slot": "slot4",
       "type": "video",
       "usedAt": "2026-12-12T14:14:23.352Z"
+    },
+    {
+      "id": "bhishma_gangaputra_oath.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-13T05:27:38.891Z"
+    },
+    {
+      "id": "kurukshetra_geeta_updesh.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-13T05:27:39.067Z"
+    },
+    {
+      "id": "geeta_saar.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-13T05:27:39.243Z"
+    },
+    {
+      "id": "karna_daan.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-13T05:27:39.343Z"
+    },
+    {
+      "id": "bhishma_pratigya.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-13T05:27:39.514Z"
+    },
+    {
+      "id": "arjuna_dhanush_focus.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-13T05:27:39.681Z"
+    },
+    {
+      "id": "ganga_haridwar_aarti.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-13T05:27:39.856Z"
+    },
+    {
+      "id": "krishna_flute_divine.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-13T05:27:40.034Z"
     }
   ],
   "usedScriptures": [],
@@ -3678,6 +3736,12 @@
       "slot": "slot4",
       "title": "When Krishna Almost Broke His Own Vow 🕉️ | Mahabharata",
       "usedAt": "2026-12-12T14:14:08.152Z"
+    },
+    {
+      "id": "king_shibi_and_the_hawk",
+      "slot": "slot4",
+      "title": "King Shibi Ultimate Sacrifice 🕉️ | Mahabharata",
+      "usedAt": "2026-12-13T05:27:18.942Z"
     }
   ]
 }
