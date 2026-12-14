@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-14T06:13:25.260Z",
+  "lastUpdated": "2026-12-14T20:44:26.850Z",
   "publishedTopics": [
     {
       "hash": "db622f8691f867816be2fce231dce821",
@@ -1360,6 +1360,16 @@
       "url": "https://www.facebook.com/watch/?v=2262200458045901",
       "publishedAt": "2026-12-14T06:13:25.260Z",
       "facebookUrl": "https://www.facebook.com/watch/?v=2262200458045901"
+    },
+    {
+      "hash": "eae95ab5aacbf4180bb5e8e733522e0c",
+      "slot": "slot2",
+      "title": "Mata Lakshmi & Adi Shankaracharya: Untold Sanatan Mystery 🕉️",
+      "headline": "ONE DRY FRUIT BROUGHT RAIN OF GOLD!",
+      "url": "https://www.instagram.com/reel/Dg8VvlghIeE/",
+      "publishedAt": "2026-12-14T20:44:26.850Z",
+      "instagramUrl": "https://www.instagram.com/reel/Dg8VvlghIeE/",
+      "facebookUrl": "https://www.facebook.com/watch/?v=1510653961181929"
     }
   ],
   "usedVideoClips": [
@@ -3616,6 +3626,36 @@
       "slot": "slot4",
       "type": "video",
       "usedAt": "2026-12-14T04:44:53.099Z"
+    },
+    {
+      "id": "vishnu_vaikuntha_darshan.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-14T20:42:53.015Z"
+    },
+    {
+      "id": "ganga_haridwar_aarti.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-14T20:42:53.222Z"
+    },
+    {
+      "id": "temple_sacred_aarti.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-14T20:42:53.426Z"
+    },
+    {
+      "id": "sudarshana_chakra_divine.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-14T20:42:53.624Z"
+    },
+    {
+      "id": "vishwaroop_darshan.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-14T20:42:53.824Z"
     }
   ],
   "usedScriptures": [],
@@ -3859,6 +3899,12 @@
       "slot": "slot4",
       "title": "Vidura Unbroken Dharma Stand 🕉️ | Mahabharata",
       "usedAt": "2026-12-14T04:44:42.229Z"
+    },
+    {
+      "id": "adi_shankaracharya_kanakadhara",
+      "slot": "slot2",
+      "title": "Mata Lakshmi & Adi Shankaracharya: Untold Sanatan Mystery 🕉️",
+      "usedAt": "2026-12-14T20:42:41.928Z"
     }
   ]
 }
