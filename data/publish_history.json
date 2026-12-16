@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-16T06:53:17.675Z",
+  "lastUpdated": "2026-12-16T15:04:28.432Z",
   "publishedTopics": [
     {
       "hash": "db622f8691f867816be2fce231dce821",
@@ -1400,6 +1400,16 @@
       "publishedAt": "2026-12-16T06:53:17.675Z",
       "instagramUrl": "https://www.instagram.com/reel/DhAANSmvSp-/",
       "facebookUrl": "https://www.facebook.com/watch/?v=2399929090756178"
+    },
+    {
+      "hash": "f6082a7ca10945c4f6df34648dc95dce",
+      "slot": "slot2",
+      "title": "Lord Narasimha & Prahlada: Untold Sanatan Mystery 🕉️",
+      "headline": "WHERE IS YOUR GOD? PILLAR BROKE!",
+      "url": "https://www.instagram.com/reel/DhA4a0lI1wX/",
+      "publishedAt": "2026-12-16T15:04:28.432Z",
+      "instagramUrl": "https://www.instagram.com/reel/DhA4a0lI1wX/",
+      "facebookUrl": "https://www.facebook.com/watch/?v=1636079841141046"
     }
   ],
   "usedVideoClips": [
@@ -3794,6 +3804,36 @@
       "slot": "slot4",
       "type": "video",
       "usedAt": "2026-12-16T06:51:42.115Z"
+    },
+    {
+      "id": "vishnu_vaikuntha_darshan.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-16T15:02:56.558Z"
+    },
+    {
+      "id": "ganga_haridwar_aarti.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-16T15:02:56.748Z"
+    },
+    {
+      "id": "temple_sacred_aarti.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-16T15:02:56.946Z"
+    },
+    {
+      "id": "sudarshana_chakra_divine.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-16T15:02:57.131Z"
+    },
+    {
+      "id": "vishwaroop_darshan.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-16T15:02:57.321Z"
     }
   ],
   "usedScriptures": [],
@@ -4061,6 +4101,12 @@
       "slot": "slot4",
       "title": "Vidura Unbroken Dharma Stand 🕉️ | Mahabharata",
       "usedAt": "2026-12-16T06:51:39.122Z"
+    },
+    {
+      "id": "prahlada_pillar_avatar",
+      "slot": "slot2",
+      "title": "Lord Narasimha & Prahlada: Untold Sanatan Mystery 🕉️",
+      "usedAt": "2026-12-16T15:02:40.645Z"
     }
   ]
 }
