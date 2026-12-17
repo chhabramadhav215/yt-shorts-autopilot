@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-17T10:47:21.696Z",
+  "lastUpdated": "2026-12-17T18:48:23.658Z",
   "publishedTopics": [
     {
       "hash": "db622f8691f867816be2fce231dce821",
@@ -1430,6 +1430,16 @@
       "publishedAt": "2026-12-17T10:47:21.696Z",
       "instagramUrl": "https://www.instagram.com/reel/DhC_yd1SKrE/",
       "facebookUrl": "https://www.facebook.com/watch/?v=1510050531049558"
+    },
+    {
+      "hash": "ed82eddb19f420d5c4ec53148de51eaa",
+      "slot": "slot4",
+      "title": "Dronacharya Eye of the Bird Focus 🕉️ | Mahabharata",
+      "headline": "WHY DRONA CHOSE ONLY ARJUNA!",
+      "url": "https://www.instagram.com/reel/DhD21xmTh8s/",
+      "publishedAt": "2026-12-17T18:48:23.658Z",
+      "instagramUrl": "https://www.instagram.com/reel/DhD21xmTh8s/",
+      "facebookUrl": "https://www.facebook.com/watch/?v=1542413521070273"
     }
   ],
   "usedVideoClips": [
@@ -3950,6 +3960,54 @@
       "slot": "slot2",
       "type": "video",
       "usedAt": "2026-12-17T10:45:56.056Z"
+    },
+    {
+      "id": "bhishma_gangaputra_oath.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-17T18:46:33.453Z"
+    },
+    {
+      "id": "kurukshetra_geeta_updesh.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-17T18:46:33.711Z"
+    },
+    {
+      "id": "geeta_saar.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-17T18:46:33.953Z"
+    },
+    {
+      "id": "karna_daan.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-17T18:46:34.105Z"
+    },
+    {
+      "id": "bhishma_pratigya.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-17T18:46:34.338Z"
+    },
+    {
+      "id": "arjuna_dhanush_focus.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-17T18:46:34.574Z"
+    },
+    {
+      "id": "ganga_haridwar_aarti.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-17T18:46:34.826Z"
+    },
+    {
+      "id": "krishna_flute_divine.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-17T18:46:35.085Z"
     }
   ],
   "usedScriptures": [],
@@ -4235,6 +4293,12 @@
       "slot": "slot2",
       "title": "Lord Krishna & Karna: Untold Sanatan Mystery 🕉️",
       "usedAt": "2026-12-17T10:45:46.959Z"
+    },
+    {
+      "id": "arjuna_bird_eye_test",
+      "slot": "slot4",
+      "title": "Dronacharya Eye of the Bird Focus 🕉️ | Mahabharata",
+      "usedAt": "2026-12-17T18:46:21.198Z"
     }
   ]
 }
