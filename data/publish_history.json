@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-16T22:00:49.555Z",
+  "lastUpdated": "2026-12-17T10:47:21.696Z",
   "publishedTopics": [
     {
       "hash": "db622f8691f867816be2fce231dce821",
@@ -1420,6 +1420,16 @@
       "publishedAt": "2026-12-16T22:00:49.555Z",
       "instagramUrl": "https://www.instagram.com/reel/DhBoEahh9ib/",
       "facebookUrl": "https://www.facebook.com/watch/?v=29011500141879244"
+    },
+    {
+      "hash": "bbf76166cb64a6e3fbc0b5e9177d2d7a",
+      "slot": "slot2",
+      "title": "Lord Krishna & Karna: Untold Sanatan Mystery 🕉️",
+      "headline": "DYING KARNA PASSED KRISHNA TEST!",
+      "url": "https://www.instagram.com/reel/DhC_yd1SKrE/",
+      "publishedAt": "2026-12-17T10:47:21.696Z",
+      "instagramUrl": "https://www.instagram.com/reel/DhC_yd1SKrE/",
+      "facebookUrl": "https://www.facebook.com/watch/?v=1510050531049558"
     }
   ],
   "usedVideoClips": [
@@ -3892,6 +3902,54 @@
       "slot": "slot4",
       "type": "video",
       "usedAt": "2026-12-16T21:59:13.136Z"
+    },
+    {
+      "id": "krishna_vrindavan_darshan.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-17T10:45:54.952Z"
+    },
+    {
+      "id": "krishna_flute_divine.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-17T10:45:55.131Z"
+    },
+    {
+      "id": "arjuna_dhanush_focus.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-17T10:45:55.304Z"
+    },
+    {
+      "id": "bhishma_gangaputra_oath.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-17T10:45:55.463Z"
+    },
+    {
+      "id": "bhishma_pratigya.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-17T10:45:55.616Z"
+    },
+    {
+      "id": "geeta_saar.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-17T10:45:55.781Z"
+    },
+    {
+      "id": "karna_daan.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-17T10:45:55.893Z"
+    },
+    {
+      "id": "kurukshetra_geeta_updesh.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-17T10:45:56.056Z"
     }
   ],
   "usedScriptures": [],
@@ -4171,6 +4229,12 @@
       "slot": "slot4",
       "title": "King Shibi Ultimate Sacrifice 🕉️ | Mahabharata",
       "usedAt": "2026-12-16T21:59:09.900Z"
+    },
+    {
+      "id": "karna_golden_tooth_test",
+      "slot": "slot2",
+      "title": "Lord Krishna & Karna: Untold Sanatan Mystery 🕉️",
+      "usedAt": "2026-12-17T10:45:46.959Z"
     }
   ]
 }
