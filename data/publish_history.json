@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-18T10:19:59.891Z",
+  "lastUpdated": "2026-12-18T18:33:14.119Z",
   "publishedTopics": [
     {
       "hash": "db622f8691f867816be2fce231dce821",
@@ -1450,6 +1450,16 @@
       "publishedAt": "2026-12-18T10:19:59.891Z",
       "instagramUrl": "https://www.instagram.com/reel/DhFhdMZT-Xp/",
       "facebookUrl": "https://www.facebook.com/watch/?v=1485425886349757"
+    },
+    {
+      "hash": "0582056bb1daaea4ed8642bd3189e71a",
+      "slot": "slot4",
+      "title": "Bharata Governance Through Rama Padukas 🕉️ | Valmiki",
+      "headline": "14 YEARS RULE WITHOUT THE THRONE!",
+      "url": "https://www.instagram.com/reel/DhGZ5kTTn8h/",
+      "publishedAt": "2026-12-18T18:33:14.119Z",
+      "instagramUrl": "https://www.instagram.com/reel/DhGZ5kTTn8h/",
+      "facebookUrl": "https://www.facebook.com/watch/?v=2056084262018978"
     }
   ],
   "usedVideoClips": [
@@ -4066,6 +4076,36 @@
       "slot": "slot2",
       "type": "video",
       "usedAt": "2026-12-18T10:18:36.741Z"
+    },
+    {
+      "id": "ramayana_rama.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-18T18:31:43.458Z"
+    },
+    {
+      "id": "ramayana_lanka_vijay.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-18T18:31:43.657Z"
+    },
+    {
+      "id": "ganga_haridwar_aarti.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-18T18:31:43.863Z"
+    },
+    {
+      "id": "ram_mandir_divine_jyoti.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-18T18:31:44.075Z"
+    },
+    {
+      "id": "temple_sacred_aarti.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-18T18:31:44.295Z"
     }
   ],
   "usedScriptures": [],
@@ -4363,6 +4403,12 @@
       "slot": "slot2",
       "title": "Lord Krishna & Sudama: Untold Sanatan Mystery 🕉️",
       "usedAt": "2026-12-18T10:18:30.627Z"
+    },
+    {
+      "id": "bharata_paduka_ruling",
+      "slot": "slot4",
+      "title": "Bharata Governance Through Rama Padukas 🕉️ | Valmiki",
+      "usedAt": "2026-12-18T18:31:41.948Z"
     }
   ]
 }
