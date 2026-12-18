@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-17T18:48:23.658Z",
+  "lastUpdated": "2026-12-18T10:19:59.891Z",
   "publishedTopics": [
     {
       "hash": "db622f8691f867816be2fce231dce821",
@@ -1440,6 +1440,16 @@
       "publishedAt": "2026-12-17T18:48:23.658Z",
       "instagramUrl": "https://www.instagram.com/reel/DhD21xmTh8s/",
       "facebookUrl": "https://www.facebook.com/watch/?v=1542413521070273"
+    },
+    {
+      "hash": "68a4e773ce394b687dcff3dccdcd1ca0",
+      "slot": "slot2",
+      "title": "Lord Krishna & Sudama: Untold Sanatan Mystery 🕉️",
+      "headline": "WHY RUKMINI STOPPED KRISHNA?!",
+      "url": "https://www.instagram.com/reel/DhFhdMZT-Xp/",
+      "publishedAt": "2026-12-18T10:19:59.891Z",
+      "instagramUrl": "https://www.instagram.com/reel/DhFhdMZT-Xp/",
+      "facebookUrl": "https://www.facebook.com/watch/?v=1485425886349757"
     }
   ],
   "usedVideoClips": [
@@ -4008,6 +4018,54 @@
       "slot": "slot4",
       "type": "video",
       "usedAt": "2026-12-17T18:46:35.085Z"
+    },
+    {
+      "id": "krishna_vrindavan_darshan.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-18T10:18:35.319Z"
+    },
+    {
+      "id": "krishna_flute_divine.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-18T10:18:35.504Z"
+    },
+    {
+      "id": "ganga_haridwar_aarti.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-18T10:18:35.699Z"
+    },
+    {
+      "id": "temple_sacred_aarti.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-18T10:18:35.882Z"
+    },
+    {
+      "id": "arjuna_dhanush_focus.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-18T10:18:36.074Z"
+    },
+    {
+      "id": "bhishma_gangaputra_oath.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-18T10:18:36.350Z"
+    },
+    {
+      "id": "bhishma_pratigya.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-18T10:18:36.556Z"
+    },
+    {
+      "id": "geeta_saar.mp4",
+      "slot": "slot2",
+      "type": "video",
+      "usedAt": "2026-12-18T10:18:36.741Z"
     }
   ],
   "usedScriptures": [],
@@ -4299,6 +4357,12 @@
       "slot": "slot4",
       "title": "Dronacharya Eye of the Bird Focus 🕉️ | Mahabharata",
       "usedAt": "2026-12-17T18:46:21.198Z"
+    },
+    {
+      "id": "sudama_third_morsel",
+      "slot": "slot2",
+      "title": "Lord Krishna & Sudama: Untold Sanatan Mystery 🕉️",
+      "usedAt": "2026-12-18T10:18:30.627Z"
     }
   ]
 }
