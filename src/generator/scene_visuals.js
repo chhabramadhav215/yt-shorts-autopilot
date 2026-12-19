@@ -199,6 +199,172 @@ async function tryGenerateWithPollinations({ prompt, seed, destPath, usedHashesI
   return null;
 }
 
+export const WIKIMEDIA_BLOCKLIST = [
+  'mughal',
+  'persian',
+  'razmnama',
+  'akbar',
+  'akbarnama',
+  'timurid',
+  'safavid',
+  'ottoman',
+  'islamic',
+];
+
+export const DEVOTIONAL_SCHOOL_ALLOWLIST = [
+  'raja ravi varma',
+  'mewar',
+  'rajput',
+  'pahari',
+  'kangra',
+  'basohli',
+  'tanjore',
+  'thanjavur',
+];
+
+function stripHtmlText(value = '') {
+  return String(value || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function escapeRegExp(str = '') {
+  return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function extractScriptureTerms(sourceScripture = '') {
+  const raw = String(sourceScripture || '').trim();
+  if (!raw) return [];
+  const terms = new Set();
+  const baseParts = raw
+    .replace(/\([^)]*\)/g, ' / ')
+    .split(/[\/&,]+/)
+    .map((p) => p.trim())
+    .filter((p) => p.length >= 4);
+
+  for (const part of baseParts) {
+    terms.add(part);
+    const cleaned = part
+      .replace(/\b(valmiki|tradition|episode|puranic|vaishnava|shaiva|warkari|gujarati|ashtachhap|mahipati)\b/gi, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (cleaned.length >= 4) terms.add(cleaned);
+  }
+  return [...terms].filter((t) => !/^(canto|chapter|adi|vana|drona|shanti|udyoga|bhishma)$/i.test(t));
+}
+
+/**
+ * Strictly evaluates a Wikimedia Commons candidate against:
+ * 1. Mandatory Blocklist (Mughal, Persian, Razmnama, Akbar, Akbarnama, Timurid, Safavid, Ottoman, Islamic)
+ * 2. Mandatory Indian Devotional Allowlist (Raja Ravi Varma, Mewar, Rajput, Pahari, Kangra, Basohli, Tanjore, Thanjavur)
+ * 3. Mandatory Character OR Scripture metadata match (word-boundary match against title, description, Artist, categories)
+ * 4. Verified Public Domain / CC0 license check
+ *
+ * Exported for unit testing.
+ */
+export function evaluateWikimediaCandidate({
+  pageTitle = '',
+  imageInfo = {},
+  categories = [],
+  characters = [],
+  sourceScripture = '',
+}) {
+  const licenseCheck = verifyWikimediaPublicDomainLicense(imageInfo, pageTitle);
+  if (!licenseCheck.ok) {
+    return { ok: false, reason: licenseCheck.reason };
+  }
+
+  const meta = imageInfo.extmetadata || {};
+  const artist = stripHtmlText(meta.Artist?.value);
+  const credit = stripHtmlText(meta.Credit?.value);
+  const description = stripHtmlText(meta.ImageDescription?.value);
+  const cleanCategories = (Array.isArray(categories) ? categories : [])
+    .map((c) => stripHtmlText(String(c || '').replace(/^Category:/i, '')))
+    .filter(Boolean);
+
+  const fullTextForBlocklist = [
+    pageTitle,
+    description,
+    artist,
+    credit,
+    cleanCategories.join(' | '),
+  ]
+    .join(' | ')
+    .toLowerCase();
+
+  // 1. Mandatory Blocklist (case-insensitive across title, description, Artist, Credit, AND Categories)
+  for (const blocked of WIKIMEDIA_BLOCKLIST) {
+    if (fullTextForBlocklist.includes(blocked)) {
+      return {
+        ok: false,
+        reason: `Blocked term "${blocked}" found in Wikimedia metadata`,
+      };
+    }
+  }
+
+  // 2. Mandatory Indian Devotional Allowlist
+  const allowlistText = [
+    pageTitle,
+    description,
+    artist,
+    credit,
+    cleanCategories.join(' | '),
+  ]
+    .join(' | ')
+    .toLowerCase();
+
+  const matchedSchools = DEVOTIONAL_SCHOOL_ALLOWLIST.filter((school) =>
+    allowlistText.includes(school)
+  );
+  if (matchedSchools.length === 0) {
+    return {
+      ok: false,
+      reason: 'Does not match any allowed Indian devotional school/artist (Raja Ravi Varma, Mewar, Rajput, Pahari, Kangra, Basohli, Tanjore/Thanjavur)',
+    };
+  }
+
+  // 3. Mandatory Character OR Scripture match (word-boundary match in title, description, Artist, or Categories)
+  const subjectText = [
+    pageTitle,
+    description,
+    artist,
+    cleanCategories.join(' | '),
+  ].join(' | ');
+
+  const matchedCharacters = (Array.isArray(characters) ? characters : []).filter((ch) => {
+    const clean = String(ch || '').trim();
+    if (clean.length < 3) return false;
+    return new RegExp(`\\b${escapeRegExp(clean)}\\b`, 'i').test(subjectText);
+  });
+
+  const scriptureTerms = extractScriptureTerms(sourceScripture);
+  const matchedScriptures = scriptureTerms.filter((st) =>
+    new RegExp(`\\b${escapeRegExp(st)}\\b`, 'i').test(subjectText)
+  );
+
+  if (matchedCharacters.length === 0 && matchedScriptures.length === 0) {
+    return {
+      ok: false,
+      reason: `Metadata does not explicitly match topic characters [${(characters || []).join(', ')}] or scripture "${sourceScripture}"`,
+    };
+  }
+
+  return {
+    ok: true,
+    license: licenseCheck.license,
+    artist: artist || 'Unknown / Traditional School',
+    matchedSchool: matchedSchools.map((s) => s.replace(/\b\w/g, (c) => c.toUpperCase())).join(', '),
+    categories: cleanCategories,
+    matchedCharacters,
+    matchedScriptures,
+    matchedTerms: [...new Set([...matchedCharacters, ...matchedScriptures])],
+  };
+}
+
 /**
  * Checks Wikimedia Commons extmetadata strictly for verified Public Domain / PD-* / CC0 licenses.
  */
@@ -210,9 +376,9 @@ function verifyWikimediaPublicDomainLicense(imageInfo = {}, pageTitle = '') {
   }
 
   const meta = imageInfo.extmetadata || {};
-  const licenseShort = String(meta.LicenseShortName?.value || '').replace(/<[^>]+>/g, '').trim();
-  const usageTerms = String(meta.UsageTerms?.value || '').replace(/<[^>]+>/g, '').trim();
-  const copyrighted = String(meta.Copyrighted?.value || '').replace(/<[^>]+>/g, '').trim();
+  const licenseShort = stripHtmlText(meta.LicenseShortName?.value);
+  const usageTerms = stripHtmlText(meta.UsageTerms?.value);
+  const copyrighted = stripHtmlText(meta.Copyrighted?.value);
 
   if (/^true$/i.test(copyrighted)) {
     return { ok: false, reason: 'Copyrighted=True' };
@@ -237,22 +403,57 @@ function verifyWikimediaPublicDomainLicense(imageInfo = {}, pageTitle = '') {
 }
 
 /**
- * Priority 3: Wikimedia Commons Public-Domain classical Indian paintings.
+ * Fetches categories for a single Wikimedia page title if omitted due to API continuation limits.
  */
-async function tryFetchWikimediaPainting({ queries = [], destPath, usedHashesInReel, usedUrlsInReel }) {
-  for (const query of queries) {
-    if (!query) continue;
+async function fetchWikimediaPageCategories(pageTitle) {
+  const url =
+    `https://commons.wikimedia.org/w/api.php?action=query&titles=${encodeURIComponent(pageTitle)}` +
+    `&prop=categories&cllimit=100&format=json&origin=*`;
+  try {
+    const res = await fetch(url, {
+      headers: { 'User-Agent': WIKIMEDIA_USER_AGENT },
+      signal: AbortSignal.timeout(12000),
+    });
+    if (!res.ok) return [];
+    const data = await res.json();
+    const pages = Object.values(data?.query?.pages || {});
+    const cats = pages[0]?.categories || [];
+    return cats.map((c) => c.title || '').filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Priority 3: Wikimedia Commons strictly-filtered Indian devotional paintings (PD / CC0 only).
+ */
+async function tryFetchWikimediaPainting({
+  queries = [],
+  characters = [],
+  sourceScripture = '',
+  destPath,
+  usedHashesInReel,
+  usedUrlsInReel,
+}) {
+  const uniqueQueries = [...new Set(queries.map((q) => String(q || '').trim()).filter(Boolean))];
+
+  for (let qi = 0; qi < uniqueQueries.length; qi++) {
+    const query = uniqueQueries[qi];
+    if (qi > 0) await sleep(300);
     const apiUrl =
       `https://commons.wikimedia.org/w/api.php?action=query&generator=search` +
       `&gsrsearch=${encodeURIComponent(query)}&gsrnamespace=6&gsrlimit=10` +
-      `&prop=imageinfo&iiprop=url|mime|size|extmetadata&iiurlwidth=1440&format=json&origin=*`;
+      `&prop=imageinfo|categories&cllimit=max&iiprop=url|mime|size|extmetadata&iiurlwidth=1440&format=json&origin=*`;
 
     try {
       const res = await fetch(apiUrl, {
         headers: { 'User-Agent': WIKIMEDIA_USER_AGENT },
         signal: AbortSignal.timeout(20000),
       });
-      if (!res.ok) continue;
+      if (!res.ok) {
+        logger.warn(`[Wikimedia] Search HTTP ${res.status} for "${query}".`);
+        continue;
+      }
       const data = await res.json();
       const pages = Object.values(data?.query?.pages || {});
 
@@ -264,11 +465,25 @@ async function tryFetchWikimediaPainting({ queries = [], destPath, usedHashesInR
         if (!['image/jpeg', 'image/png', 'image/webp'].includes(mime)) continue;
         if ((ii.width || 0) < 500 || (ii.height || 0) < 500) continue;
 
-        const licenseCheck = verifyWikimediaPublicDomainLicense(ii, page.title);
-        if (!licenseCheck.ok) continue;
-
         const normUrl = normalizeVisualSourceUrl(ii.url);
         if (usedUrlsInReel.has(normUrl) || isVisualAlreadyUsed('', normUrl)) {
+          continue;
+        }
+
+        let categories = (page.categories || []).map((c) => c.title || '').filter(Boolean);
+        if (categories.length === 0) {
+          categories = await fetchWikimediaPageCategories(page.title);
+        }
+
+        const evaluation = evaluateWikimediaCandidate({
+          pageTitle: page.title,
+          imageInfo: ii,
+          categories,
+          characters,
+          sourceScripture,
+        });
+        if (!evaluation.ok) {
+          logger.info(`[Wikimedia Filter] Rejected "${page.title}": ${evaluation.reason}`);
           continue;
         }
 
@@ -291,12 +506,19 @@ async function tryFetchWikimediaPainting({ queries = [], destPath, usedHashesInR
           }
 
           fs.writeFileSync(destPath, buf);
+          const pageUrl = `https://commons.wikimedia.org/wiki/${encodeURIComponent(page.title.replace(/ /g, '_'))}`;
           return {
             filePath: destPath,
             source: 'wikimedia',
             source_url: normUrl,
+            page_url: pageUrl,
+            wikimedia_title: page.title,
+            artist_school: `${evaluation.artist} (${evaluation.matchedSchool})`,
+            matched_school: evaluation.matchedSchool,
+            matched_categories: evaluation.categories.slice(0, 15),
+            matched_terms: evaluation.matchedTerms,
             image_hash: imageHash,
-            license: licenseCheck.license,
+            license: evaluation.license,
           };
         } catch (dlErr) {
           logger.warn(`[Wikimedia] Download error for ${page.title}: ${dlErr.message}`);
@@ -310,23 +532,18 @@ async function tryFetchWikimediaPainting({ queries = [], destPath, usedHashesInR
 }
 
 /**
- * Acquires 5-6 unique, script-matched, license-verified visual images for a mythology story.
- * Priority: 1. Hugging Face (HF_TOKEN) -> 2. Pollinations.ai -> 3. Wikimedia Commons (PD only).
- * STRICT RULE: Never falls back to assets/clips/, assets/defaults/, or Pexels.
+ * Acquires 5-6 unique, script-matched, Indian devotional, license-verified visual images for a mythology story.
+ * Priority: 1. Hugging Face (HF_TOKEN) -> 2. Pollinations.ai -> 3. Wikimedia Commons (strict devotional PD/CC0 only).
+ * STRICT RULE: Never falls back to assets/clips/, assets/defaults/, Pexels, or Mughal/Persian paintings.
  * Throws InsufficientSceneVisualsError if fewer than 5 valid scenes succeed.
- *
- * @param {Object} params
- * @param {string} params.topicId
- * @param {Array<{ scene: number, prompt: string, fullPrompt: string, wikimediaQuery?: string }>} params.scenes
- * @param {string} params.outputDir
- * @param {string} [params.storyFallbackKeyword='Indian miniature painting']
- * @returns {Promise<Array<Object>>}
  */
 export async function acquireMythologySceneVisuals({
   topicId,
   scenes = [],
   outputDir,
-  storyFallbackKeyword = 'Ramayana miniature painting',
+  characters = [],
+  sourceScripture = '',
+  searchTerms = [],
 }) {
   if (!Array.isArray(scenes) || scenes.length < 5) {
     throw new InsufficientSceneVisualsError(
@@ -339,8 +556,8 @@ export async function acquireMythologySceneVisuals({
 
   const hasHfToken = Boolean((process.env.HF_TOKEN || '').trim());
   logger.info(
-    `[Scene Visuals] Acquiring ${scenes.length} unique script-matched visuals for "${topicId}" ` +
-      `(Priority: ${hasHfToken ? '1.HF -> ' : ''}2.Pollinations -> 3.Wikimedia PD)...`
+    `[Scene Visuals] Acquiring ${scenes.length} unique Hindu devotional visuals for "${topicId}" ` +
+      `(Characters: [${characters.join(', ')}] | Priority: ${hasHfToken ? '1.HF -> ' : ''}2.Pollinations -> 3.Wikimedia Devotional PD)...`
   );
 
   const usedHashesInReel = new Set();
@@ -357,13 +574,14 @@ export async function acquireMythologySceneVisuals({
     const sceneNum = s.scene || i + 1;
     const destPath = path.join(scenesDir, `scene_${sceneNum}.jpg`);
     const sceneSeed = topicSeedBase + sceneNum * 977;
+    const promptUsed = s.fullPrompt || s.prompt;
 
     let result = null;
 
     // Priority 1: Hugging Face Inference API (when HF_TOKEN is set)
     if (hasHfToken) {
       result = await tryGenerateWithHuggingFace({
-        prompt: s.fullPrompt || s.prompt,
+        prompt: promptUsed,
         seed: sceneSeed,
         destPath,
         usedHashesInReel,
@@ -373,23 +591,34 @@ export async function acquireMythologySceneVisuals({
     // Priority 2: Pollinations.ai (zero API key)
     if (!result) {
       result = await tryGenerateWithPollinations({
-        prompt: s.fullPrompt || s.prompt,
+        prompt: promptUsed,
         seed: sceneSeed,
         destPath,
         usedHashesInReel,
       });
     }
 
-    // Priority 3: Wikimedia Commons Verified Public-Domain Paintings
+    // Priority 3: Wikimedia Commons STRICT Indian Devotional PD/CC0 Paintings
+    // (NO generic "Pahari miniature painting India" or unrelated portrait fallbacks!)
     if (!result) {
+      const primaryChar = characters[0] || '';
+      const charDevotionalQueries = primaryChar
+        ? [
+            `Raja Ravi Varma ${primaryChar}`,
+            `Kangra ${primaryChar}`,
+            `Mewar ${primaryChar}`,
+            `Tanjore ${primaryChar}`,
+          ]
+        : [];
       const wmQueries = [
         s.wikimediaQuery,
-        storyFallbackKeyword,
-        'Pahari miniature painting India',
-        'Raja Ravi Varma painting',
+        ...(Array.isArray(searchTerms) ? searchTerms : []),
+        ...charDevotionalQueries,
       ].filter(Boolean);
       result = await tryFetchWikimediaPainting({
         queries: wmQueries,
+        characters,
+        sourceScripture,
         destPath,
         usedHashesInReel,
         usedUrlsInReel,
@@ -406,24 +635,32 @@ export async function acquireMythologySceneVisuals({
         filePath: result.filePath,
         source: result.source,
         source_url: result.source_url || '',
+        page_url: result.page_url || '',
+        wikimedia_title: result.wikimedia_title || '',
+        artist_school: result.artist_school || (result.source === 'wikimedia' ? 'Unknown' : 'AI-generated (Raja Ravi Varma style)'),
+        matched_school: result.matched_school || '',
+        matched_categories: result.matched_categories || [],
+        matched_terms: result.matched_terms || [],
+        prompt_used: result.source === 'wikimedia' ? '' : promptUsed,
         image_hash: result.image_hash,
         license: result.license,
         date: new Date().toISOString(),
       });
       logger.success(
-        `[Scene ${sceneNum}/${scenes.length}] Acquired from [${result.source}] | Hash: ${result.image_hash.slice(0, 12)}...`
+        `[Scene ${sceneNum}/${scenes.length}] Acquired from [${result.source}] | ` +
+          `${result.wikimedia_title || 'AI devotional prompt'} | Hash: ${result.image_hash.slice(0, 12)}...`
       );
       if (result.source.startsWith('pollinations') && i < scenes.length - 1) {
         await sleep(600);
       }
     } else {
-      logger.warn(`[Scene ${sceneNum}/${scenes.length}] Could not acquire unique valid visual from any free source.`);
+      logger.warn(`[Scene ${sceneNum}/${scenes.length}] No valid unique Indian devotional visual passed strict filters.`);
     }
   }
 
   if (acquired.length < 5) {
     throw new InsufficientSceneVisualsError(
-      `Only ${acquired.length}/${scenes.length} unique script-matched visuals succeeded for "${topicId}" (minimum 5 required). Skipping post without fallback clips.`
+      `Only ${acquired.length}/${scenes.length} unique Indian devotional visuals passed strict filters for "${topicId}" (minimum 5 required). Skipping post without Mughal/Persian or fallback clips.`
     );
   }
 

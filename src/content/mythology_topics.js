@@ -11,7 +11,17 @@ import {
 const TOPICS_FILE = path.join(config.rootDir, 'data', 'topics.json');
 
 export const MYTHOLOGY_STYLE_PROMPT =
-  'traditional Indian miniature painting, warm colours (gold, ochre, vermilion, soft lamp-lit tones), classical Pahari and Rajput brushwork, ornate fine detail, vertical 9:16 composition, no text, no watermark, no modern elements';
+  'Hindu devotional art in the style of Raja Ravi Varma, {scene}, NOT Mughal, NOT Persian miniature, no text';
+
+/**
+ * Formats an AI image prompt strictly in Hindu devotional Raja Ravi Varma style.
+ * @param {string} sceneDescription
+ * @returns {string}
+ */
+export function buildDevotionalImagePrompt(sceneDescription = '') {
+  const cleanScene = String(sceneDescription || '').trim().replace(/[,\s]+$/, '');
+  return MYTHOLOGY_STYLE_PROMPT.replace('{scene}', cleanScene);
+}
 
 const CTA_WORD_DEVANAGARI = {
   Ram: 'राम',
@@ -200,8 +210,8 @@ export function buildMythologySlotContent({ slot = 'slot4', customTopic = null }
   const scenePrompts = (Array.isArray(topic.scene_prompts) ? topic.scene_prompts : []).map((sp, idx) => ({
     scene: sp.scene || idx + 1,
     prompt: sp.prompt,
-    fullPrompt: `${sp.prompt}, ${MYTHOLOGY_STYLE_PROMPT}`,
-    wikimediaQuery: sp.wikimedia_query || `${topic.title} painting`,
+    fullPrompt: buildDevotionalImagePrompt(sp.prompt),
+    wikimediaQuery: sp.wikimedia_query || `${topic.title} Raja Ravi Varma painting`,
   }));
 
   // Meta (Instagram & Facebook) 4-line caption
@@ -237,6 +247,8 @@ export function buildMythologySlotContent({ slot = 'slot4', customTopic = null }
     moral: topic.moral,
     source_scripture: topic.source_scripture,
     cta_word: ctaWord,
+    characters: Array.isArray(topic.characters) ? topic.characters : [],
+    searchTerms: Array.isArray(topic.search_terms) ? topic.search_terms : [],
     deity: realm,
     epic: topic.source_scripture,
     epicBadge: String(topic.source_scripture || 'SANATAN DHARMA').toUpperCase().slice(0, 32),

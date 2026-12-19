@@ -1,10 +1,10 @@
 name: Daily Hindu Mythology Reels Publisher
 
 on:
-  # ACTIVE SCHEDULE: 1 Hindu Mythology Reel per day at 7:30 PM IST (0 14 * * * UTC)
-  schedule:
-    # Daily 7:30 PM IST -> 02:00 PM UTC (Hindu Mythology: Ramayana, Mahabharata, Puranas, Bhakti)
-    - cron: '0 14 * * *'
+  # PAUSED UNTIL OWNER APPROVAL — Daily 7:30 PM IST schedule (0 14 * * * UTC) is DISABLED:
+  # schedule:
+  #   # Daily 7:30 PM IST -> 02:00 PM UTC (Hindu Mythology: Ramayana, Mahabharata, Puranas, Bhakti)
+  #   - cron: '0 14 * * *'
 
   workflow_dispatch:
     inputs:
@@ -105,9 +105,12 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: dry-run-reel-video
-          path: dry_run_output/*.mp4
+          path: |
+            dry_run_output/*.mp4
+            dry_run_output/*_contact_sheet.jpg
+            dry_run_output/*_sources.txt
           retention-days: 7
-          if-no-files-found: error
+          if-no-files-found: warn
 
       - name: Commit and Push Posted Log & History
         if: always() && !(github.event_name == 'workflow_dispatch' && inputs.dryRun == true)

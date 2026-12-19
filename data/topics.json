@@ -57,6 +57,19 @@
         "prompt": "Lord Rama kneeling with folded hands offering flower petals and sacred river water in serene sunset forest",
         "wikimedia_query": "Ramayana Rama Lakshmana forest painting"
       }
+    ],
+    "characters": [
+      "Jatayu",
+      "Rama",
+      "Sita",
+      "Ravana",
+      "Lakshmana"
+    ],
+    "search_terms": [
+      "Jatayu Ravana Sita Raja Ravi Varma painting",
+      "Jatayu Rama Ramayana Kangra Pahari painting",
+      "Ravana Sita Jatayu Mewar Rajput painting",
+      "Rama Sita Lakshmana Ramayana Raja Ravi Varma"
     ]
   },
   {
@@ -117,6 +130,19 @@
         "prompt": "Kewat bowing deeply on sunlit riverbank as Lord Rama raises hand in serene divine blessing",
         "wikimedia_query": "Shri Ram blessing painting"
       }
+    ],
+    "characters": [
+      "Rama",
+      "Sita",
+      "Lakshmana",
+      "Kewat",
+      "Ganga"
+    ],
+    "search_terms": [
+      "Rama Sita Lakshmana Ganga Ramayana Pahari painting",
+      "Rama crossing Ganga boat Kangra Pahari painting",
+      "Rama Sita Lakshmana forest Mewar Rajput painting",
+      "Rama Sita Lakshmana Raja Ravi Varma painting"
     ]
   },
   {
@@ -177,6 +203,19 @@
         "prompt": "long stone bridge stretching across shimmering blue ocean beneath warm golden sunset sky",
         "wikimedia_query": "Ram Setu painting"
       }
+    ],
+    "characters": [
+      "Rama",
+      "Hanuman",
+      "Sugriva",
+      "Lakshmana",
+      "Vanara"
+    ],
+    "search_terms": [
+      "Rama Hanuman Ramayana Kangra Pahari painting",
+      "Rama bridge Lanka Ramayana Mewar Rajput painting",
+      "Rama Lakshmana monkeys Ramayana Pahari painting",
+      "Rama Raja Ravi Varma painting"
     ]
   },
   {
@@ -237,6 +276,19 @@
         "prompt": "fearless Hanuman standing tall before Ravana throne in grand royal hall of Lanka",
         "wikimedia_query": "Hanuman Ravana court painting"
       }
+    ],
+    "characters": [
+      "Hanuman",
+      "Indrajit",
+      "Ravana",
+      "Sita",
+      "Rama"
+    ],
+    "search_terms": [
+      "Hanuman Ravana Lanka Ramayana Kangra Pahari painting",
+      "Hanuman Ashoka Vatika Sita Ramayana Mewar painting",
+      "Hanuman Raja Ravi Varma painting",
+      "Hanuman Lanka Ramayana Rajput painting"
     ]
   },
   {
@@ -297,6 +349,19 @@
         "prompt": "Lakshmana pouring sacred ocean water from golden kalash crowning Vibhishana king on beach",
         "wikimedia_query": "Ramayana coronation shore painting"
       }
+    ],
+    "characters": [
+      "Rama",
+      "Vibhishana",
+      "Hanuman",
+      "Lakshmana",
+      "Sugriva"
+    ],
+    "search_terms": [
+      "Rama Vibhishana Ramayana Kangra Pahari painting",
+      "Rama court Ramayana Mewar Rajput painting",
+      "Rama Lakshmana Hanuman Ramayana Pahari painting",
+      "Rama Raja Ravi Varma painting"
     ]
   },
   {
@@ -357,6 +422,18 @@
         "prompt": "Lakshmana standing victorious with glowing bow on battlefield fulfilling fourteen-year vow",
         "wikimedia_query": "Lakshmana Indrajit Ramayana painting"
       }
+    ],
+    "characters": [
+      "Lakshmana",
+      "Rama",
+      "Sita",
+      "Urmila"
+    ],
+    "search_terms": [
+      "Rama Sita Lakshmana forest Kangra Pahari painting",
+      "Rama Sita Lakshmana exile Mewar Rajput painting",
+      "Rama Sita Lakshmana Raja Ravi Varma painting",
+      "Lakshmana Rama Ramayana Basohli painting"
     ]
   },
   {
@@ -417,6 +494,18 @@
         "prompt": "mighty Kumbhakarna marching solemnly out of Lanka fort gates beneath twilight clouds",
         "wikimedia_query": "Kumbhakarna battle Ramayana painting"
       }
+    ],
+    "characters": [
+      "Kumbhakarna",
+      "Ravana",
+      "Rama",
+      "Vibhishana"
+    ],
+    "search_terms": [
+      "Kumbhakarna Ravana Ramayana Kangra Pahari painting",
+      "Kumbhakarna Rama Ramayana Mewar Rajput painting",
+      "Ravana Lanka Ramayana Pahari painting",
+      "Rama battle Ravana Raja Ravi Varma painting"
     ]
   },
   {
@@ -477,6 +566,18 @@
         "prompt": "fearless Hanuman soaring onward with glowing mountain peaks of Lanka visible ahead",
         "wikimedia_query": "Hanuman flying toward Lanka painting"
       }
+    ],
+    "characters": [
+      "Hanuman",
+      "Surasa",
+      "Rama",
+      "Sita"
+    ],
+    "search_terms": [
+      "Hanuman ocean Lanka Ramayana Kangra Pahari painting",
+      "Hanuman flying Ramayana Mewar Rajput painting",
+      "Hanuman Raja Ravi Varma painting",
+      "Hanuman Ramayana Basohli painting"
     ]
   },
   {
@@ -537,6 +638,18 @@
         "prompt": "resolute Lord Rama raising glowing bow ready for final victory beneath bright golden sunbeams",
         "wikimedia_query": "Rama victory Lanka painting"
       }
+    ],
+    "characters": [
+      "Rama",
+      "Agastya",
+      "Surya",
+      "Ravana"
+    ],
+    "search_terms": [
+      "Rama Agastya Ramayana Kangra Pahari painting",
+      "Rama battle Ravana Mewar Rajput painting",
+      "Rama Sita Lakshmana Raja Ravi Varma painting",
+      "Surya Rama Ramayana Pahari painting"
     ]
   },
   {
@@ -597,6 +710,18 @@
         "prompt": "Lord Rama Lakshmana and Sage Vishwamitra blessing Devi Ahilya in peaceful sunlit grove",
         "wikimedia_query": "Ramayana Bala Kanda painting"
       }
+    ],
+    "characters": [
+      "Rama",
+      "Ahilya",
+      "Vishwamitra",
+      "Lakshmana"
+    ],
+    "search_terms": [
+      "Rama Ahilya Vishwamitra Ramayana Kangra Pahari painting",
+      "Ahilya Rama Raja Ravi Varma painting",
+      "Rama Lakshmana Vishwamitra Mewar Rajput painting",
+      "Rama Ramayana Basohli painting"
     ]
   },
   {
@@ -657,6 +782,18 @@
         "prompt": "vanaras cheering joyfully at dawn as physician prepares Sanjeevani reviving Lakshmana",
         "wikimedia_query": "Hanuman mountain Lanka painting"
       }
+    ],
+    "characters": [
+      "Hanuman",
+      "Lakshmana",
+      "Rama",
+      "Sanjeevani"
+    ],
+    "search_terms": [
+      "Hanuman mountain Sanjeevani Raja Ravi Varma painting",
+      "Hanuman mountain Ramayana Kangra Pahari painting",
+      "Hanuman Lakshmana Rama Mewar Rajput painting",
+      "Hanuman Tanjore painting"
     ]
   },
   {
@@ -717,6 +854,20 @@
         "prompt": "shy radiant Mata Sita approaching Lord Rama holding fragrant garland of jasmine flowers",
         "wikimedia_query": "Sita Rama garland painting"
       }
+    ],
+    "characters": [
+      "Rama",
+      "Sita",
+      "Janaka",
+      "Lakshmana",
+      "Shiva",
+      "Parashurama"
+    ],
+    "search_terms": [
+      "Rama breaking bow Sita swayamvara Raja Ravi Varma painting",
+      "Sita swayamvara Rama Kangra Pahari painting",
+      "Rama bow Janaka Mewar Rajput painting",
+      "Rama Sita marriage Pahari painting"
     ]
   },
   {
@@ -777,6 +928,18 @@
         "prompt": "determined Ekalavya continuing archery training gracefully using four remaining fingers",
         "wikimedia_query": "Mahabharata archery painting"
       }
+    ],
+    "characters": [
+      "Ekalavya",
+      "Drona",
+      "Arjuna",
+      "Krishna"
+    ],
+    "search_terms": [
+      "Ekalavya Drona Arjuna Mahabharata painting",
+      "Arjuna Drona Kangra Pahari painting",
+      "Arjuna Mahabharata Raja Ravi Varma painting",
+      "Mahabharata Mewar Rajput painting"
     ]
   },
   {
@@ -837,6 +1000,19 @@
         "prompt": "silver-haired Pitamah Bhishma standing dignified as pillar of Hastinapura throne",
         "wikimedia_query": "Bhishma Pitamah painting"
       }
+    ],
+    "characters": [
+      "Bhishma",
+      "Shantanu",
+      "Satyavati",
+      "Ganga",
+      "Devavrata"
+    ],
+    "search_terms": [
+      "Bhishma oath Raja Ravi Varma painting",
+      "Shantanu Satyavati Ganga Raja Ravi Varma painting",
+      "Bhishma Mahabharata Kangra Pahari painting",
+      "Ganga Bhishma Mahabharata painting"
     ]
   },
   {
@@ -897,6 +1073,19 @@
         "prompt": "golden sunset casting solemn glow over silent Kurukshetra field honoring immortal young hero",
         "wikimedia_query": "Kurukshetra sunset painting"
       }
+    ],
+    "characters": [
+      "Abhimanyu",
+      "Arjuna",
+      "Krishna",
+      "Drona",
+      "Karna"
+    ],
+    "search_terms": [
+      "Abhimanyu Chakravyuh Mahabharata painting",
+      "Krishna Arjuna Kurukshetra Raja Ravi Varma painting",
+      "Mahabharata battle Kangra Pahari painting",
+      "Mahabharata Mewar Rajput painting"
     ]
   },
   {
@@ -957,6 +1146,19 @@
         "prompt": "Sage Durvasa and disciples rubbing full bellies happily by forest river feeling completely satisfied",
         "wikimedia_query": "Durvasa river disciples painting"
       }
+    ],
+    "characters": [
+      "Krishna",
+      "Draupadi",
+      "Yudhishthira",
+      "Pandava",
+      "Durvasa"
+    ],
+    "search_terms": [
+      "Draupadi Krishna Mahabharata Raja Ravi Varma painting",
+      "Krishna Pandava forest Kangra Pahari painting",
+      "Draupadi Mahabharata Tanjore painting",
+      "Krishna Draupadi Mewar Rajput painting"
     ]
   },
   {
@@ -1017,6 +1219,19 @@
         "prompt": "Barbarika head placed atop high hill overlooking Kurukshetra blessed as eternal Khatu Shyam",
         "wikimedia_query": "Khatu Shyam hill Kurukshetra painting"
       }
+    ],
+    "characters": [
+      "Krishna",
+      "Barbarika",
+      "Arjuna",
+      "Bhima",
+      "Khatu"
+    ],
+    "search_terms": [
+      "Krishna Arjuna Mahabharata Raja Ravi Varma painting",
+      "Krishna Kurukshetra Kangra Pahari painting",
+      "Krishna Mahabharata Mewar Rajput painting",
+      "Krishna Tanjore painting"
     ]
   },
   {
@@ -1077,6 +1292,20 @@
         "prompt": "faithful dog transforming gracefully into luminous Lord Dharma blessing righteous Yudhishthira",
         "wikimedia_query": "Lord Dharma Yudhishthira painting"
       }
+    ],
+    "characters": [
+      "Yudhishthira",
+      "Indra",
+      "Yama",
+      "Dharma",
+      "Draupadi",
+      "Pandava"
+    ],
+    "search_terms": [
+      "Yudhishthira Mahabharata Raja Ravi Varma painting",
+      "Pandava Draupadi Himalaya Mahabharata painting",
+      "Mahabharata Kangra Pahari painting",
+      "Mahabharata Mewar Rajput painting"
     ]
   },
   {
@@ -1137,6 +1366,17 @@
         "prompt": "radiant Krishna holding golden chariot reins guiding Arjuna across Kurukshetra",
         "wikimedia_query": "Krishna Arjuna chariot painting"
       }
+    ],
+    "characters": [
+      "Krishna",
+      "Arjuna",
+      "Duryodhana"
+    ],
+    "search_terms": [
+      "Krishna Arjuna Duryodhana Raja Ravi Varma painting",
+      "Krishna Arjuna Mahabharata Kangra Pahari painting",
+      "Krishna Dwarka Mewar Rajput painting",
+      "Krishna Arjuna Tanjore painting"
     ]
   },
   {
@@ -1197,6 +1437,18 @@
         "prompt": "celestial gods gazing in quiet awe as noble Karna bows peacefully by sunlit river",
         "wikimedia_query": "Karna river sunrise painting"
       }
+    ],
+    "characters": [
+      "Karna",
+      "Indra",
+      "Surya",
+      "Arjuna"
+    ],
+    "search_terms": [
+      "Karna Indra Kavach Mahabharata painting",
+      "Karna Surya Mahabharata Raja Ravi Varma painting",
+      "Mahabharata Kangra Pahari painting",
+      "Mahabharata Mewar Rajput painting"
     ]
   },
   {
@@ -1257,6 +1509,18 @@
         "prompt": "grateful Arjuna bowing deeply receiving glowing Pashupatastra trident blessing from Mahadev",
         "wikimedia_query": "Shiva Pashupatastra Arjuna painting"
       }
+    ],
+    "characters": [
+      "Shiva",
+      "Arjuna",
+      "Parvati",
+      "Kirata"
+    ],
+    "search_terms": [
+      "Kirata Arjuna Shiva Mahabharata Kangra Pahari painting",
+      "Shiva Arjuna Pashupatastra Pahari painting",
+      "Shiva Parvati Raja Ravi Varma painting",
+      "Shiva Arjuna Mewar Rajput painting"
     ]
   },
   {
@@ -1317,6 +1581,17 @@
         "prompt": "sorrowful Karna bowing head respectfully accepting destiny beneath darkening forest canopy",
         "wikimedia_query": "Karna bowing sunset painting"
       }
+    ],
+    "characters": [
+      "Parashurama",
+      "Karna",
+      "Vishnu"
+    ],
+    "search_terms": [
+      "Parashurama Karna Mahabharata painting",
+      "Parashurama Raja Ravi Varma painting",
+      "Mahabharata Kangra Pahari painting",
+      "Vishnu Parashurama Pahari painting"
     ]
   },
   {
@@ -1377,6 +1652,17 @@
         "prompt": "smiling Lord Yama untying soul knot restoring Satyavan warmly back to Savitri",
         "wikimedia_query": "Satyavan revived forest painting"
       }
+    ],
+    "characters": [
+      "Savitri",
+      "Satyavan",
+      "Yama"
+    ],
+    "search_terms": [
+      "Savitri Satyavan Yama Raja Ravi Varma painting",
+      "Savitri Yama Mahabharata Kangra Pahari painting",
+      "Savitri Satyavan Tanjore painting",
+      "Savitri Satyavan Mewar Rajput painting"
     ]
   },
   {
@@ -1437,6 +1723,19 @@
         "prompt": "serene Lord Krishna smiling gently atop Arjuna chariot knowing Arjuna is safe forever",
         "wikimedia_query": "Krishna Arjuna chariot night painting"
       }
+    ],
+    "characters": [
+      "Ghatotkacha",
+      "Karna",
+      "Arjuna",
+      "Krishna",
+      "Bhima"
+    ],
+    "search_terms": [
+      "Ghatotkacha Karna Mahabharata painting",
+      "Krishna Arjuna Mahabharata Raja Ravi Varma painting",
+      "Mahabharata battle Kangra Pahari painting",
+      "Mahabharata Mewar Rajput painting"
     ]
   },
   {
@@ -1497,6 +1796,17 @@
         "prompt": "conch shells sounding across golden morning Kurukshetra sky as Krishna blows Panchajanya",
         "wikimedia_query": "Krishna conch Kurukshetra painting"
       }
+    ],
+    "characters": [
+      "Krishna",
+      "Arjuna",
+      "Parthasarathi"
+    ],
+    "search_terms": [
+      "Krishna Arjuna Gita chariot Raja Ravi Varma painting",
+      "Krishna Arjuna Kurukshetra Kangra Pahari painting",
+      "Bhagavad Gita Krishna Arjuna Mewar Rajput painting",
+      "Krishna Arjuna Tanjore painting"
     ]
   },
   {
@@ -1557,6 +1867,17 @@
         "prompt": "radiant Krishna smiling warmly under evening lamps beside parked golden war chariot",
         "wikimedia_query": "Krishna evening camp painting"
       }
+    ],
+    "characters": [
+      "Krishna",
+      "Arjuna",
+      "Parthasarathi"
+    ],
+    "search_terms": [
+      "Parthasarathi Krishna Arjuna Raja Ravi Varma painting",
+      "Krishna charioteer Arjuna Kangra Pahari painting",
+      "Krishna Arjuna Bhagavad Gita Tanjore painting",
+      "Krishna Arjuna Kurukshetra Rajput painting"
     ]
   },
   {
@@ -1617,6 +1938,19 @@
         "prompt": "humbled Lord Indra descending on white elephant Airavata bowing before little Krishna",
         "wikimedia_query": "Indra Airavata Krishna painting"
       }
+    ],
+    "characters": [
+      "Krishna",
+      "Indra",
+      "Govardhan",
+      "Radha",
+      "Gopala"
+    ],
+    "search_terms": [
+      "Krishna lifting Govardhan Kangra Pahari painting",
+      "Krishna Govardhan Mewar Rajput painting",
+      "Krishna Govardhan Raja Ravi Varma painting",
+      "Krishna Govardhan Basohli painting"
     ]
   },
   {
@@ -1677,6 +2011,18 @@
         "prompt": "merciful Krishna gently blessing Kaliya hood with footprints as serpent swims peacefully away",
         "wikimedia_query": "Kaliya leaving Yamuna painting"
       }
+    ],
+    "characters": [
+      "Krishna",
+      "Kaliya",
+      "Yamuna",
+      "Yashoda"
+    ],
+    "search_terms": [
+      "Krishna Kaliya Mardan Kangra Pahari painting",
+      "Krishna Kaliya serpent Mewar Rajput painting",
+      "Krishna Kaliya Raja Ravi Varma painting",
+      "Krishna Kaliya Basohli painting"
     ]
   },
   {
@@ -1737,6 +2083,17 @@
         "prompt": "gentle Krishna closing mouth smiling sweetly jumping happily into laughing Yashoda embrace",
         "wikimedia_query": "Yashoda hugging baby Krishna painting"
       }
+    ],
+    "characters": [
+      "Krishna",
+      "Yashoda",
+      "Balakrishna"
+    ],
+    "search_terms": [
+      "Yashoda Krishna Raja Ravi Varma painting",
+      "Yashoda baby Krishna Kangra Pahari painting",
+      "Yashoda Krishna Tanjore painting",
+      "Yashoda Krishna Mewar Rajput painting"
     ]
   },
   {
@@ -1797,6 +2154,19 @@
         "prompt": "serene blue-throated Mahadev seated peacefully atop snowy Kailash saving all worlds",
         "wikimedia_query": "Shiva Kailash meditation painting"
       }
+    ],
+    "characters": [
+      "Shiva",
+      "Vishnu",
+      "Mahadev",
+      "Neelkanth",
+      "Kurma"
+    ],
+    "search_terms": [
+      "Samudra Manthan Kangra Pahari painting",
+      "Samudra Manthan Mewar Rajput painting",
+      "Shiva Neelkanth Halahala Pahari painting",
+      "Shiva Raja Ravi Varma painting"
     ]
   },
   {
@@ -1857,6 +2227,19 @@
         "prompt": "repentant Ravana singing devotional Shiva Tandava hymn with folded hands below Kailash",
         "wikimedia_query": "Ravana praying Shiva painting"
       }
+    ],
+    "characters": [
+      "Shiva",
+      "Parvati",
+      "Ravana",
+      "Kailash",
+      "Nandi"
+    ],
+    "search_terms": [
+      "Ravana lifting Kailash Shiva Parvati Kangra Pahari painting",
+      "Shiva Parvati Kailash Mewar Rajput painting",
+      "Shiva Parvati Basohli painting",
+      "Shiva Parvati Raja Ravi Varma painting"
     ]
   },
   {
@@ -1917,6 +2300,18 @@
         "prompt": "radiant Lord Shiva emerging serenely inside sacred Jyotirlinga flame blessing Brahma and Vishnu",
         "wikimedia_query": "Shiva Lingodbhava painting"
       }
+    ],
+    "characters": [
+      "Shiva",
+      "Vishnu",
+      "Brahma",
+      "Lingodbhava"
+    ],
+    "search_terms": [
+      "Shiva Lingodbhava Vishnu Brahma Pahari painting",
+      "Shiva Jyotirlinga Kangra Pahari painting",
+      "Shiva Vishnu Brahma Mewar Rajput painting",
+      "Shiva Tanjore painting"
     ]
   },
   {
@@ -1977,6 +2372,18 @@
         "prompt": "smiling Lord Shiva revealing cosmic form extending hand lovingly to radiant Goddess Parvati",
         "wikimedia_query": "Shiva Parvati marriage painting"
       }
+    ],
+    "characters": [
+      "Parvati",
+      "Shiva",
+      "Sati",
+      "Kailash"
+    ],
+    "search_terms": [
+      "Shiva Parvati Kangra Pahari painting",
+      "Parvati Shiva tapasya Basohli painting",
+      "Shiva Parvati Raja Ravi Varma painting",
+      "Shiva Parvati Mewar Rajput painting"
     ]
   },
   {
@@ -2037,6 +2444,17 @@
         "prompt": "completed Mahabharata palm-leaf volumes shining warmly beside smiling Sage Vyasa and Ganesha",
         "wikimedia_query": "Mahabharata manuscript painting"
       }
+    ],
+    "characters": [
+      "Ganesha",
+      "Vyasa",
+      "Mahabharata"
+    ],
+    "search_terms": [
+      "Ganesha Vyasa Mahabharata Kangra Pahari painting",
+      "Ganesha Tanjore painting",
+      "Ganesha Raja Ravi Varma painting",
+      "Ganesha Mewar Rajput painting"
     ]
   },
   {
@@ -2097,6 +2515,18 @@
         "prompt": "Shiva handing Kubera one humble bowl of roasted rice blessed with love satisfying Ganesha",
         "wikimedia_query": "Shiva Ganesha rice bowl painting"
       }
+    ],
+    "characters": [
+      "Ganesha",
+      "Shiva",
+      "Parvati",
+      "Kubera"
+    ],
+    "search_terms": [
+      "Ganesha Shiva Parvati Kangra Pahari painting",
+      "Ganesha Tanjore painting",
+      "Ganesha Basohli painting",
+      "Shiva Parvati Ganesha Raja Ravi Varma painting"
     ]
   },
   {
@@ -2157,6 +2587,18 @@
         "prompt": "radiant Lord Vishnu placing gentle blessing foot on Bali promising to guard Sutala realm",
         "wikimedia_query": "Vishnu blessing Bali painting"
       }
+    ],
+    "characters": [
+      "Vamana",
+      "Vishnu",
+      "Bali",
+      "Mahabali"
+    ],
+    "search_terms": [
+      "Vamana Bali Kangra Pahari painting",
+      "Vamana Avatar Raja Ravi Varma painting",
+      "Vamana Vishnu Mewar Rajput painting",
+      "Vamana Tanjore painting"
     ]
   },
   {
@@ -2217,6 +2659,18 @@
         "prompt": "gigantic Matsya Vishnu towing golden rope of boat safely through calm dawn waters",
         "wikimedia_query": "Matsya Vishnu avatar painting"
       }
+    ],
+    "characters": [
+      "Matsya",
+      "Vishnu",
+      "Satyavrata",
+      "Manu"
+    ],
+    "search_terms": [
+      "Matsya Avatar Vishnu Kangra Pahari painting",
+      "Matsya Vishnu Mewar Rajput painting",
+      "Matsya Avatar Raja Ravi Varma painting",
+      "Vishnu Dashavatara Tanjore painting"
     ]
   },
   {
@@ -2277,6 +2731,18 @@
         "prompt": "sparkling sacred Ganga river flowing warmly past glowing evening temple steps",
         "wikimedia_query": "Ganga river evening lamps painting"
       }
+    ],
+    "characters": [
+      "Shiva",
+      "Ganga",
+      "Bhagiratha",
+      "Parvati"
+    ],
+    "search_terms": [
+      "Descent of Ganga Shiva Raja Ravi Varma painting",
+      "Shiva Ganga Kangra Pahari painting",
+      "Shiva Ganga Mewar Rajput painting",
+      "Shiva Ganga Pahari painting"
     ]
   },
   {
@@ -2337,6 +2803,19 @@
         "prompt": "serene golden dawn breaking peacefully over heaven as devas shower flowers on Maa Durga",
         "wikimedia_query": "Durga victory flowers painting"
       }
+    ],
+    "characters": [
+      "Durga",
+      "Mahishasura",
+      "Devi",
+      "Kali",
+      "Parvati"
+    ],
+    "search_terms": [
+      "Durga Mahishasura Mardini Kangra Pahari painting",
+      "Durga Mahishasura Basohli painting",
+      "Durga Devi Mewar Rajput painting",
+      "Durga Raja Ravi Varma painting"
     ]
   },
   {
@@ -2397,6 +2876,18 @@
         "prompt": "humble man transforming luminously into four-armed Lord Shiva flanked by four Vedas",
         "wikimedia_query": "Shiva Kashi Vishwanath painting"
       }
+    ],
+    "characters": [
+      "Shankara",
+      "Adi Shankaracharya",
+      "Shiva",
+      "Vishwanath"
+    ],
+    "search_terms": [
+      "Shiva Kashi Kangra Pahari painting",
+      "Adi Shankaracharya Raja Ravi Varma painting",
+      "Shiva meditative Pahari painting",
+      "Shiva Tanjore painting"
     ]
   },
   {
@@ -2457,6 +2948,18 @@
         "prompt": "young sage Satyakama tending sacred fire and cattle peacefully beneath evening banyan grove",
         "wikimedia_query": "ashram sacred fire cattle painting"
       }
+    ],
+    "characters": [
+      "Satyakama",
+      "Gautama",
+      "Haridrumata",
+      "Jabala"
+    ],
+    "search_terms": [
+      "sage hermitage Upanishad Kangra Pahari painting",
+      "guru ashram Mewar Rajput painting",
+      "Vedic sage Raja Ravi Varma painting",
+      "ashram forest Pahari painting"
     ]
   },
   {
@@ -2517,6 +3020,17 @@
         "prompt": "serene Uddalaka pointing gently toward sunlit nature teaching invisible all-pervading truth",
         "wikimedia_query": "Vedic sage forest sunrise painting"
       }
+    ],
+    "characters": [
+      "Shvetaketu",
+      "Uddalaka",
+      "Aruni"
+    ],
+    "search_terms": [
+      "Upanishad guru disciple Kangra Pahari painting",
+      "Vedic sage disciple Mewar Rajput painting",
+      "hermitage forest Pahari painting",
+      "Raja Ravi Varma sage painting"
     ]
   },
   {
@@ -2577,6 +3091,18 @@
         "prompt": "devas saluting Sage Dadhichi selfless memory as peaceful golden sunrise returns",
         "wikimedia_query": "celestial sunrise devas painting"
       }
+    ],
+    "characters": [
+      "Dadhichi",
+      "Indra",
+      "Vishnu",
+      "Vritra"
+    ],
+    "search_terms": [
+      "Indra Vishnu Bhagavata Kangra Pahari painting",
+      "Indra sage Mewar Rajput painting",
+      "Indra Raja Ravi Varma painting",
+      "Vishnu devas Pahari painting"
     ]
   },
   {
@@ -2637,6 +3163,18 @@
         "prompt": "humbled King Rantideva bowing calmly seeking only relief for every suffering creature",
         "wikimedia_query": "devotee bowing Trinity painting"
       }
+    ],
+    "characters": [
+      "Rantideva",
+      "Vishnu",
+      "Brahma",
+      "Shiva"
+    ],
+    "search_terms": [
+      "Vishnu Bhagavata Kangra Pahari painting",
+      "Vishnu Lakshmi Raja Ravi Varma painting",
+      "Vishnu Mewar Rajput painting",
+      "Vishnu Tanjore painting"
     ]
   },
   {
@@ -2697,6 +3235,19 @@
         "prompt": "smiling radiant young Hanuman flexing mighty arms glowing with wisdom and grace",
         "wikimedia_query": "Bal Hanuman painting"
       }
+    ],
+    "characters": [
+      "Hanuman",
+      "Surya",
+      "Indra",
+      "Anjana",
+      "Vayu"
+    ],
+    "search_terms": [
+      "Hanuman sun Surya Kangra Pahari painting",
+      "Hanuman Ramayana Mewar Rajput painting",
+      "Hanuman Raja Ravi Varma painting",
+      "Hanuman Tanjore painting"
     ]
   },
   {
@@ -2757,6 +3308,18 @@
         "prompt": "radiant Lord Shiva emerging directly from Lingam catching Kannappa hand in loving embrace",
         "wikimedia_query": "Shiva embracing devotee painting"
       }
+    ],
+    "characters": [
+      "Kannappa",
+      "Shiva",
+      "Lingam",
+      "Mahadev"
+    ],
+    "search_terms": [
+      "Shiva Lingam worship Kangra Pahari painting",
+      "Shiva devotee Mewar Rajput painting",
+      "Shiva Tanjore painting",
+      "Shiva Raja Ravi Varma painting"
     ]
   },
   {
@@ -2817,6 +3380,18 @@
         "prompt": "overjoyed Tulsidas bowing tearfully as golden river twilight wraps Chitrakoot ghats",
         "wikimedia_query": "Chitrakoot river ghat evening painting"
       }
+    ],
+    "characters": [
+      "Rama",
+      "Lakshmana",
+      "Tulsidas",
+      "Hanuman"
+    ],
+    "search_terms": [
+      "Rama Lakshmana Chitrakoot Kangra Pahari painting",
+      "Rama Sita Lakshmana Mewar Rajput painting",
+      "Rama Raja Ravi Varma painting",
+      "Rama Tanjore painting"
     ]
   },
   {
@@ -2877,6 +3452,19 @@
         "prompt": "sacred Vitthala idol standing timelessly upon brick glowing with evening temple oil lamps",
         "wikimedia_query": "Pandharpur Vitthala temple painting"
       }
+    ],
+    "characters": [
+      "Vitthala",
+      "Vithoba",
+      "Krishna",
+      "Pundalik",
+      "Rukmini"
+    ],
+    "search_terms": [
+      "Vithoba Vitthala Tanjore painting",
+      "Krishna Rukmini Raja Ravi Varma painting",
+      "Krishna Dwarka Mewar Rajput painting",
+      "Krishna Kangra Pahari painting"
     ]
   },
   {
@@ -2937,6 +3525,18 @@
         "prompt": "serene Sant Eknath bowing joyfully seeing radiant Lord Shiva smiling in golden light",
         "wikimedia_query": "Lord Shiva blessing saint painting"
       }
+    ],
+    "characters": [
+      "Eknath",
+      "Shiva",
+      "Ganga",
+      "Rameshwaram"
+    ],
+    "search_terms": [
+      "Ganga river Shiva Kangra Pahari painting",
+      "Shiva Lingam worship Mewar Rajput painting",
+      "Shiva Ganga Raja Ravi Varma painting",
+      "Shiva Tanjore painting"
     ]
   },
   {
@@ -2997,6 +3597,18 @@
         "prompt": "amazed travelers bowing gratefully toward glowing Dwarkadhish temple dome at sunset",
         "wikimedia_query": "Dwarkadhish temple sunset painting"
       }
+    ],
+    "characters": [
+      "Krishna",
+      "Narasi",
+      "Radha",
+      "Vishnu"
+    ],
+    "search_terms": [
+      "Krishna Dwarka Kangra Pahari painting",
+      "Krishna Radha Mewar Rajput painting",
+      "Krishna Raja Ravi Varma painting",
+      "Krishna Tanjore painting"
     ]
   },
   {
@@ -3057,6 +3669,18 @@
         "prompt": "humbled quiet wife gazing softly at peaceful saint beneath warm courtyard evening lamp",
         "wikimedia_query": "bhakti saint evening home painting"
       }
+    ],
+    "characters": [
+      "Tukaram",
+      "Vitthala",
+      "Vithoba",
+      "Krishna"
+    ],
+    "search_terms": [
+      "Krishna devotee Kangra Pahari painting",
+      "Krishna Tanjore painting",
+      "Vithoba Krishna Raja Ravi Varma painting",
+      "Krishna Mewar Rajput painting"
     ]
   },
   {
@@ -3117,6 +3741,18 @@
         "prompt": "overjoyed Dhanna Jat sharing sacred village meal beside glowing Lord Krishna",
         "wikimedia_query": "Krishna devotee hut meal painting"
       }
+    ],
+    "characters": [
+      "Dhanna",
+      "Krishna",
+      "Vishnu",
+      "Shaligram"
+    ],
+    "search_terms": [
+      "Krishna worship Kangra Pahari painting",
+      "Krishna butter Mewar Rajput painting",
+      "Krishna Raja Ravi Varma painting",
+      "Krishna Tanjore painting"
     ]
   },
   {
@@ -3177,6 +3813,17 @@
         "prompt": "amazed priests bowing humbly before inspired Surdas singing blissful devotional hymns",
         "wikimedia_query": "Surdas temple courtyard painting"
       }
+    ],
+    "characters": [
+      "Surdas",
+      "Krishna",
+      "Radha"
+    ],
+    "search_terms": [
+      "Krishna Radha Vrindavan Kangra Pahari painting",
+      "Krishna flute Mewar Rajput painting",
+      "Krishna Radha Raja Ravi Varma painting",
+      "Krishna Basohli painting"
     ]
   },
   {
@@ -3237,6 +3884,18 @@
         "prompt": "warm diya flame illumination linking serene Nandi directly toward glowing Shiva Lingam",
         "wikimedia_query": "Nandi facing Shivling painting"
       }
+    ],
+    "characters": [
+      "Nandi",
+      "Shiva",
+      "Parvati",
+      "Kailash"
+    ],
+    "search_terms": [
+      "Shiva Nandi Kailash Kangra Pahari painting",
+      "Shiva Nandi Parvati Mewar Rajput painting",
+      "Shiva Nandi Basohli painting",
+      "Shiva Parvati Raja Ravi Varma painting"
     ]
   },
   {
@@ -3297,6 +3956,19 @@
         "prompt": "golden weighing scale tipping instantly upward proving pure devotion outweighs all wealth",
         "wikimedia_query": "Tulabharam scale tipping painting"
       }
+    ],
+    "characters": [
+      "Krishna",
+      "Satyabhama",
+      "Rukmini",
+      "Narada",
+      "Tulsi"
+    ],
+    "search_terms": [
+      "Krishna Rukmini Satyabhama Raja Ravi Varma painting",
+      "Krishna Tulabharam Kangra Pahari painting",
+      "Krishna Dwarka Mewar Rajput painting",
+      "Krishna Tanjore painting"
     ]
   },
   {
@@ -3357,6 +4029,18 @@
         "prompt": "graceful Ganga returning later presenting radiant young archer Devavrata to proud Shantanu",
         "wikimedia_query": "Ganga presenting Bhishma Shantanu painting"
       }
+    ],
+    "characters": [
+      "Ganga",
+      "Shantanu",
+      "Bhishma",
+      "Vasu"
+    ],
+    "search_terms": [
+      "Shantanu Ganga Raja Ravi Varma painting",
+      "Ganga Bhishma Mahabharata Kangra Pahari painting",
+      "Ganga river goddess Pahari painting",
+      "Mahabharata Mewar Rajput painting"
     ]
   },
   {
@@ -3417,6 +4101,17 @@
         "prompt": "delighted Lord Rama stepping down from throne embracing sindoor-covered Hanuman lovingly",
         "wikimedia_query": "Rama hugging Hanuman painting"
       }
+    ],
+    "characters": [
+      "Hanuman",
+      "Sita",
+      "Rama"
+    ],
+    "search_terms": [
+      "Rama Sita Hanuman coronation Raja Ravi Varma painting",
+      "Rama Sita Hanuman Kangra Pahari painting",
+      "Rama Sita Hanuman Mewar Rajput painting",
+      "Rama Sita Hanuman Tanjore painting"
     ]
   },
   {
@@ -3477,6 +4172,17 @@
         "prompt": "Lord Krishna sweeping fearless Rukmini onto golden chariot racing swiftly toward Dwarka",
         "wikimedia_query": "Krishna Rukmini chariot painting"
       }
+    ],
+    "characters": [
+      "Krishna",
+      "Rukmini",
+      "Shishupala"
+    ],
+    "search_terms": [
+      "Krishna Rukmini Raja Ravi Varma painting",
+      "Krishna Rukmini Kangra Pahari painting",
+      "Krishna Rukmini Mewar Rajput painting",
+      "Krishna Rukmini Tanjore painting"
     ]
   },
   {
@@ -3537,6 +4243,18 @@
         "prompt": "grieving blind parents holding Shravan water pot beneath quiet starry forest canopy",
         "wikimedia_query": "Ramayana Ayodhya Kanda painting"
       }
+    ],
+    "characters": [
+      "Shravana",
+      "Dasharatha",
+      "Rama",
+      "Ayodhya"
+    ],
+    "search_terms": [
+      "Dasharatha Ayodhya Ramayana Kangra Pahari painting",
+      "Shravana Kumar Ramayana painting",
+      "Ayodhya Rama Mewar Rajput painting",
+      "Rama Raja Ravi Varma painting"
     ]
   },
   {
@@ -3597,6 +4315,20 @@
         "prompt": "grand glowing Jagannath Puri sanctum shining joyfully with vibrant garlands and evening lamps",
         "wikimedia_query": "Jagannath Puri sanctum painting"
       }
+    ],
+    "characters": [
+      "Jagannath",
+      "Krishna",
+      "Balabhadra",
+      "Subhadra",
+      "Indradyumna",
+      "Vishwakarma"
+    ],
+    "search_terms": [
+      "Jagannath Subhadra Balabhadra Tanjore painting",
+      "Jagannath Puri temple painting",
+      "Krishna Subhadra Balarama Kangra Pahari painting",
+      "Krishna Raja Ravi Varma painting"
     ]
   }
 ]

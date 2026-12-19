@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import sharp from 'sharp';
 import { generateShortVideo } from './pipeline.js';
 import { uploadShort, isUploadLimitExceeded } from './youtube/uploader.js';
 import { config, isDryRun, isYouTubeUploadEnabled } from './config.js';
@@ -9,6 +10,116 @@ import { publishToMetaReels } from './social/meta_publisher.js';
 import { recordPublishedTopic } from './utils/publish_history.js';
 import { recordVisualsLogEntries } from './utils/visuals_log.js';
 import { getISTDateString, hasPostedTodayIST } from './utils/posted_log.js';
+
+/**
+ * Generates a 3x2 contact sheet JPG showing all scene thumbnails labeled clearly with scene numbers.
+ */
+async function generateDryRunContactSheet(visuals = [], outputPath) {
+  const cols = 3;
+  const rows = Math.max(1, Math.ceil(visuals.length / cols));
+  const cellW = 420;
+  const cellH = 600;
+  const pad = 16;
+  const headerH = 56;
+  const canvasW = pad + cols * (cellW + pad);
+  const canvasH = headerH + pad + rows * (cellH + pad);
+
+  const composites = [];
+
+  const headerSvg = Buffer.from(
+    `<svg width="${canvasW}" height="${headerH}">
+      <rect width="100%" height="100%" fill="#16110d"/>
+      <text x="20" y="37" fill="#f7c948" font-family="Arial, sans-serif" font-size="24" font-weight="bold">DRY-RUN SCENE CONTACT SHEET (${visuals.length} SCENES)</text>
+    </svg>`
+  );
+  composites.push({ input: headerSvg, top: 0, left: 0 });
+
+  for (let i = 0; i < visuals.length; i++) {
+    const v = visuals[i];
+    if (!v?.filePath || !fs.existsSync(v.filePath)) continue;
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    const left = pad + col * (cellW + pad);
+    const top = headerH + pad + row * (cellH + pad);
+
+    const thumbBuf = await sharp(v.filePath)
+      .resize(cellW, cellH, { fit: 'cover', position: 'centre' })
+      .jpeg({ quality: 86 })
+      .toBuffer();
+
+    const shortSource = String(v.source || '').startsWith('wikimedia')
+      ? 'WIKIMEDIA'
+      : String(v.source || '').startsWith('pollinations')
+      ? 'POLLINATIONS'
+      : String(v.source || '').startsWith('huggingface')
+      ? 'HUGGINGFACE'
+      : String(v.source || 'SOURCE').toUpperCase().slice(0, 12);
+
+    const badgeSvg = Buffer.from(
+      `<svg width="${cellW}" height="52">
+        <rect x="0" y="0" width="${cellW}" height="52" fill="rgba(0,0,0,0.72)"/>
+        <text x="14" y="34" fill="#ffffff" font-family="Arial, sans-serif" font-size="24" font-weight="bold">SCENE ${v.scene || i + 1}</text>
+        <text x="${cellW - 14}" y="32" text-anchor="end" fill="#f7c948" font-family="Arial, sans-serif" font-size="16" font-weight="bold">${shortSource}</text>
+      </svg>`
+    );
+
+    composites.push({ input: thumbBuf, top, left });
+    composites.push({ input: badgeSvg, top, left });
+  }
+
+  await sharp({
+    create: {
+      width: canvasW,
+      height: canvasH,
+      channels: 3,
+      background: { r: 22, g: 17, b: 13 },
+    },
+  })
+    .composite(composites)
+    .jpeg({ quality: 88 })
+    .toFile(outputPath);
+
+  return outputPath;
+}
+
+/**
+ * Writes a plain-text audit file documenting exact source, URL/prompt, school, categories, license, and SHA-256 per scene.
+ */
+function writeDryRunSourcesFile(generated, istDate, outputPath) {
+  const lines = [
+    'DRY-RUN VISUAL SOURCES AUDIT',
+    '============================',
+    `Date (IST):   ${istDate}`,
+    `Topic ID:     ${generated.topic_id || ''}`,
+    `Title:        ${generated.title || ''}`,
+    `Scripture:    ${generated.source_scripture || ''}`,
+    `Characters:   ${(generated.characters || []).join(', ')}`,
+    `Scenes Count: ${(generated.visuals || []).length}`,
+    '',
+  ];
+
+  for (const v of generated.visuals || []) {
+    lines.push(`--- SCENE ${v.scene} ---`);
+    lines.push(`Source Provider: ${v.source || ''}`);
+    if (v.source === 'wikimedia') {
+      lines.push(`Wikimedia File:  ${v.wikimedia_title || 'N/A'}`);
+      lines.push(`Wikimedia URL:   ${v.page_url || v.source_url || 'N/A'}`);
+      lines.push(`Artist / School: ${v.artist_school || 'N/A'}`);
+      lines.push(`Matched Terms:   ${(v.matched_terms || []).join(', ') || 'N/A'}`);
+      lines.push(`Categories:      ${(v.matched_categories || []).join(' | ') || 'N/A'}`);
+    } else {
+      lines.push(`AI Prompt Used:  ${v.prompt_used || 'N/A'}`);
+      lines.push(`Artist / School: ${v.artist_school || 'AI-generated (Raja Ravi Varma style)'}`);
+    }
+    lines.push(`License:         ${v.license || 'N/A'}`);
+    lines.push(`Ken Burns:       ${v.motion || 'N/A'}`);
+    lines.push(`SHA-256 Hash:    ${v.image_hash || 'N/A'}`);
+    lines.push('');
+  }
+
+  fs.writeFileSync(outputPath, lines.join('\n'), 'utf8');
+  return outputPath;
+}
 
 /**
  * Resolves target slot strictly to Hindu Mythology (slot4 default at 7:30 PM IST, or slot2 if explicitly chosen).
@@ -98,13 +209,20 @@ async function run() {
     const dryRunDir = path.join(config.rootDir, 'dry_run_output');
     fs.mkdirSync(dryRunDir, { recursive: true });
     const dryRunSavedPath = path.join(dryRunDir, `${istDate}_${safeTopicId}.mp4`);
+    const contactSheetPath = path.join(dryRunDir, `${istDate}_${safeTopicId}_contact_sheet.jpg`);
+    const sourcesFilePath = path.join(dryRunDir, `${istDate}_${safeTopicId}_sources.txt`);
     fs.copyFileSync(generated.videoPath, dryRunSavedPath);
+    await generateDryRunContactSheet(generated.visuals || [], contactSheetPath);
+    writeDryRunSourcesFile(generated, istDate, sourcesFilePath);
 
     console.log('\n==================== DRY RUN SUMMARY ====================');
     console.log(`• Topic ID:        ${generated.topic_id}`);
     console.log(`• Scripture:       ${generated.source_scripture}`);
+    console.log(`• Characters:      ${(generated.characters || []).join(', ')}`);
     console.log(`• Video Path:      ${generated.videoPath}`);
     console.log(`• Dry-Run Saved:   ${dryRunSavedPath}`);
+    console.log(`• Contact Sheet:   ${contactSheetPath}`);
+    console.log(`• Sources Audit:   ${sourcesFilePath}`);
     console.log(`• Duration:        ${generated.duration.toFixed(2)}s`);
     console.log(`• File Size:       ${(generated.fileSize / (1024 * 1024)).toFixed(2)} MB`);
     console.log(`• On-Screen Hook:  ${generated.headline}`);
@@ -112,7 +230,7 @@ async function run() {
     console.log(`\n--- Scene-by-Scene Visuals (${(generated.visuals || []).length} scenes) ---`);
     for (const v of generated.visuals || []) {
       console.log(
-        `  Scene ${v.scene}: [${v.source}] | Motion: ${v.motion} | License: ${v.license} | Hash: ${v.image_hash.slice(0, 12)}...`
+        `  Scene ${v.scene}: [${v.source}] | ${v.wikimedia_title || 'AI devotional prompt'} | Motion: ${v.motion} | License: ${v.license} | Hash: ${v.image_hash.slice(0, 12)}...`
       );
     }
     console.log('\n--- Instagram & Facebook Caption ---');

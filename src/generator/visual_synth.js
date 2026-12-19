@@ -291,6 +291,9 @@ export async function generateVisualBackground({
   visualSceneQueries = [],
   scenePrompts = [],
   topicId = null,
+  characters = [],
+  sourceScripture = '',
+  searchTerms = [],
   primaryPlayer = null,
   team = null,
   statBadge = null,
@@ -347,7 +350,9 @@ export async function generateVisualBackground({
       topicId: topicId || title,
       scenes: scenePrompts,
       outputDir: outDir,
-      storyFallbackKeyword: `${title} painting`,
+      characters,
+      sourceScripture: sourceScripture || epic || '',
+      searchTerms,
     });
 
     const numScenes = acquiredScenes.length;
