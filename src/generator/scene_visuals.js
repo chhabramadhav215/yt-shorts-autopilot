@@ -28,10 +28,46 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+export const WIKIMEDIA_NON_PAINTING_BLOCKLIST = [
+  'photograph',
+  'photo',
+  'black and white',
+  'gelatin',
+  'postcard',
+  'stereograph',
+  'temple view',
+  'book page scan',
+  'map',
+  'stamp',
+  'coin',
+];
+
+const NON_PAINTING_PATTERNS = [
+  { term: 'photograph', regex: /\bphotograph(?:s|ed|er|y|ic)?\b/i },
+  { term: 'photo', regex: /\bphoto(?:s|graph\w*)?\b/i },
+  { term: 'black and white', regex: /\bblack\s*(?:and|&)\s*white\b/i },
+  { term: 'gelatin', regex: /\bgelatin\b/i },
+  { term: 'postcard', regex: /\bpostcards?\b/i },
+  { term: 'stereograph', regex: /\bstereographs?\b/i },
+  { term: 'temple view', regex: /\btemple\s+views?\b/i },
+  { term: 'book page scan', regex: /\bbook\s+page\s+scans?\b/i },
+  { term: 'map', regex: /\bmaps?\b/i },
+  { term: 'stamp', regex: /\bstamps?\b/i },
+  { term: 'coin', regex: /\bcoins?\b/i },
+];
+
+export const MIN_IMAGE_WIDTH = 600;
+export const MIN_IMAGE_HEIGHT = 600;
+export const MIN_IMAGE_PIXELS = 400000;
+export const MIN_AVG_SATURATION = 0.12;
+export const MIN_AVG_RGB_SPREAD = 0.06;
+
 /**
- * Validates that a downloaded/generated buffer is a real, high-resolution, non-blank image (> 20 KB).
+ * Validates that a downloaded/generated buffer is a real, high-resolution, colorful,
+ * non-blank, non-text-scan image (> 20 KB, >= 600x600 & >= 400k px, avg HSV sat >= 0.12).
+ * Exported for unit testing.
  */
-async function validateImageBuffer(buf, contentType = '') {
+export async function validateImageBuffer(buf, contentType = '') {
   if (!Buffer.isBuffer(buf) || buf.length <= 20 * 1024) {
     return { valid: false, reason: `Payload too small (${buf?.length || 0} bytes)` };
   }
@@ -55,15 +91,130 @@ async function validateImageBuffer(buf, contentType = '') {
     if (!meta || !meta.width || !meta.height || meta.format === 'svg') {
       return { valid: false, reason: 'Unrecognized image metadata' };
     }
-    if (meta.width < 400 || meta.height < 400) {
-      return { valid: false, reason: `Low resolution (${meta.width}x${meta.height})` };
+    const pixelArea = meta.width * meta.height;
+    if (meta.width < MIN_IMAGE_WIDTH || meta.height < MIN_IMAGE_HEIGHT || pixelArea < MIN_IMAGE_PIXELS) {
+      return {
+        valid: false,
+        reason: `low-resolution (${meta.width}x${meta.height}, ${pixelArea} px; min ${MIN_IMAGE_WIDTH}x${MIN_IMAGE_HEIGHT} & ${MIN_IMAGE_PIXELS} px)`,
+      };
     }
+
     const stats = await img.stats();
     const maxStdev = Math.max(...(stats.channels || []).map((c) => c.stdev || 0));
     if (maxStdev < 6) {
-      return { valid: false, reason: `Blank/uniform image placeholder (stdev=${maxStdev.toFixed(2)})` };
+      return { valid: false, reason: `blank-placeholder (stdev=${maxStdev.toFixed(2)})` };
     }
-    return { valid: true, width: meta.width, height: meta.height, format: meta.format };
+
+    // Downsample to raw RGB (320px max preserves crisp text-line strokes) for saturation & mostly-text checks
+    const { data, info } = await sharp(buf)
+      .rotate()
+      .removeAlpha()
+      .resize(320, 320, { fit: 'inside', withoutEnlargement: true })
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+
+    const w = info.width;
+    const h = info.height;
+    const ch = info.channels;
+    const totalPixels = w * h;
+    if (totalPixels === 0 || ch < 3) {
+      return { valid: false, reason: 'Invalid raw pixel buffer' };
+    }
+
+    let sumSat = 0;
+    let sumSpread = 0;
+    let lightBgCount = 0;
+    let darkInkCount = 0;
+    let colorfulCount = 0;
+    let edgeHits = 0;
+    let edgeTotal = 0;
+    let textLikeRows = 0;
+
+    for (let y = 0; y < h; y++) {
+      let prevLum = 0;
+      let rowTransitions = 0;
+      let rowLight = 0;
+      for (let x = 0; x < w; x++) {
+        const idx = (y * w + x) * ch;
+        const r = data[idx] / 255;
+        const g = data[idx + 1] / 255;
+        const b = data[idx + 2] / 255;
+
+        const maxC = Math.max(r, g, b);
+        const minC = Math.min(r, g, b);
+        const delta = maxC - minC;
+        const sat = maxC === 0 ? 0 : delta / maxC;
+        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+
+        sumSat += sat;
+        sumSpread += delta;
+        if (lum > 0.72 && sat < 0.20) {
+          lightBgCount++;
+          rowLight++;
+        }
+        if (lum < 0.50 && sat < 0.24) darkInkCount++;
+        if (sat >= 0.22) colorfulCount++;
+
+        if (x > 0) {
+          edgeTotal++;
+          if (Math.abs(lum - prevLum) > 0.16) {
+            edgeHits++;
+            rowTransitions++;
+          }
+        }
+        prevLum = lum;
+      }
+      if (rowLight / w > 0.45 && rowTransitions >= 10) {
+        textLikeRows++;
+      }
+    }
+
+    const avgSat = sumSat / totalPixels;
+    const avgSpread = sumSpread / totalPixels;
+    const lightBgRatio = lightBgCount / totalPixels;
+    const darkInkRatio = darkInkCount / totalPixels;
+    const colorfulRatio = colorfulCount / totalPixels;
+    const horizEdgeDensity = edgeTotal > 0 ? edgeHits / edgeTotal : 0;
+    const textRowRatio = h > 0 ? textLikeRows / h : 0;
+
+    const metrics = {
+      width: meta.width,
+      height: meta.height,
+      pixels: pixelArea,
+      format: meta.format,
+      avgSat: Number(avgSat.toFixed(3)),
+      avgSpread: Number(avgSpread.toFixed(3)),
+      lightBgRatio: Number(lightBgRatio.toFixed(3)),
+      darkInkRatio: Number(darkInkRatio.toFixed(3)),
+      colorfulRatio: Number(colorfulRatio.toFixed(3)),
+      horizEdgeDensity: Number(horizEdgeDensity.toFixed(3)),
+      textRowRatio: Number(textRowRatio.toFixed(3)),
+    };
+
+    // Reject near-grayscale / monochrome / B&W photographs & scans
+    if (avgSat < MIN_AVG_SATURATION || avgSpread < MIN_AVG_RGB_SPREAD) {
+      return {
+        valid: false,
+        reason: `near-grayscale (avgSat=${metrics.avgSat}, avgSpread=${metrics.avgSpread})`,
+        metrics,
+      };
+    }
+
+    // Reject mostly-text scanned pages (high light/parchment background + ink strokes/edges + low colorful painted area)
+    const isMostlyText =
+      (lightBgRatio > 0.55 && darkInkRatio > 0.025 && colorfulRatio < 0.22 && textRowRatio > 0.15) ||
+      (lightBgRatio > 0.68 && horizEdgeDensity > 0.05 && colorfulRatio < 0.15) ||
+      (lightBgRatio > 0.65 && horizEdgeDensity > 0.035 && colorfulRatio < 0.12);
+
+    if (isMostlyText) {
+      return {
+        valid: false,
+        reason: `mostly-text (lightBg=${metrics.lightBgRatio}, darkInk=${metrics.darkInkRatio}, colorful=${metrics.colorfulRatio}, textRows=${metrics.textRowRatio}, edge=${metrics.horizEdgeDensity})`,
+        metrics,
+      };
+    }
+
+    return { valid: true, ...metrics };
   } catch (err) {
     return { valid: false, reason: `Sharp image probe failed: ${err.message}` };
   }
@@ -177,6 +328,9 @@ export async function tryGenerateWithCloudflareAI({
     }
 
     fs.writeFileSync(destPath, buf);
+    logger.info(
+      `[Cloudflare AI] Image check passed: ${check.width}x${check.height} | avgSat=${check.avgSat} | colorful=${check.colorfulRatio} | textCheck=PASS`
+    );
     return {
       result: {
         filePath: destPath,
@@ -186,6 +340,15 @@ export async function tryGenerateWithCloudflareAI({
         neurons_used: estimatedNeurons,
         prompt_used: payload.prompt,
         artist_school: 'AI-generated (Raja Ravi Varma style)',
+        quality_stats: {
+          width: check.width,
+          height: check.height,
+          pixels: check.pixels,
+          avgSat: check.avgSat,
+          colorfulRatio: check.colorfulRatio,
+          textRowRatio: check.textRowRatio,
+          mostlyTextPassed: true,
+        },
       },
       quotaExhausted: false,
       unavailable: false,
@@ -280,9 +443,45 @@ export function evaluateWikimediaCandidate({
   const artist = stripHtmlText(meta.Artist?.value);
   const credit = stripHtmlText(meta.Credit?.value);
   const description = stripHtmlText(meta.ImageDescription?.value);
+  const objectName = stripHtmlText(meta.ObjectName?.value);
+  const artMedium = stripHtmlText(meta.ArtMedium?.value);
   const cleanCategories = (Array.isArray(categories) ? categories : [])
     .map((c) => stripHtmlText(String(c || '').replace(/^Category:/i, '')))
     .filter(Boolean);
+
+  // 1a. Expanded Non-Painting Blocklist (title, description, categories; word-boundary safe)
+  const nonPaintingCheckText = [
+    pageTitle,
+    description,
+    cleanCategories.join(' | '),
+  ].join(' | ');
+
+  for (const { term, regex } of NON_PAINTING_PATTERNS) {
+    if (regex.test(nonPaintingCheckText)) {
+      return {
+        ok: false,
+        reason: `Non-painting blocklist term "${term}" found in Wikimedia title/description/categories`,
+      };
+    }
+  }
+
+  // 1b. Positive Evidence Requirement: categories or extmetadata must contain painting(s) or artwork(s)
+  const positiveEvidenceText = [
+    cleanCategories.join(' | '),
+    objectName,
+    description,
+    artMedium,
+  ].join(' | ');
+
+  const positiveMatches = [];
+  if (/\bpaintings?\b/i.test(positiveEvidenceText)) positiveMatches.push('painting');
+  if (/\bartworks?\b/i.test(positiveEvidenceText)) positiveMatches.push('artwork');
+  if (positiveMatches.length === 0) {
+    return {
+      ok: false,
+      reason: 'Missing positive "painting" or "artwork" evidence in categories or extmetadata (ObjectName, ImageDescription, ArtMedium)',
+    };
+  }
 
   const fullTextForBlocklist = [
     pageTitle,
@@ -294,7 +493,7 @@ export function evaluateWikimediaCandidate({
     .join(' | ')
     .toLowerCase();
 
-  // 1. Mandatory Blocklist (case-insensitive across title, description, Artist, Credit, AND Categories)
+  // 2. Mandatory Mughal/Persian Blocklist (case-insensitive across title, description, Artist, Credit, AND Categories)
   for (const blocked of WIKIMEDIA_BLOCKLIST) {
     if (fullTextForBlocklist.includes(blocked)) {
       return {
@@ -304,7 +503,7 @@ export function evaluateWikimediaCandidate({
     }
   }
 
-  // 2. Mandatory Indian Devotional Allowlist
+  // 3. Mandatory Indian Devotional Allowlist
   const allowlistText = [
     pageTitle,
     description,
@@ -325,7 +524,7 @@ export function evaluateWikimediaCandidate({
     };
   }
 
-  // 3. Mandatory Character OR Scripture match (word-boundary match in title, description, Artist, or Categories)
+  // 4. Mandatory Character OR Scripture match (word-boundary match in title, description, Artist, or Categories)
   const subjectText = [
     pageTitle,
     description,
@@ -356,6 +555,7 @@ export function evaluateWikimediaCandidate({
     license: licenseCheck.license,
     artist: artist || 'Unknown / Traditional School',
     matchedSchool: matchedSchools.map((s) => s.replace(/\b\w/g, (c) => c.toUpperCase())).join(', '),
+    positiveEvidence: positiveMatches.join(', '),
     categories: cleanCategories,
     matchedCharacters,
     matchedScriptures,
@@ -461,7 +661,12 @@ async function tryFetchWikimediaPainting({
 
         const mime = String(ii.mime || '').toLowerCase();
         if (!['image/jpeg', 'image/png', 'image/webp'].includes(mime)) continue;
-        if ((ii.width || 0) < 500 || (ii.height || 0) < 500) continue;
+        const rawW = Number(ii.width || 0);
+        const rawH = Number(ii.height || 0);
+        if (rawW < MIN_IMAGE_WIDTH || rawH < MIN_IMAGE_HEIGHT || rawW * rawH < MIN_IMAGE_PIXELS) {
+          logger.info(`[Wikimedia Filter] Rejected "${page.title}": low-resolution (${rawW}x${rawH}, ${rawW * rawH} px)`);
+          continue;
+        }
 
         const normUrl = normalizeVisualSourceUrl(ii.url);
         if (usedUrlsInReel.has(normUrl) || isVisualAlreadyUsed('', normUrl)) {
@@ -496,7 +701,10 @@ async function tryFetchWikimediaPainting({
           const ct = imgRes.headers.get('content-type') || mime;
           const buf = Buffer.from(await imgRes.arrayBuffer());
           const check = await validateImageBuffer(buf, ct);
-          if (!check.valid) continue;
+          if (!check.valid) {
+            logger.info(`[Image Quality] Rejected "${page.title}": ${check.reason}`);
+            continue;
+          }
 
           const imageHash = computeImageSha256(buf);
           if (usedHashesInReel.has(imageHash) || isVisualAlreadyUsed(imageHash, normUrl)) {
@@ -504,6 +712,9 @@ async function tryFetchWikimediaPainting({
           }
 
           fs.writeFileSync(destPath, buf);
+          logger.info(
+            `[Image Quality] Accepted "${page.title}": ${check.width}x${check.height} | avgSat=${check.avgSat} | colorful=${check.colorfulRatio} | textCheck=PASS`
+          );
           const pageUrl = `https://commons.wikimedia.org/wiki/${encodeURIComponent(page.title.replace(/ /g, '_'))}`;
           return {
             filePath: destPath,
@@ -513,8 +724,21 @@ async function tryFetchWikimediaPainting({
             wikimedia_title: page.title,
             artist_school: `${evaluation.artist} (${evaluation.matchedSchool})`,
             matched_school: evaluation.matchedSchool,
+            positive_evidence: evaluation.positiveEvidence,
             matched_categories: evaluation.categories.slice(0, 15),
             matched_terms: evaluation.matchedTerms,
+            quality_stats: {
+              width: check.width,
+              height: check.height,
+              pixels: check.pixels,
+              avgSat: check.avgSat,
+              avgSpread: check.avgSpread,
+              lightBgRatio: check.lightBgRatio,
+              darkInkRatio: check.darkInkRatio,
+              colorfulRatio: check.colorfulRatio,
+              textRowRatio: check.textRowRatio,
+              mostlyTextPassed: true,
+            },
             image_hash: imageHash,
             license: evaluation.license,
           };
@@ -643,8 +867,10 @@ export async function acquireMythologySceneVisuals({
         wikimedia_title: result.wikimedia_title || '',
         artist_school: result.artist_school || (result.source === 'wikimedia' ? 'Unknown' : 'AI-generated (Raja Ravi Varma style)'),
         matched_school: result.matched_school || '',
+        positive_evidence: result.positive_evidence || '',
         matched_categories: result.matched_categories || [],
         matched_terms: result.matched_terms || [],
+        quality_stats: result.quality_stats || null,
         prompt_used: result.source === 'wikimedia' ? '' : (result.prompt_used || promptUsed),
         neurons_used: Number(result.neurons_used || 0),
         image_hash: result.image_hash,

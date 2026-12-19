@@ -161,19 +161,26 @@ function writeDryRunSourcesFile(generated, istDate, outputPath) {
     lines.push(`--- SCENE ${v.scene} ---`);
     lines.push(`Source Provider: ${v.source || ''}`);
     if (v.source === 'wikimedia') {
-      lines.push(`Wikimedia File:  ${v.wikimedia_title || 'N/A'}`);
-      lines.push(`Wikimedia URL:   ${v.page_url || v.source_url || 'N/A'}`);
-      lines.push(`Artist / School: ${v.artist_school || 'N/A'}`);
-      lines.push(`Matched Terms:   ${(v.matched_terms || []).join(', ') || 'N/A'}`);
-      lines.push(`Categories:      ${(v.matched_categories || []).join(' | ') || 'N/A'}`);
+      lines.push(`Wikimedia File:    ${v.wikimedia_title || 'N/A'}`);
+      lines.push(`Wikimedia URL:     ${v.page_url || v.source_url || 'N/A'}`);
+      lines.push(`Positive Evidence: ${v.positive_evidence || 'N/A'}`);
+      lines.push(`Artist / School:   ${v.artist_school || 'N/A'}`);
+      lines.push(`Matched Terms:     ${(v.matched_terms || []).join(', ') || 'N/A'}`);
+      lines.push(`Categories:        ${(v.matched_categories || []).join(' | ') || 'N/A'}`);
     } else {
-      lines.push(`AI Prompt Used:  ${v.prompt_used || 'N/A'}`);
-      lines.push(`Artist / School: ${v.artist_school || 'AI-generated (Raja Ravi Varma style)'}`);
-      lines.push(`CF Neurons Used: ${Number(v.neurons_used || 0).toFixed(2)}`);
+      lines.push(`AI Prompt Used:    ${v.prompt_used || 'N/A'}`);
+      lines.push(`Artist / School:   ${v.artist_school || 'AI-generated (Raja Ravi Varma style)'}`);
+      lines.push(`CF Neurons Used:   ${Number(v.neurons_used || 0).toFixed(2)}`);
     }
-    lines.push(`License:         ${v.license || 'N/A'}`);
-    lines.push(`Ken Burns:       ${v.motion || 'N/A'}`);
-    lines.push(`SHA-256 Hash:    ${v.image_hash || 'N/A'}`);
+    if (v.quality_stats) {
+      const q = v.quality_stats;
+      lines.push(
+        `Quality Check:     PASS (${q.width}x${q.height}, ${q.pixels} px, avgSat=${q.avgSat}, colorful=${q.colorfulRatio ?? 'n/a'}, textRowRatio=${q.textRowRatio ?? 'n/a'}, mostlyText=PASS)`
+      );
+    }
+    lines.push(`License:           ${v.license || 'N/A'}`);
+    lines.push(`Ken Burns:         ${v.motion || 'N/A'}`);
+    lines.push(`SHA-256 Hash:      ${v.image_hash || 'N/A'}`);
     lines.push('');
   }
 
