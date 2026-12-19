@@ -10,6 +10,7 @@ token.json
 
 # Build Outputs & Generated Video Files
 output/
+dry_run_output/
 
 # Temporary Download Cache & Local Binaries
 assets/cache/

@@ -13,6 +13,7 @@ import { uploadShort, isUploadLimitExceeded } from './youtube/uploader.js';
 import { publishToMetaReels } from './social/meta_publisher.js';
 import { recordPublishedTopic, recordUsedClip } from './utils/publish_history.js';
 import { recordVisualsLogEntries } from './utils/visuals_log.js';
+import { getISTDateString, hasPostedTodayIST } from './utils/posted_log.js';
 
 /**
  * Resolves slot locked strictly to Hindu Mythology (Ramayana, Mahabharata, Puranas, Bhakti tales).
@@ -194,18 +195,33 @@ export async function generateShortVideo(slot = 'slot4', customTopic = null) {
  * Cleanly skips post if fewer than 5 unique script-matched visuals succeed.
  */
 export async function publishShort(slot = 'slot4', customTopic = null, privacyStatus = null) {
+  if (!isDryRun() && hasPostedTodayIST()) {
+    const todayIst = getISTDateString();
+    logger.info(`Already posted a reel today (IST: ${todayIst}). Exiting cleanly without posting.`);
+    return {
+      skipped: true,
+      reason: 'alreadyPostedTodayIST',
+      upload: { success: false, skipped: true, reason: 'alreadyPostedTodayIST' },
+      meta: { published: false, skipped: true, reason: 'alreadyPostedTodayIST' },
+    };
+  }
+
   let generated;
   try {
     generated = await generateShortVideo(slot, customTopic);
   } catch (err) {
     if (err.name === 'InsufficientSceneVisualsError') {
-      logger.warn(`⚠️ Skipping post cleanly: ${err.message}`);
-      return {
-        skipped: true,
-        reason: err.message,
-        upload: { success: false, skipped: true, reason: 'insufficientVisuals' },
-        meta: { published: false, skipped: true, reason: 'insufficientVisuals' },
-      };
+      if (isDryRun()) {
+        logger.warn(`⚠️ [DRY_RUN=true] Skipping post cleanly: ${err.message}`);
+        return {
+          skipped: true,
+          reason: err.message,
+          upload: { success: false, skipped: true, reason: 'insufficientVisuals' },
+          meta: { published: false, skipped: true, reason: 'insufficientVisuals' },
+        };
+      }
+      logger.error(`❌ Skipping post due to insufficient unique/matched visuals (no fallback clips used): ${err.message}`);
+      throw err;
     }
     throw err;
   }

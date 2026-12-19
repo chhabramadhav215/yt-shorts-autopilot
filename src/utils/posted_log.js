@@ -60,6 +60,41 @@ export function savePostedLog(entries) {
   return entries;
 }
 
+const IST_DATE_FORMATTER = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Kolkata',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+
+/**
+ * Returns YYYY-MM-DD date string in IST (Asia/Kolkata).
+ * @param {Date|string|number} [input=new Date()]
+ * @returns {string}
+ */
+export function getISTDateString(input = new Date()) {
+  const date = input instanceof Date ? input : new Date(input);
+  if (Number.isNaN(date.getTime())) return '';
+  return IST_DATE_FORMATTER.format(date);
+}
+
+/**
+ * Checks whether any reel has already been posted successfully today in IST (Asia/Kolkata).
+ * @param {Date|string|number} [now=new Date()]
+ * @param {Array<Object>|null} [entriesOverride=null]
+ * @returns {boolean}
+ */
+export function hasPostedTodayIST(now = new Date(), entriesOverride = null) {
+  const todayIst = getISTDateString(now);
+  if (!todayIst) return false;
+  const entries = Array.isArray(entriesOverride) ? entriesOverride : loadPostedLog();
+  return entries.some((entry) => {
+    if (!entry || !entry.post_id || !entry.date) return false;
+    const entryIst = getISTDateString(entry.date);
+    return Boolean(entryIst) && entryIst === todayIst;
+  });
+}
+
 /**
  * Checks whether a topic_id or title has already been posted (permanently locked in posted_log.json).
  * @param {string} topicId

@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import { generateShortVideo } from './pipeline.js';
 import { uploadShort, isUploadLimitExceeded } from './youtube/uploader.js';
 import { config, isDryRun, isYouTubeUploadEnabled } from './config.js';
@@ -6,6 +8,7 @@ import { checkYouTubeAuth } from './youtube/client.js';
 import { publishToMetaReels } from './social/meta_publisher.js';
 import { recordPublishedTopic } from './utils/publish_history.js';
 import { recordVisualsLogEntries } from './utils/visuals_log.js';
+import { getISTDateString, hasPostedTodayIST } from './utils/posted_log.js';
 
 /**
  * Resolves target slot strictly to Hindu Mythology (slot4 default at 7:30 PM IST, or slot2 if explicitly chosen).
@@ -45,6 +48,13 @@ async function run() {
   if (customTopic) console.log(` Topic Filter:   "${customTopic}"`);
   console.log('=============================================================\n');
 
+  // One-post-per-day IST guard (applies ONLY to real runs, never blocks DRY_RUN=true)
+  if (!dryRun && hasPostedTodayIST()) {
+    const todayIst = getISTDateString();
+    logger.info(`Already posted a reel today (IST: ${todayIst}). Exiting cleanly without posting.`);
+    return;
+  }
+
   // Verify YouTube Authentication headlessly ONLY when YouTube upload is enabled AND not in DRY_RUN
   if (youtubeEnabled && !dryRun) {
     logger.info('Verifying YouTube OAuth authentication credentials...');
@@ -68,18 +78,33 @@ async function run() {
     generated = await generateShortVideo(slot, customTopic);
   } catch (err) {
     if (err.name === 'InsufficientSceneVisualsError') {
-      logger.warn(`⚠️ Post skipped cleanly (no fallback clips used): ${err.message}`);
-      return;
+      if (dryRun) {
+        logger.warn(`⚠️ [DRY_RUN=true] Post skipped (no fallback clips used): ${err.message}`);
+        return;
+      }
+      logger.error(`❌ Post skipped due to insufficient unique/matched visuals (no fallback clips used): ${err.message}`);
+      process.exit(1);
     }
     throw err;
   }
   const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
 
   if (dryRun) {
+    const istDate = getISTDateString();
+    const safeTopicId = String(generated.topic_id || slot)
+      .toLowerCase()
+      .replace(/[^a-z0-9_-]+/g, '_')
+      .replace(/^_+|_+$/g, '') || 'mythology_reel';
+    const dryRunDir = path.join(config.rootDir, 'dry_run_output');
+    fs.mkdirSync(dryRunDir, { recursive: true });
+    const dryRunSavedPath = path.join(dryRunDir, `${istDate}_${safeTopicId}.mp4`);
+    fs.copyFileSync(generated.videoPath, dryRunSavedPath);
+
     console.log('\n==================== DRY RUN SUMMARY ====================');
     console.log(`• Topic ID:        ${generated.topic_id}`);
     console.log(`• Scripture:       ${generated.source_scripture}`);
     console.log(`• Video Path:      ${generated.videoPath}`);
+    console.log(`• Dry-Run Saved:   ${dryRunSavedPath}`);
     console.log(`• Duration:        ${generated.duration.toFixed(2)}s`);
     console.log(`• File Size:       ${(generated.fileSize / (1024 * 1024)).toFixed(2)} MB`);
     console.log(`• On-Screen Hook:  ${generated.headline}`);
@@ -168,6 +193,7 @@ async function run() {
 
   // 3. Publish to Instagram Reels & Facebook Reels (meta_publisher records each platform into data/posted_log.json immediately)
   let metaResult = null;
+  let metaThrownError = null;
   try {
     metaResult = await publishToMetaReels({
       videoPath: result.videoPath,
@@ -203,7 +229,8 @@ async function run() {
       console.log(`• Facebook:     SKIPPED -> ${metaResult.reason || 'Meta credentials missing'}`);
     }
   } catch (err) {
-    logger.warn(`Meta publishing encountered an error: ${err.message}`);
+    metaThrownError = err;
+    logger.error(`Meta publishing encountered an error: ${err.message}`);
     console.log(`• Instagram:    FAILED -> ${err.message}`);
     console.log(`• Facebook:     FAILED -> ${err.message}`);
   }
@@ -260,6 +287,35 @@ async function run() {
     } catch (e) {
       logger.warn(`Could not send Telegram notification: ${e.message}`);
     }
+  }
+
+  // Fail workflow with non-zero exit if any enabled platform failed (triggers GitHub Actions failure email)
+  const failedPlatforms = [];
+  if (youtubeEnabled && !result.upload?.success && result.upload?.reason !== 'uploadLimitExceeded') {
+    failedPlatforms.push(`YouTube (${result.upload?.reason || 'upload failed'})`);
+  }
+  if (metaThrownError) {
+    failedPlatforms.push(`Meta (${metaThrownError.message})`);
+  } else {
+    if (metaResult?.instagramError) {
+      failedPlatforms.push(`Instagram (${metaResult.instagramError})`);
+    }
+    if (metaResult?.facebookError) {
+      failedPlatforms.push(`Facebook (${metaResult.facebookError})`);
+    }
+    const alreadyPostedSkip =
+      metaResult?.instagramSkipReason === 'Already recorded in posted_log.json' ||
+      metaResult?.facebookSkipReason === 'Already recorded in posted_log.json';
+    if (!youtubeUrl && !instagramUrl && !facebookUrl && !alreadyPostedSkip) {
+      failedPlatforms.push(
+        `No platform published (${metaResult?.reason || metaResult?.instagramSkipReason || metaResult?.facebookSkipReason || 'missing credentials'})`
+      );
+    }
+  }
+
+  if (failedPlatforms.length > 0) {
+    logger.error(`❌ Publishing failed on enabled platform(s): ${failedPlatforms.join(' | ')}`);
+    process.exit(1);
   }
 }
 
