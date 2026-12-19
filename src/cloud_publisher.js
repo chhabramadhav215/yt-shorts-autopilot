@@ -10,15 +10,52 @@ import { publishToMetaReels } from './social/meta_publisher.js';
 import { recordPublishedTopic } from './utils/publish_history.js';
 import { recordVisualsLogEntries } from './utils/visuals_log.js';
 import { getISTDateString, hasPostedTodayIST } from './utils/posted_log.js';
+import { getTodayCfUsage, recordCfNeuronUsage } from './utils/cf_usage_log.js';
+
+function escapeXml(str = '') {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function wrapLabelLines(text = '', maxChars = 42, maxLines = 4) {
+  const words = String(text || '').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+  const lines = [];
+  let cur = '';
+  for (const w of words) {
+    const next = cur ? `${cur} ${w}` : w;
+    if (next.length > maxChars) {
+      if (cur) lines.push(cur);
+      cur = w;
+      if (lines.length === maxLines - 1) break;
+    } else {
+      cur = next;
+    }
+  }
+  if (cur && lines.length < maxLines) lines.push(cur);
+  // If truncated, add ellipsis cleanly
+  const joinedLen = lines.join(' ').length;
+  const fullLen = words.join(' ').length;
+  if (lines.length === maxLines && joinedLen < fullLen) {
+    lines[maxLines - 1] = lines[maxLines - 1].slice(0, Math.max(1, maxChars - 3)) + '...';
+  }
+  return lines;
+}
 
 /**
- * Generates a 3x2 contact sheet JPG showing all scene thumbnails labeled clearly with scene numbers.
+ * Generates a 3x2 contact sheet JPG showing all scene thumbnails with readable source labels:
+ * - Wikimedia scenes: "Scene N | Wikimedia: File:..."
+ * - Cloudflare AI scenes: "Scene N | AI: Hindu devotional art in the style of Raja Ravi Varma, ..."
  */
 async function generateDryRunContactSheet(visuals = [], outputPath) {
   const cols = 3;
   const rows = Math.max(1, Math.ceil(visuals.length / cols));
-  const cellW = 420;
-  const cellH = 600;
+  const cellW = 460;
+  const cellH = 660;
+  const labelH = 104;
   const pad = 16;
   const headerH = 56;
   const canvasW = pad + cols * (cellW + pad);
@@ -41,30 +78,48 @@ async function generateDryRunContactSheet(visuals = [], outputPath) {
     const row = Math.floor(i / cols);
     const left = pad + col * (cellW + pad);
     const top = headerH + pad + row * (cellH + pad);
+    const sceneNum = v.scene || i + 1;
 
     const thumbBuf = await sharp(v.filePath)
-      .resize(cellW, cellH, { fit: 'cover', position: 'centre' })
+      .resize(cellW, cellH - labelH, { fit: 'cover', position: 'centre' })
       .jpeg({ quality: 86 })
       .toBuffer();
 
-    const shortSource = String(v.source || '').startsWith('wikimedia')
-      ? 'WIKIMEDIA'
-      : String(v.source || '').startsWith('pollinations')
-      ? 'POLLINATIONS'
-      : String(v.source || '').startsWith('huggingface')
-      ? 'HUGGINGFACE'
-      : String(v.source || 'SOURCE').toUpperCase().slice(0, 12);
+    const isWikimedia = String(v.source || '').startsWith('wikimedia');
+    const isCfAi = v.source === 'cloudflare_ai';
+    const shortSource = isWikimedia ? 'WIKIMEDIA' : isCfAi ? 'AI (CLOUDFLARE)' : String(v.source || 'SOURCE').toUpperCase();
+    const rawDetail = isWikimedia
+      ? `Scene ${sceneNum} | Wikimedia: ${v.wikimedia_title || 'Unknown'}`
+      : isCfAi
+      ? `Scene ${sceneNum} | AI: ${v.prompt_used || ''}`
+      : `Scene ${sceneNum} | ${v.source || 'Unknown'}`;
+
+    const labelLines = wrapLabelLines(rawDetail, 49, 4);
+    const lineEls = labelLines
+      .map(
+        (ln, idx) =>
+          `<text x="10" y="${22 + idx * 21}" fill="#f5f5f5" font-family="Arial, sans-serif" font-size="14">${escapeXml(ln)}</text>`
+      )
+      .join('');
 
     const badgeSvg = Buffer.from(
-      `<svg width="${cellW}" height="52">
-        <rect x="0" y="0" width="${cellW}" height="52" fill="rgba(0,0,0,0.72)"/>
-        <text x="14" y="34" fill="#ffffff" font-family="Arial, sans-serif" font-size="24" font-weight="bold">SCENE ${v.scene || i + 1}</text>
-        <text x="${cellW - 14}" y="32" text-anchor="end" fill="#f7c948" font-family="Arial, sans-serif" font-size="16" font-weight="bold">${shortSource}</text>
+      `<svg width="${cellW}" height="42">
+        <rect x="0" y="0" width="${cellW}" height="42" fill="rgba(0,0,0,0.75)"/>
+        <text x="12" y="28" fill="#ffffff" font-family="Arial, sans-serif" font-size="20" font-weight="bold">SCENE ${sceneNum}</text>
+        <text x="${cellW - 12}" y="27" text-anchor="end" fill="#f7c948" font-family="Arial, sans-serif" font-size="14" font-weight="bold">${escapeXml(shortSource)}</text>
+      </svg>`
+    );
+
+    const footerSvg = Buffer.from(
+      `<svg width="${cellW}" height="${labelH}">
+        <rect x="0" y="0" width="${cellW}" height="${labelH}" fill="#221912"/>
+        ${lineEls}
       </svg>`
     );
 
     composites.push({ input: thumbBuf, top, left });
     composites.push({ input: badgeSvg, top, left });
+    composites.push({ input: footerSvg, top: top + (cellH - labelH), left });
   }
 
   await sharp({
@@ -83,18 +138,22 @@ async function generateDryRunContactSheet(visuals = [], outputPath) {
 }
 
 /**
- * Writes a plain-text audit file documenting exact source, URL/prompt, school, categories, license, and SHA-256 per scene.
+ * Writes a plain-text audit file documenting exact source, URL/prompt, school, categories, license, Neuron usage, and SHA-256 per scene.
  */
 function writeDryRunSourcesFile(generated, istDate, outputPath) {
+  const cfUsage = getTodayCfUsage();
   const lines = [
     'DRY-RUN VISUAL SOURCES AUDIT',
     '============================',
-    `Date (IST):   ${istDate}`,
-    `Topic ID:     ${generated.topic_id || ''}`,
-    `Title:        ${generated.title || ''}`,
-    `Scripture:    ${generated.source_scripture || ''}`,
-    `Characters:   ${(generated.characters || []).join(', ')}`,
-    `Scenes Count: ${(generated.visuals || []).length}`,
+    `Date (IST):        ${istDate}`,
+    `Topic ID:          ${generated.topic_id || ''}`,
+    `Title:             ${generated.title || ''}`,
+    `Scripture:         ${generated.source_scripture || ''}`,
+    `Characters:        ${(generated.characters || []).join(', ')}`,
+    `Scenes Count:      ${(generated.visuals || []).length}`,
+    `Used AI Visuals:   ${generated.usedAiVisuals ? 'TRUE (is_ai_generated will be sent)' : 'FALSE (100% public-domain Wikimedia)'}`,
+    `CF Neurons (Run):  ${Number(generated.cfNeuronsUsed || 0).toFixed(2)}`,
+    `CF Quota (UTC):    ${cfUsage.neurons_used}/${cfUsage.limit} used before this dry run (date: ${cfUsage.date})`,
     '',
   ];
 
@@ -110,6 +169,7 @@ function writeDryRunSourcesFile(generated, istDate, outputPath) {
     } else {
       lines.push(`AI Prompt Used:  ${v.prompt_used || 'N/A'}`);
       lines.push(`Artist / School: ${v.artist_school || 'AI-generated (Raja Ravi Varma style)'}`);
+      lines.push(`CF Neurons Used: ${Number(v.neurons_used || 0).toFixed(2)}`);
     }
     lines.push(`License:         ${v.license || 'N/A'}`);
     lines.push(`Ken Burns:       ${v.motion || 'N/A'}`);
@@ -225,6 +285,8 @@ async function run() {
     console.log(`• Sources Audit:   ${sourcesFilePath}`);
     console.log(`• Duration:        ${generated.duration.toFixed(2)}s`);
     console.log(`• File Size:       ${(generated.fileSize / (1024 * 1024)).toFixed(2)} MB`);
+    console.log(`• Used AI Visuals: ${generated.usedAiVisuals ? 'TRUE' : 'FALSE (100% Wikimedia PD)'}`);
+    console.log(`• CF Neurons Used: ${Number(generated.cfNeuronsUsed || 0).toFixed(2)}`);
     console.log(`• On-Screen Hook:  ${generated.headline}`);
     console.log(`• Voice Script:    ${generated.voiceScript}`);
     console.log(`\n--- Scene-by-Scene Visuals (${(generated.visuals || []).length} scenes) ---`);
@@ -259,6 +321,7 @@ async function run() {
         topicId: generated.topic_id,
         youtubeTitle: generated.youtubeTitle,
         youtubeDescription: generated.youtubeDescription,
+        usedAiVisuals: Boolean(generated.usedAiVisuals),
       });
     } catch (err) {
       if (isUploadLimitExceeded(err)) {
@@ -325,6 +388,7 @@ async function run() {
       sourceScripture: result.source_scripture || '',
       ctaWord: result.cta_word || '',
       hashtags: result.hashtags || [],
+      usedAiVisuals: Boolean(result.usedAiVisuals),
     });
 
     if (metaResult.instagram?.permalink) {
@@ -360,6 +424,14 @@ async function run() {
   if (youtubeUrl || instagramUrl || facebookUrl) {
     try {
       recordVisualsLogEntries(result.visuals || []);
+      const cfCount = (result.visuals || []).filter((v) => v.source === 'cloudflare_ai').length;
+      if (cfCount > 0 || result.cfNeuronsUsed > 0) {
+        recordCfNeuronUsage({
+          neurons: result.cfNeuronsUsed || 0,
+          images: cfCount,
+          topicId: result.topic_id || '',
+        });
+      }
       recordPublishedTopic({
         slot,
         title: result.title,

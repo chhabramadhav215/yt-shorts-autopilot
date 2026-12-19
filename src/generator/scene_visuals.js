@@ -8,6 +8,11 @@ import {
   isVisualAlreadyUsed,
   normalizeVisualSourceUrl,
 } from '../utils/visuals_log.js';
+import {
+  CF_DEFAULT_STEPS,
+  calculateFluxSchnellNeurons,
+  canSpendCfNeurons,
+} from '../utils/cf_usage_log.js';
 
 const WIKIMEDIA_USER_AGENT =
   'YtShortsAutopilot/1.0 (https://github.com/dailypulseshortss; contact@dailypulse.com) NodeFetch/20';
@@ -65,138 +70,131 @@ async function validateImageBuffer(buf, contentType = '') {
 }
 
 /**
- * Priority 1: Hugging Face Inference API (free tier via HF_TOKEN env var).
- * Never logs or exposes HF_TOKEN.
+ * Priority 2: Cloudflare Workers AI (@cf/black-forest-labs/flux-1-schnell).
+ * Called ONLY when strict Wikimedia Commons devotional matching does not find a qualifying painting.
+ * Never logs or exposes CF_ACCOUNT_ID or CF_API_TOKEN.
+ * Checks daily 10,000 Neurons/day UTC limit before calling and stops immediately on HTTP 429 / quota errors.
  */
-async function tryGenerateWithHuggingFace({ prompt, seed, destPath, usedHashesInReel }) {
-  const token = (process.env.HF_TOKEN || '').trim();
-  if (!token) return null;
-
-  const models = [
-    'black-forest-labs/FLUX.1-schnell',
-    'stabilityai/stable-diffusion-xl-base-1.0',
-  ];
-
-  for (const model of models) {
-    const endpoint = `https://router.huggingface.co/hf-inference/models/${model}`;
-    for (let attempt = 1; attempt <= 2; attempt++) {
-      const attemptSeed = seed + attempt * 131;
-      try {
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${token}`,
-            'Content-Type': 'application/json',
-            Accept: 'image/jpeg',
-          },
-          body: JSON.stringify({
-            inputs: prompt,
-            parameters: {
-              width: 768,
-              height: 1344,
-              num_inference_steps: model.includes('FLUX') ? 4 : 25,
-              seed: attemptSeed,
-            },
-          }),
-          signal: AbortSignal.timeout(40000),
-        });
-
-        if (res.status === 429 || res.status === 503) {
-          logger.warn(`[HF Visual] ${model} returned HTTP ${res.status} (attempt ${attempt}/2). Waiting...`);
-          await sleep(2500 * attempt);
-          continue;
-        }
-        if (!res.ok) {
-          logger.warn(`[HF Visual] ${model} failed with HTTP ${res.status}.`);
-          break;
-        }
-
-        const ct = res.headers.get('content-type') || '';
-        const buf = Buffer.from(await res.arrayBuffer());
-        const check = await validateImageBuffer(buf, ct);
-        if (!check.valid) {
-          logger.warn(`[HF Visual] Rejected ${model} image: ${check.reason}`);
-          continue;
-        }
-
-        const imageHash = computeImageSha256(buf);
-        if (usedHashesInReel.has(imageHash) || isVisualAlreadyUsed(imageHash)) {
-          logger.warn(`[HF Visual] Duplicate image hash detected (${imageHash.slice(0, 10)}); retrying with fresh seed...`);
-          continue;
-        }
-
-        fs.writeFileSync(destPath, buf);
-        return {
-          filePath: destPath,
-          source: `huggingface (${model.split('/')[1]})`,
-          image_hash: imageHash,
-          license: 'AI-generated (Hugging Face Free Tier)',
-        };
-      } catch (err) {
-        logger.warn(`[HF Visual] ${model} attempt ${attempt} error: ${err.message}`);
-      }
-    }
+export async function tryGenerateWithCloudflareAI({
+  prompt,
+  seed,
+  destPath,
+  usedHashesInReel,
+  steps = CF_DEFAULT_STEPS,
+  runNeuronsUsed = 0,
+  now = new Date(),
+  usageLogOverride = null,
+}) {
+  const accountId = (process.env.CF_ACCOUNT_ID || '').trim();
+  const apiToken = (process.env.CF_API_TOKEN || '').trim();
+  if (!accountId || !apiToken) {
+    return { result: null, quotaExhausted: false, unavailable: true, neuronsSpent: 0 };
   }
-  return null;
-}
 
-/**
- * Priority 2: Pollinations.ai (free, zero API key).
- */
-async function tryGenerateWithPollinations({ prompt, seed, destPath, usedHashesInReel }) {
-  const models = ['flux', 'turbo'];
-
-  for (const model of models) {
-    for (let attempt = 1; attempt <= 2; attempt++) {
-      const attemptSeed = seed + attempt * 211 + (model === 'turbo' ? 5000 : 0);
-      const url =
-        `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}` +
-        `?width=768&height=1344&model=${model}&nologo=true&seed=${attemptSeed}`;
-
-      try {
-        const res = await fetch(url, { signal: AbortSignal.timeout(35000) });
-        if (res.status === 401 || res.status === 402 || res.status === 403) {
-          logger.warn(`[Pollinations] HTTP ${res.status} (free quota/payment required); falling back immediately.`);
-          return null;
-        }
-        if (res.status === 429 || res.status === 503 || res.status >= 500) {
-          logger.warn(`[Pollinations] HTTP ${res.status} on ${model} (attempt ${attempt}/2). Retrying...`);
-          await sleep(2500 * attempt);
-          continue;
-        }
-        if (!res.ok) {
-          logger.warn(`[Pollinations] HTTP ${res.status} on ${model}.`);
-          continue;
-        }
-
-        const ct = res.headers.get('content-type') || '';
-        const buf = Buffer.from(await res.arrayBuffer());
-        const check = await validateImageBuffer(buf, ct);
-        if (!check.valid) {
-          logger.warn(`[Pollinations] Rejected image: ${check.reason}`);
-          continue;
-        }
-
-        const imageHash = computeImageSha256(buf);
-        if (usedHashesInReel.has(imageHash) || isVisualAlreadyUsed(imageHash)) {
-          logger.warn(`[Pollinations] Duplicate image hash (${imageHash.slice(0, 10)}); retrying new seed...`);
-          continue;
-        }
-
-        fs.writeFileSync(destPath, buf);
-        return {
-          filePath: destPath,
-          source: `pollinations (${model})`,
-          image_hash: imageHash,
-          license: 'AI-generated (Pollinations.ai)',
-        };
-      } catch (err) {
-        logger.warn(`[Pollinations] ${model} attempt ${attempt} error: ${err.message}`);
-        await sleep(1500);
-      }
-    }
+  const safeSteps = Math.max(1, Math.min(8, Number(steps) || CF_DEFAULT_STEPS));
+  const estimatedNeurons = calculateFluxSchnellNeurons(safeSteps);
+  const budget = canSpendCfNeurons(estimatedNeurons, runNeuronsUsed, now, usageLogOverride);
+  if (!budget.allowed) {
+    logger.warn(
+      `[Cloudflare AI] Daily Neuron quota reached (${budget.projected}/${budget.usage.limit} projected for UTC ${budget.usage.date}). Skipping Cloudflare AI and using strict Wikimedia Commons only.`
+    );
+    return { result: null, quotaExhausted: true, unavailable: false, neuronsSpent: 0 };
   }
-  return null;
+
+  const endpoint = `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/@cf/black-forest-labs/flux-1-schnell`;
+  const payload = {
+    prompt: String(prompt || '').slice(0, 2048),
+    steps: safeSteps,
+    seed: Math.abs(Math.floor(Number(seed) || 1)) % 2147483647,
+  };
+
+  try {
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(45000),
+    });
+
+    if (res.status === 429 || res.status === 402) {
+      logger.warn(
+        `[Cloudflare AI] HTTP ${res.status} (daily free quota/rate limit reached). Stopping Cloudflare AI calls for remaining scenes.`
+      );
+      return { result: null, quotaExhausted: true, unavailable: false, neuronsSpent: 0 };
+    }
+
+    const contentType = String(res.headers.get('content-type') || '').toLowerCase();
+    if (!res.ok) {
+      let errMsg = `HTTP ${res.status}`;
+      try {
+        const errJson = await res.json();
+        const combinedErr = JSON.stringify(errJson?.errors || errJson || '').toLowerCase();
+        errMsg = `HTTP ${res.status} (${combinedErr.slice(0, 160)})`;
+        if (combinedErr.includes('quota') || combinedErr.includes('limit') || combinedErr.includes('neuron') || combinedErr.includes('4006')) {
+          logger.warn(`[Cloudflare AI] Quota limit hit: ${errMsg}. Falling back to strict Wikimedia Commons only.`);
+          return { result: null, quotaExhausted: true, unavailable: false, neuronsSpent: 0 };
+        }
+      } catch {}
+      logger.warn(`[Cloudflare AI] Generation failed: ${errMsg}`);
+      return { result: null, quotaExhausted: false, unavailable: false, neuronsSpent: 0 };
+    }
+
+    let buf;
+    if (contentType.includes('application/json')) {
+      const json = await res.json();
+      if (json?.success === false) {
+        const combinedErr = JSON.stringify(json?.errors || '').toLowerCase();
+        if (combinedErr.includes('quota') || combinedErr.includes('limit') || combinedErr.includes('neuron') || combinedErr.includes('4006')) {
+          logger.warn(`[Cloudflare AI] Quota exceeded in JSON response. Falling back to strict Wikimedia Commons only.`);
+          return { result: null, quotaExhausted: true, unavailable: false, neuronsSpent: 0 };
+        }
+        logger.warn(`[Cloudflare AI] API reported failure: ${combinedErr.slice(0, 160)}`);
+        return { result: null, quotaExhausted: false, unavailable: false, neuronsSpent: 0 };
+      }
+      const b64 = json?.result?.image;
+      if (!b64 || typeof b64 !== 'string') {
+        logger.warn('[Cloudflare AI] Missing result.image base64 payload in JSON response.');
+        return { result: null, quotaExhausted: false, unavailable: false, neuronsSpent: 0 };
+      }
+      buf = Buffer.from(b64, 'base64');
+    } else {
+      buf = Buffer.from(await res.arrayBuffer());
+    }
+
+    const check = await validateImageBuffer(buf, contentType.includes('image/') ? contentType : '');
+    if (!check.valid) {
+      logger.warn(`[Cloudflare AI] Rejected generated image: ${check.reason}`);
+      return { result: null, quotaExhausted: false, unavailable: false, neuronsSpent: estimatedNeurons };
+    }
+
+    const imageHash = computeImageSha256(buf);
+    if (usedHashesInReel.has(imageHash) || isVisualAlreadyUsed(imageHash)) {
+      logger.warn(`[Cloudflare AI] Duplicate image hash detected (${imageHash.slice(0, 12)}); rejecting reused image.`);
+      return { result: null, quotaExhausted: false, unavailable: false, neuronsSpent: estimatedNeurons };
+    }
+
+    fs.writeFileSync(destPath, buf);
+    return {
+      result: {
+        filePath: destPath,
+        source: 'cloudflare_ai',
+        image_hash: imageHash,
+        license: 'AI-generated (Cloudflare Workers AI)',
+        neurons_used: estimatedNeurons,
+        prompt_used: payload.prompt,
+        artist_school: 'AI-generated (Raja Ravi Varma style)',
+      },
+      quotaExhausted: false,
+      unavailable: false,
+      neuronsSpent: estimatedNeurons,
+    };
+  } catch (err) {
+    logger.warn(`[Cloudflare AI] Request error: ${err.message}`);
+    return { result: null, quotaExhausted: false, unavailable: false, neuronsSpent: 0 };
+  }
 }
 
 export const WIKIMEDIA_BLOCKLIST = [
@@ -370,8 +368,8 @@ export function evaluateWikimediaCandidate({
  */
 function verifyWikimediaPublicDomainLicense(imageInfo = {}, pageTitle = '') {
   const titleLower = String(pageTitle || '').toLowerCase();
-  // Reject non-paintings / modern camera snapshots by title heuristic
-  if (/(dsc_|img_|pxl_|screenshot|selfie|logo|map|diagram|flag)/i.test(titleLower)) {
+  // Reject non-paintings / modern camera snapshots by title heuristic (word-boundary for map/flag/logo)
+  if (/(dsc_|img_|pxl_|screenshot|selfie|\blogo\b|\bmap\b|\bdiagram\b|\bflag\b)/i.test(titleLower)) {
     return { ok: false, reason: 'Non-painting filename' };
   }
 
@@ -533,9 +531,11 @@ async function tryFetchWikimediaPainting({
 
 /**
  * Acquires 5-6 unique, script-matched, Indian devotional, license-verified visual images for a mythology story.
- * Priority: 1. Hugging Face (HF_TOKEN) -> 2. Pollinations.ai -> 3. Wikimedia Commons (strict devotional PD/CC0 only).
- * STRICT RULE: Never falls back to assets/clips/, assets/defaults/, Pexels, or Mughal/Persian paintings.
- * Throws InsufficientSceneVisualsError if fewer than 5 valid scenes succeed.
+ * Exact Priority Order:
+ *   1. Strict Wikimedia Commons Devotional Match (blocklist, allowlist, characters/scripture match, PD/CC0, dedup)
+ *   2. Cloudflare Workers AI (@cf/black-forest-labs/flux-1-schnell) ONLY when (1) misses & daily Neuron quota allows
+ *   3. Strict Skip & Fail (InsufficientSceneVisualsError if < 5 unique valid scenes succeed)
+ * NEVER falls back to assets/clips/, assets/defaults/, Pexels, or Mughal/Persian paintings.
  */
 export async function acquireMythologySceneVisuals({
   topicId,
@@ -554,15 +554,19 @@ export async function acquireMythologySceneVisuals({
   const scenesDir = path.join(outputDir, 'scenes');
   fs.mkdirSync(scenesDir, { recursive: true });
 
-  const hasHfToken = Boolean((process.env.HF_TOKEN || '').trim());
+  const hasCfCreds = Boolean(
+    (process.env.CF_ACCOUNT_ID || '').trim() && (process.env.CF_API_TOKEN || '').trim()
+  );
   logger.info(
     `[Scene Visuals] Acquiring ${scenes.length} unique Hindu devotional visuals for "${topicId}" ` +
-      `(Characters: [${characters.join(', ')}] | Priority: ${hasHfToken ? '1.HF -> ' : ''}2.Pollinations -> 3.Wikimedia Devotional PD)...`
+      `(Characters: [${characters.join(', ')}] | Priority: 1.Wikimedia Devotional PD -> ${hasCfCreds ? '2.Cloudflare AI (flux-1-schnell)' : '2.Cloudflare AI (not configured)'} -> 3.Strict Skip)...`
   );
 
   const usedHashesInReel = new Set();
   const usedUrlsInReel = new Set();
   const acquired = [];
+  let cfQuotaExhausted = false;
+  let runNeuronsUsed = 0;
 
   const topicSeedBase = parseInt(
     crypto.createHash('md5').update(`${topicId}_${Date.now()}`).digest('hex').slice(0, 7),
@@ -578,51 +582,51 @@ export async function acquireMythologySceneVisuals({
 
     let result = null;
 
-    // Priority 1: Hugging Face Inference API (when HF_TOKEN is set)
-    if (hasHfToken) {
-      result = await tryGenerateWithHuggingFace({
+    // Priority 1: Wikimedia Commons STRICT Indian Devotional PD/CC0 Paintings
+    const primaryChar = characters[0] || '';
+    const charDevotionalQueries = primaryChar
+      ? [
+          `Raja Ravi Varma ${primaryChar}`,
+          `Kangra ${primaryChar}`,
+          `Mewar ${primaryChar}`,
+          `Tanjore ${primaryChar}`,
+        ]
+      : [];
+    const wmQueries = [
+      s.wikimediaQuery,
+      ...(Array.isArray(searchTerms) ? searchTerms : []),
+      ...charDevotionalQueries,
+    ].filter(Boolean);
+
+    result = await tryFetchWikimediaPainting({
+      queries: wmQueries,
+      characters,
+      sourceScripture,
+      destPath,
+      usedHashesInReel,
+      usedUrlsInReel,
+    });
+
+    // Priority 2: Cloudflare Workers AI (@cf/black-forest-labs/flux-1-schnell)
+    // Used ONLY when strict Wikimedia Commons (Priority 1) did not find a qualifying unused painting.
+    if (!result && hasCfCreds && !cfQuotaExhausted) {
+      const cfAttempt = await tryGenerateWithCloudflareAI({
         prompt: promptUsed,
         seed: sceneSeed,
         destPath,
         usedHashesInReel,
+        steps: CF_DEFAULT_STEPS,
+        runNeuronsUsed,
       });
-    }
-
-    // Priority 2: Pollinations.ai (zero API key)
-    if (!result) {
-      result = await tryGenerateWithPollinations({
-        prompt: promptUsed,
-        seed: sceneSeed,
-        destPath,
-        usedHashesInReel,
-      });
-    }
-
-    // Priority 3: Wikimedia Commons STRICT Indian Devotional PD/CC0 Paintings
-    // (NO generic "Pahari miniature painting India" or unrelated portrait fallbacks!)
-    if (!result) {
-      const primaryChar = characters[0] || '';
-      const charDevotionalQueries = primaryChar
-        ? [
-            `Raja Ravi Varma ${primaryChar}`,
-            `Kangra ${primaryChar}`,
-            `Mewar ${primaryChar}`,
-            `Tanjore ${primaryChar}`,
-          ]
-        : [];
-      const wmQueries = [
-        s.wikimediaQuery,
-        ...(Array.isArray(searchTerms) ? searchTerms : []),
-        ...charDevotionalQueries,
-      ].filter(Boolean);
-      result = await tryFetchWikimediaPainting({
-        queries: wmQueries,
-        characters,
-        sourceScripture,
-        destPath,
-        usedHashesInReel,
-        usedUrlsInReel,
-      });
+      if (cfAttempt.neuronsSpent > 0) {
+        runNeuronsUsed = Number((runNeuronsUsed + cfAttempt.neuronsSpent).toFixed(2));
+      }
+      if (cfAttempt.quotaExhausted) {
+        cfQuotaExhausted = true;
+      }
+      if (cfAttempt.result) {
+        result = cfAttempt.result;
+      }
     }
 
     if (result && fs.existsSync(result.filePath)) {
@@ -641,18 +645,16 @@ export async function acquireMythologySceneVisuals({
         matched_school: result.matched_school || '',
         matched_categories: result.matched_categories || [],
         matched_terms: result.matched_terms || [],
-        prompt_used: result.source === 'wikimedia' ? '' : promptUsed,
+        prompt_used: result.source === 'wikimedia' ? '' : (result.prompt_used || promptUsed),
+        neurons_used: Number(result.neurons_used || 0),
         image_hash: result.image_hash,
         license: result.license,
         date: new Date().toISOString(),
       });
       logger.success(
         `[Scene ${sceneNum}/${scenes.length}] Acquired from [${result.source}] | ` +
-          `${result.wikimedia_title || 'AI devotional prompt'} | Hash: ${result.image_hash.slice(0, 12)}...`
+          `${result.wikimedia_title || `AI devotional (${result.neurons_used || 0} Neurons)`} | Hash: ${result.image_hash.slice(0, 12)}...`
       );
-      if (result.source.startsWith('pollinations') && i < scenes.length - 1) {
-        await sleep(600);
-      }
     } else {
       logger.warn(`[Scene ${sceneNum}/${scenes.length}] No valid unique Indian devotional visual passed strict filters.`);
     }

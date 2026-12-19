@@ -340,6 +340,14 @@ export async function uploadVideoBinary({
 }
 
 /**
+ * Builds conditional AI disclosure parameters for Meta Graph API.
+ * Sends is_ai_generated='true' ONLY when at least one visual was AI-generated (e.g., Cloudflare AI).
+ */
+export function buildMetaDisclosureParams(usedAiVisuals = false) {
+  return usedAiVisuals === true ? { is_ai_generated: 'true' } : {};
+}
+
+/**
  * Publishes a video to Instagram Reels via Meta Graph API v20+
  * Automatically validates specs, normalizes MP4 if required, and recreates container upon ProcessingFailedError.
  * Logs full HTTP status and JSON error payloads.
@@ -350,7 +358,7 @@ export async function uploadVideoBinary({
  * @param {string} params.caption - Formatted caption text including hashtags
  * @returns {Promise<{ id: string, permalink: string }>}
  */
-async function uploadInstagramReel({ igAccountId, accessToken, videoPath, caption }) {
+async function uploadInstagramReel({ igAccountId, accessToken, videoPath, caption, usedAiVisuals = false }) {
   if (!fs.existsSync(videoPath)) {
     throw new Error(`Video file not found at ${videoPath}`);
   }
@@ -380,14 +388,14 @@ async function uploadInstagramReel({ igAccountId, accessToken, videoPath, captio
           `[Instagram Reels] Initializing upload container (attempt ${containerAttempt}/${maxContainerAttempts}) for ${path.basename(igVideoPath)} (${(fileSize / 1024 / 1024).toFixed(2)} MB)...`
         );
 
-        // Step 1: Initialize container via /media (with media_type=REELS, upload_type=resumable, and is_ai_generated=true)
+        // Step 1: Initialize container via /media (sends is_ai_generated=true ONLY when usedAiVisuals === true)
         const initEndpoint = `${GRAPH_API_BASE}/${igAccountId}/media`;
         const initParams = {
           media_type: 'REELS',
           upload_type: 'resumable',
           caption,
           share_to_feed: 'true',
-          is_ai_generated: 'true',
+          ...buildMetaDisclosureParams(usedAiVisuals),
           access_token: accessToken,
         };
 
@@ -398,7 +406,7 @@ async function uploadInstagramReel({ igAccountId, accessToken, videoPath, captio
         let initData = await initRes.json();
 
         // Fallback safely if Graph API endpoint/version rejects is_ai_generated
-        if (!initRes.ok && (initData?.error?.code === 100 || JSON.stringify(initData).toLowerCase().includes('is_ai_generated'))) {
+        if (usedAiVisuals && !initRes.ok && (initData?.error?.code === 100 || JSON.stringify(initData).toLowerCase().includes('is_ai_generated'))) {
           logger.warn('[Instagram Reels] Graph API rejected is_ai_generated parameter; retrying container creation without it (manual "AI info" label in Instagram app required).');
           delete initParams.is_ai_generated;
           initRes = await fetch(initEndpoint, {
@@ -406,8 +414,10 @@ async function uploadInstagramReel({ igAccountId, accessToken, videoPath, captio
             body: new URLSearchParams(initParams),
           });
           initData = await initRes.json();
-        } else if (initRes.ok) {
+        } else if (usedAiVisuals && initRes.ok) {
           logger.info('[Instagram Reels] Applied official AI-content disclosure flag (is_ai_generated: true).');
+        } else if (!usedAiVisuals && initRes.ok) {
+          logger.info('[Instagram Reels] All visuals are verified public-domain paintings; skipped is_ai_generated flag.');
         }
 
         if (!initRes.ok || !initData.id || !initData.uri) {
@@ -704,7 +714,7 @@ async function uploadFacebookVideoFallback({ fbPageId, accessToken, videoPath, t
  * @param {string} [params.pageName] - Optional name of page for display
  * @returns {Promise<{ id: string, permalink: string }>}
  */
-async function uploadFacebookReel({ fbPageId, accessToken, videoPath, title, caption, pageName = null }) {
+async function uploadFacebookReel({ fbPageId, accessToken, videoPath, title, caption, pageName = null, usedAiVisuals = false }) {
   if (!fs.existsSync(videoPath)) {
     throw new Error(`Video file not found at ${videoPath}`);
   }
@@ -759,7 +769,7 @@ async function uploadFacebookReel({ fbPageId, accessToken, videoPath, title, cap
     return await uploadFacebookVideoFallback({ fbPageId, accessToken, videoPath, title, caption, pageName });
   }
 
-  // Step 3: Finish and publish Reel (with official AI disclosure flag is_ai_generated=true, falling back safely if unsupported)
+  // Step 3: Finish and publish Reel (sends is_ai_generated=true ONLY when usedAiVisuals === true)
   logger.info(`[Facebook Reels] Publishing Reel ${videoId}...`);
   const finishParams = {
     upload_phase: 'finish',
@@ -767,7 +777,7 @@ async function uploadFacebookReel({ fbPageId, accessToken, videoPath, title, cap
     video_state: 'PUBLISHED',
     description: caption,
     title: (title || '').slice(0, 100),
-    is_ai_generated: 'true',
+    ...buildMetaDisclosureParams(usedAiVisuals),
     access_token: accessToken,
   };
 
@@ -777,7 +787,7 @@ async function uploadFacebookReel({ fbPageId, accessToken, videoPath, title, cap
   });
   let finishData = await finishRes.json();
 
-  if (!finishRes.ok && (finishData?.error?.code === 100 || JSON.stringify(finishData).toLowerCase().includes('is_ai_generated'))) {
+  if (usedAiVisuals && !finishRes.ok && (finishData?.error?.code === 100 || JSON.stringify(finishData).toLowerCase().includes('is_ai_generated'))) {
     logger.warn('[Facebook Reels] Graph API rejected is_ai_generated on video_reels; retrying finish publish without it (manual AI disclosure via Meta Business Suite recommended).');
     delete finishParams.is_ai_generated;
     finishRes = await fetch(startEndpoint, {
@@ -785,8 +795,10 @@ async function uploadFacebookReel({ fbPageId, accessToken, videoPath, title, cap
       body: new URLSearchParams(finishParams),
     });
     finishData = await finishRes.json();
-  } else if (finishRes.ok && finishData.success !== false) {
+  } else if (usedAiVisuals && finishRes.ok && finishData.success !== false) {
     logger.info('[Facebook Reels] Applied official AI-content disclosure flag (is_ai_generated: true).');
+  } else if (!usedAiVisuals && finishRes.ok && finishData.success !== false) {
+    logger.info('[Facebook Reels] All visuals are verified public-domain paintings; skipped is_ai_generated flag.');
   }
 
   if (!finishRes.ok || finishData.success === false) {
@@ -930,6 +942,7 @@ export async function publishToMetaReels({
   ctaWord = '',
   commentQuestion = '',
   hashtags = [],
+  usedAiVisuals = false,
 }) {
   if (isDryRun()) {
     logger.info('[Meta Reels] DRY_RUN=true -> skipping Instagram & Facebook Reels uploads.');
@@ -1009,6 +1022,7 @@ export async function publishToMetaReels({
         accessToken,
         videoPath,
         caption,
+        usedAiVisuals,
       });
       results.instagram = igResult;
       logger.success(`🎉 Instagram Reel live: ${igResult.permalink}`);
@@ -1056,6 +1070,7 @@ export async function publishToMetaReels({
         title: captionHook || title,
         caption,
         pageName,
+        usedAiVisuals,
       });
 
       if (fbResult) {

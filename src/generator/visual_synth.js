@@ -203,36 +203,23 @@ const KEN_BURNS_MOTIONS = [
  * Prepares any portrait or landscape scene painting into a crisp 1350x2400 RGB JPEG
  * ready for jitter-free Ken Burns zoom/pan in FFmpeg.
  */
-async function prepareKenBurnsFrame(srcPath, destPath, trimBottomLogo = false) {
-  let base = sharp(srcPath).rotate();
-  const meta = await base.metadata();
+async function prepareKenBurnsFrame(srcPath, destPath) {
+  const base = sharp(srcPath).rotate();
   const targetW = 1350;
   const targetH = 2400;
 
-  // Trim bottom 6% if source stamped a corner watermark (e.g. Pollinations footer)
-  let workInput = srcPath;
-  if (trimBottomLogo && (meta.width || 0) >= 400 && (meta.height || 0) >= 400) {
-    workInput = await sharp(srcPath)
-      .rotate()
-      .extract({
-        left: 0,
-        top: 0,
-        width: meta.width,
-        height: Math.floor(meta.height * 0.94),
-      })
-      .toBuffer();
-  }
-
-  const workMeta = await sharp(workInput).metadata();
+  const workMeta = await base.metadata();
   if ((workMeta.width || 0) > (workMeta.height || 0) * 1.1) {
     // Wide classical painting: preserve full painting over a warm blurred backdrop
-    const bgBuf = await sharp(workInput)
+    const bgBuf = await sharp(srcPath)
+      .rotate()
       .resize(targetW, targetH, { fit: 'cover', position: 'center' })
       .blur(32)
       .modulate({ brightness: 0.65, saturation: 1.1 })
       .toBuffer();
 
-    const fgBuf = await sharp(workInput)
+    const fgBuf = await sharp(srcPath)
+      .rotate()
       .resize(targetW, targetH, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
       .toBuffer();
 
@@ -241,7 +228,8 @@ async function prepareKenBurnsFrame(srcPath, destPath, trimBottomLogo = false) {
       .jpeg({ quality: 92 })
       .toFile(destPath);
   } else {
-    await sharp(workInput)
+    await sharp(srcPath)
+      .rotate()
       .resize(targetW, targetH, { fit: 'cover', position: 'center' })
       .jpeg({ quality: 92 })
       .toFile(destPath);
@@ -371,7 +359,7 @@ export async function generateVisualBackground({
     for (let i = 0; i < numScenes; i++) {
       const sc = acquiredScenes[i];
       const prepPath = path.join(outDir, 'scenes', `prep_${sc.scene}_${Date.now()}.jpg`);
-      await prepareKenBurnsFrame(sc.filePath, prepPath, sc.source.startsWith('pollinations'));
+      await prepareKenBurnsFrame(sc.filePath, prepPath);
       preparedPaths.push(prepPath);
 
       const motion = KEN_BURNS_MOTIONS[i % KEN_BURNS_MOTIONS.length];
@@ -418,6 +406,13 @@ export async function generateVisualBackground({
       return {
         outputPath,
         visuals: acquiredScenes,
+        usedAiVisuals: acquiredScenes.some((s) => s.source === 'cloudflare_ai'),
+        cfNeuronsUsed: Number(
+          acquiredScenes
+            .filter((s) => s.source === 'cloudflare_ai')
+            .reduce((sum, s) => sum + Number(s.neurons_used || 0), 0)
+            .toFixed(2)
+        ),
       };
     } finally {
       try {

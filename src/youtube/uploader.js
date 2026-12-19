@@ -65,6 +65,7 @@ export async function uploadShort({
   topicId = null,
   youtubeTitle = null,
   youtubeDescription = null,
+  usedAiVisuals = false,
 }) {
   if (isDryRun()) {
     logger.info('[YouTube Shorts] DRY_RUN=true -> skipping YouTube upload.');
@@ -124,7 +125,7 @@ export async function uploadShort({
     selfDeclaredMadeForKids: false,
     embeddable: true,
     publicStatsViewable: false,
-    containsSyntheticMedia: true,
+    ...(usedAiVisuals === true ? { containsSyntheticMedia: true } : {}),
   };
 
   try {
@@ -147,10 +148,14 @@ export async function uploadShort({
           body: fs.createReadStream(videoPath),
         },
       });
-      logger.info('[YouTube Shorts] Applied official AI-content disclosure flag (containsSyntheticMedia: true).');
+      if (usedAiVisuals === true) {
+        logger.info('[YouTube Shorts] Applied official AI-content disclosure flag (containsSyntheticMedia: true).');
+      } else {
+        logger.info('[YouTube Shorts] All visuals are verified public-domain paintings; skipped containsSyntheticMedia flag.');
+      }
     } catch (insertErr) {
       const errMsg = (insertErr?.message || '').toLowerCase();
-      if (errMsg.includes('containssyntheticmedia') || errMsg.includes('synthetic')) {
+      if (usedAiVisuals === true && (errMsg.includes('containssyntheticmedia') || errMsg.includes('synthetic'))) {
         logger.warn('[YouTube Shorts] API rejected containsSyntheticMedia; retrying upload without it (manual YouTube Studio AI disclosure required).');
         const fallbackStatus = { ...insertStatus };
         delete fallbackStatus.containsSyntheticMedia;

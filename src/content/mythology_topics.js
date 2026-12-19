@@ -11,7 +11,7 @@ import {
 const TOPICS_FILE = path.join(config.rootDir, 'data', 'topics.json');
 
 export const MYTHOLOGY_STYLE_PROMPT =
-  'Hindu devotional art in the style of Raja Ravi Varma, {scene}, NOT Mughal, NOT Persian miniature, no text';
+  'Hindu devotional art in the style of Raja Ravi Varma, {scene}, no text, no modern objects, not Mughal, not Persian';
 
 /**
  * Formats an AI image prompt strictly in Hindu devotional Raja Ravi Varma style.

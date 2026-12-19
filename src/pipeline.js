@@ -14,6 +14,7 @@ import { publishToMetaReels } from './social/meta_publisher.js';
 import { recordPublishedTopic, recordUsedClip } from './utils/publish_history.js';
 import { recordVisualsLogEntries } from './utils/visuals_log.js';
 import { getISTDateString, hasPostedTodayIST } from './utils/posted_log.js';
+import { recordCfNeuronUsage } from './utils/cf_usage_log.js';
 
 /**
  * Resolves slot locked strictly to Hindu Mythology (Ramayana, Mahabharata, Puranas, Bhakti tales).
@@ -133,6 +134,13 @@ export async function generateShortVideo(slot = 'slot4', customTopic = null) {
     beats: content.beats,
   });
   const visualsUsed = Array.isArray(bgResult?.visuals) ? bgResult.visuals : [];
+  const usedAiVisuals = visualsUsed.some((v) => v.source === 'cloudflare_ai');
+  const cfNeuronsUsed = Number(
+    visualsUsed
+      .filter((v) => v.source === 'cloudflare_ai')
+      .reduce((sum, v) => sum + Number(v.neurons_used || 0), 0)
+      .toFixed(2)
+  );
 
   // 5. Final Video Compilation (Clean Dual-Audio mix + subtitles burn)
   const finalVideoPath = path.join(slotDir, 'short_final.mp4');
@@ -188,6 +196,8 @@ export async function generateShortVideo(slot = 'slot4', customTopic = null) {
     videoPath: finalVideoPath,
     coverPath: buildResult.coverPath,
     visuals: visualsUsed,
+    usedAiVisuals,
+    cfNeuronsUsed,
     duration: buildResult.duration || audioDuration,
     fileSize: buildResult.fileSize || (fs.existsSync(finalVideoPath) ? fs.statSync(finalVideoPath).size : 0),
     slotDir,
@@ -258,6 +268,7 @@ export async function publishShort(slot = 'slot4', customTopic = null, privacySt
         topicId: generated.topic_id,
         youtubeTitle: generated.youtubeTitle,
         youtubeDescription: generated.youtubeDescription,
+        usedAiVisuals: Boolean(generated.usedAiVisuals),
       });
     } catch (err) {
       if (isUploadLimitExceeded(err)) {
@@ -300,6 +311,7 @@ export async function publishShort(slot = 'slot4', customTopic = null, privacySt
       sourceScripture: generated.source_scripture || '',
       ctaWord: generated.cta_word || '',
       hashtags: generated.hashtags || [],
+      usedAiVisuals: Boolean(generated.usedAiVisuals),
     });
   } catch (metaErr) {
     logger.warn(`Meta publishing encountered an error: ${metaErr.message}`);
@@ -313,6 +325,14 @@ export async function publishShort(slot = 'slot4', customTopic = null, privacySt
   if (youtubeUrl || instagramUrl || facebookUrl) {
     try {
       recordVisualsLogEntries(generated.visuals || []);
+      const cfCount = (generated.visuals || []).filter((v) => v.source === 'cloudflare_ai').length;
+      if (cfCount > 0 || generated.cfNeuronsUsed > 0) {
+        recordCfNeuronUsage({
+          neurons: generated.cfNeuronsUsed || 0,
+          images: cfCount,
+          topicId: generated.topic_id || '',
+        });
+      }
       recordPublishedTopic({
         slot: generated.slot || slot,
         title: generated.title,
