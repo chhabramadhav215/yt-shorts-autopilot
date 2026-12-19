@@ -5,6 +5,7 @@ import { logger } from './utils/logger.js';
 import { checkYouTubeAuth } from './youtube/client.js';
 import { publishToMetaReels } from './social/meta_publisher.js';
 import { recordPublishedTopic } from './utils/publish_history.js';
+import { recordVisualsLogEntries } from './utils/visuals_log.js';
 
 /**
  * Resolves target slot strictly to Hindu Mythology (slot4 default at 7:30 PM IST, or slot2 if explicitly chosen).
@@ -62,7 +63,16 @@ async function run() {
 
   // 1. Generate script, TTS, safe-zone overlay/subtitles, and 20-30s video
   const startTime = Date.now();
-  const generated = await generateShortVideo(slot, customTopic);
+  let generated;
+  try {
+    generated = await generateShortVideo(slot, customTopic);
+  } catch (err) {
+    if (err.name === 'InsufficientSceneVisualsError') {
+      logger.warn(`⚠️ Post skipped cleanly (no fallback clips used): ${err.message}`);
+      return;
+    }
+    throw err;
+  }
   const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
 
   if (dryRun) {
@@ -74,12 +84,18 @@ async function run() {
     console.log(`• File Size:       ${(generated.fileSize / (1024 * 1024)).toFixed(2)} MB`);
     console.log(`• On-Screen Hook:  ${generated.headline}`);
     console.log(`• Voice Script:    ${generated.voiceScript}`);
+    console.log(`\n--- Scene-by-Scene Visuals (${(generated.visuals || []).length} scenes) ---`);
+    for (const v of generated.visuals || []) {
+      console.log(
+        `  Scene ${v.scene}: [${v.source}] | Motion: ${v.motion} | License: ${v.license} | Hash: ${v.image_hash.slice(0, 12)}...`
+      );
+    }
     console.log('\n--- Instagram & Facebook Caption ---');
     console.log(generated.metaCaption || generated.description);
     console.log('\n--- YouTube Metadata (when ENABLE_YOUTUBE_UPLOAD=true) ---');
     console.log(`Title (${(generated.youtubeTitle || '').length} chars): ${generated.youtubeTitle}`);
     console.log(`Description:\n${generated.youtubeDescription}`);
-    console.log('\n[DRY_RUN=true] Skipped YouTube, Instagram, Facebook, Telegram, and data/posted_log.json writes.');
+    console.log('\n[DRY_RUN=true] Skipped YouTube, Instagram, Facebook, Telegram, data/posted_log.json, and data/visuals_log.json writes.');
     console.log('===========================================================\n');
     return;
   }
@@ -192,12 +208,13 @@ async function run() {
     console.log(`• Facebook:     FAILED -> ${err.message}`);
   }
 
-  // Record published URLs into publish_history.json as well
+  // Record visuals_log.json and publish_history.json ONLY after at least one real upload succeeded
   const youtubeUrl = result.upload?.success ? result.upload.url : '';
   const instagramUrl = metaResult?.instagram?.permalink || '';
   const facebookUrl = metaResult?.facebook?.permalink || '';
   if (youtubeUrl || instagramUrl || facebookUrl) {
     try {
+      recordVisualsLogEntries(result.visuals || []);
       recordPublishedTopic({
         slot,
         title: result.title,

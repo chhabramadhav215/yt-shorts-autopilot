@@ -201,10 +201,10 @@ export async function buildShortVideo({
     filterComplex += `[1:a]aresample=44100,${safeAudioFmt},volume=1.0,apad,atrim=0:${totalDuration}[aout];`;
   }
 
-  // Build video filter with strict 30 fps CFR, exact 1080x1920 scaling and subtitle overlay
-  const baseVideoFilter = 'fps=30,scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,setsar=1';
+  // Build video filter with strict 30 fps CFR, exact 1080x1920 scaling, yuv420p, and subtitle overlay
+  const baseVideoFilter = 'fps=30,scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p';
   if (subtitleFilter) {
-    filterComplex += `[0:v]${baseVideoFilter},${subtitleFilter}[vout]`;
+    filterComplex += `[0:v]${baseVideoFilter},${subtitleFilter},format=yuv420p[vout]`;
   } else {
     filterComplex += `[0:v]${baseVideoFilter}[vout]`;
   }

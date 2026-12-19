@@ -10,6 +10,9 @@ import {
 
 const TOPICS_FILE = path.join(config.rootDir, 'data', 'topics.json');
 
+export const MYTHOLOGY_STYLE_PROMPT =
+  'traditional Indian miniature painting, warm colours (gold, ochre, vermilion, soft lamp-lit tones), classical Pahari and Rajput brushwork, ornate fine detail, vertical 9:16 composition, no text, no watermark, no modern elements';
+
 const CTA_WORD_DEVANAGARI = {
   Ram: 'राम',
   Krishna: 'कृष्ण',
@@ -194,6 +197,13 @@ export function buildMythologySlotContent({ slot = 'slot4', customTopic = null }
   const realm = topic.deity_realm || 'universal_sacred';
   const visualSceneQueries = REALM_VISUAL_QUERIES[realm] || REALM_VISUAL_QUERIES.universal_sacred;
 
+  const scenePrompts = (Array.isArray(topic.scene_prompts) ? topic.scene_prompts : []).map((sp, idx) => ({
+    scene: sp.scene || idx + 1,
+    prompt: sp.prompt,
+    fullPrompt: `${sp.prompt}, ${MYTHOLOGY_STYLE_PROMPT}`,
+    wikimediaQuery: sp.wikimedia_query || `${topic.title} painting`,
+  }));
+
   // Meta (Instagram & Facebook) 4-line caption
   const metaCaption = buildMetaMythologyCaption({
     hook: topic.hook,
@@ -247,6 +257,7 @@ export function buildMythologySlotContent({ slot = 'slot4', customTopic = null }
     secondaryQuery: visualSceneQueries[1],
     altQueries: visualSceneQueries.slice(2),
     visualSceneQueries,
+    scenePrompts,
     clipPath: null,
     voice: config.voices[slot] || 'hi-IN-MadhurNeural',
     pitch: '-1Hz',

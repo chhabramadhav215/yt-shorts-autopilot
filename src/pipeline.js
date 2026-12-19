@@ -12,6 +12,7 @@ import { buildShortVideo, getMediaDuration } from './generator/video_builder.js'
 import { uploadShort, isUploadLimitExceeded } from './youtube/uploader.js';
 import { publishToMetaReels } from './social/meta_publisher.js';
 import { recordPublishedTopic, recordUsedClip } from './utils/publish_history.js';
+import { recordVisualsLogEntries } from './utils/visuals_log.js';
 
 /**
  * Resolves slot locked strictly to Hindu Mythology (Ramayana, Mahabharata, Puranas, Bhakti tales).
@@ -100,10 +101,10 @@ export async function generateShortVideo(slot = 'slot4', customTopic = null) {
     shlokIntroText: content.shlokEnglish || content.shlokSanskrit || '',
   });
 
-  // 4. Generate 1080x1920 Visual Background (with blur margins for clips)
+  // 4. Generate 1080x1920 Visual Background (5-6 script-matched scenes + varied Ken Burns)
   const totalVisualDuration = introDuration + audioDuration + 0.8;
   const visualBgPath = path.join(slotDir, 'visual_bg.mp4');
-  await generateVisualBackground({
+  const bgResult = await generateVisualBackground({
     slotType: slot,
     duration: totalVisualDuration,
     outputPath: visualBgPath,
@@ -116,6 +117,8 @@ export async function generateShortVideo(slot = 'slot4', customTopic = null) {
     secondaryQuery: content.secondaryQuery,
     altQueries: content.altQueries,
     visualSceneQueries: content.visualSceneQueries,
+    scenePrompts: content.scenePrompts || [],
+    topicId: content.topic_id || null,
     primaryPlayer: content.primaryPlayer,
     team: content.team,
     statBadge: content.statBadge,
@@ -125,6 +128,7 @@ export async function generateShortVideo(slot = 'slot4', customTopic = null) {
     epic: content.epic,
     beats: content.beats,
   });
+  const visualsUsed = Array.isArray(bgResult?.visuals) ? bgResult.visuals : [];
 
   // 5. Final Video Compilation (Clean Dual-Audio mix + subtitles burn)
   const finalVideoPath = path.join(slotDir, 'short_final.mp4');
@@ -177,6 +181,7 @@ export async function generateShortVideo(slot = 'slot4', customTopic = null) {
     categoryId: content.categoryId,
     videoPath: finalVideoPath,
     coverPath: buildResult.coverPath,
+    visuals: visualsUsed,
     duration: buildResult.duration || audioDuration,
     fileSize: buildResult.fileSize || (fs.existsSync(finalVideoPath) ? fs.statSync(finalVideoPath).size : 0),
     slotDir,
@@ -186,11 +191,27 @@ export async function generateShortVideo(slot = 'slot4', customTopic = null) {
 /**
  * Generates and publishes a Reel across configured platforms.
  * Respects DRY_RUN=true and ENABLE_YOUTUBE_UPLOAD (default: false).
+ * Cleanly skips post if fewer than 5 unique script-matched visuals succeed.
  */
 export async function publishShort(slot = 'slot4', customTopic = null, privacyStatus = null) {
-  const generated = await generateShortVideo(slot, customTopic);
+  let generated;
+  try {
+    generated = await generateShortVideo(slot, customTopic);
+  } catch (err) {
+    if (err.name === 'InsufficientSceneVisualsError') {
+      logger.warn(`⚠️ Skipping post cleanly: ${err.message}`);
+      return {
+        skipped: true,
+        reason: err.message,
+        upload: { success: false, skipped: true, reason: 'insufficientVisuals' },
+        meta: { published: false, skipped: true, reason: 'insufficientVisuals' },
+      };
+    }
+    throw err;
+  }
+
   if (isDryRun()) {
-    logger.info('[Pipeline] DRY_RUN=true -> skipping all uploads and posted_log.json updates.');
+    logger.info('[Pipeline] DRY_RUN=true -> skipping all uploads, posted_log.json, and visuals_log.json updates.');
     return {
       ...generated,
       dryRun: true,
@@ -270,6 +291,7 @@ export async function publishShort(slot = 'slot4', customTopic = null, privacySt
 
   if (youtubeUrl || instagramUrl || facebookUrl) {
     try {
+      recordVisualsLogEntries(generated.visuals || []);
       recordPublishedTopic({
         slot: generated.slot || slot,
         title: generated.title,

@@ -14,6 +14,7 @@ import {
 import { summarizeNewsHeadline, toTitleCase, wrapText } from '../utils/text_utils.js';
 import { generateCricketVisualBackground } from './cricket_synth.js';
 import { generateExplainerVisualBackground } from './explainer_synth.js';
+import { acquireMythologySceneVisuals } from './scene_visuals.js';
 
 const require = createRequire(import.meta.url);
 
@@ -189,6 +190,92 @@ function runFFmpeg(args) {
  * Generates true full-screen 9:16 (1080x1920) moving video for Slots 1-5.
  * ZERO static photos, ZERO black bars, 100% full-bleed stitched moving video.
  */
+const KEN_BURNS_MOTIONS = [
+  'zoom_in_center',
+  'pan_left_to_right',
+  'zoom_out_center',
+  'pan_bottom_to_top',
+  'pan_right_to_left',
+  'pan_top_to_bottom',
+];
+
+/**
+ * Prepares any portrait or landscape scene painting into a crisp 1350x2400 RGB JPEG
+ * ready for jitter-free Ken Burns zoom/pan in FFmpeg.
+ */
+async function prepareKenBurnsFrame(srcPath, destPath, trimBottomLogo = false) {
+  let base = sharp(srcPath).rotate();
+  const meta = await base.metadata();
+  const targetW = 1350;
+  const targetH = 2400;
+
+  // Trim bottom 6% if source stamped a corner watermark (e.g. Pollinations footer)
+  let workInput = srcPath;
+  if (trimBottomLogo && (meta.width || 0) >= 400 && (meta.height || 0) >= 400) {
+    workInput = await sharp(srcPath)
+      .rotate()
+      .extract({
+        left: 0,
+        top: 0,
+        width: meta.width,
+        height: Math.floor(meta.height * 0.94),
+      })
+      .toBuffer();
+  }
+
+  const workMeta = await sharp(workInput).metadata();
+  if ((workMeta.width || 0) > (workMeta.height || 0) * 1.1) {
+    // Wide classical painting: preserve full painting over a warm blurred backdrop
+    const bgBuf = await sharp(workInput)
+      .resize(targetW, targetH, { fit: 'cover', position: 'center' })
+      .blur(32)
+      .modulate({ brightness: 0.65, saturation: 1.1 })
+      .toBuffer();
+
+    const fgBuf = await sharp(workInput)
+      .resize(targetW, targetH, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+      .toBuffer();
+
+    await sharp(bgBuf)
+      .composite([{ input: fgBuf, gravity: 'center' }])
+      .jpeg({ quality: 92 })
+      .toFile(destPath);
+  } else {
+    await sharp(workInput)
+      .resize(targetW, targetH, { fit: 'cover', position: 'center' })
+      .jpeg({ quality: 92 })
+      .toFile(destPath);
+  }
+  return destPath;
+}
+
+/**
+ * Builds an FFmpeg zoompan filter string for a specific Ken Burns motion direction.
+ */
+function buildKenBurnsFilter(motion, frames, isWikimedia = false) {
+  const f = Math.max(30, Math.round(frames));
+  const denom = Math.max(1, f - 1);
+  let zp = '';
+
+  if (motion === 'zoom_in_center') {
+    zp = `zoompan=z='1.00+0.14*(on/${denom})':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${f}:s=1080x1920:fps=30`;
+  } else if (motion === 'zoom_out_center') {
+    zp = `zoompan=z='1.14-0.14*(on/${denom})':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${f}:s=1080x1920:fps=30`;
+  } else if (motion === 'pan_left_to_right') {
+    zp = `zoompan=z='1.16':x='(iw-iw/zoom)*(on/${denom})':y='ih/2-(ih/zoom/2)':d=${f}:s=1080x1920:fps=30`;
+  } else if (motion === 'pan_right_to_left') {
+    zp = `zoompan=z='1.16':x='(iw-iw/zoom)*(1-on/${denom})':y='ih/2-(ih/zoom/2)':d=${f}:s=1080x1920:fps=30`;
+  } else if (motion === 'pan_bottom_to_top') {
+    zp = `zoompan=z='1.16':x='iw/2-(iw/zoom/2)':y='(ih-ih/zoom)*(1-on/${denom})':d=${f}:s=1080x1920:fps=30`;
+  } else {
+    // pan_top_to_bottom
+    zp = `zoompan=z='1.16':x='iw/2-(iw/zoom/2)':y='(ih-ih/zoom)*(on/${denom})':d=${f}:s=1080x1920:fps=30`;
+  }
+
+  const warmCohesion = isWikimedia ? ',eq=saturation=1.08:contrast=1.04:gamma=1.02' : '';
+  return `${zp},setsar=1,format=yuv420p${warmCohesion}`;
+}
+
 export async function generateVisualBackground({
   slotType,
   duration = 15,
@@ -202,6 +289,8 @@ export async function generateVisualBackground({
   secondaryQuery = null,
   altQueries = [],
   visualSceneQueries = [],
+  scenePrompts = [],
+  topicId = null,
   primaryPlayer = null,
   team = null,
   statBadge = null,
@@ -249,8 +338,96 @@ export async function generateVisualBackground({
   }
 
   // =================================================================
-  // SLOTS 1, 2, 3, 4: Dynamic Multi-Clip Moving Video Sequences
-  // Slots 2 & 4 use fast ~2.5-3.5s scene pacing (8-12 cuts) for high retention.
+  // SLOTS 2 & 4 (HINDU MYTHOLOGY): Free Scene-by-Scene Visuals + Varied Ken Burns
+  // STRICT NO-FALLBACK RULE: Never falls back to assets/clips/, assets/defaults/, or Pexels.
+  // =================================================================
+  if (slotType === 'slot2' || slotType === 'slot4') {
+    const outDir = path.dirname(outputPath);
+    const acquiredScenes = await acquireMythologySceneVisuals({
+      topicId: topicId || title,
+      scenes: scenePrompts,
+      outputDir: outDir,
+      storyFallbackKeyword: `${title} painting`,
+    });
+
+    const numScenes = acquiredScenes.length;
+    const totalFrames = Math.max(numScenes * 30, Math.round(roundDur * 30));
+    const baseFramesPerScene = Math.floor(totalFrames / numScenes);
+    const extraFrames = totalFrames - baseFramesPerScene * numScenes;
+
+    const preparedPaths = [];
+    const filterParts = [];
+    const ffmpegArgs = ['-y', '-loglevel', 'error'];
+
+    logger.info(
+      `Animating ${numScenes} unique script-matched scenes (~${(roundDur / numScenes).toFixed(1)}s each) with varied Ken Burns motions...`
+    );
+
+    for (let i = 0; i < numScenes; i++) {
+      const sc = acquiredScenes[i];
+      const prepPath = path.join(outDir, 'scenes', `prep_${sc.scene}_${Date.now()}.jpg`);
+      await prepareKenBurnsFrame(sc.filePath, prepPath, sc.source.startsWith('pollinations'));
+      preparedPaths.push(prepPath);
+
+      const motion = KEN_BURNS_MOTIONS[i % KEN_BURNS_MOTIONS.length];
+      sc.motion = motion;
+      const framesForThis = baseFramesPerScene + (i === numScenes - 1 ? extraFrames : 0);
+
+      ffmpegArgs.push('-i', prepPath);
+      const isWm = sc.source === 'wikimedia';
+      filterParts.push(`[${i}:v]${buildKenBurnsFilter(motion, framesForThis, isWm)}[v_sc_${i}]`);
+    }
+
+    const concatInputs = acquiredScenes.map((_, i) => `[v_sc_${i}]`).join('');
+    filterParts.push(`${concatInputs}concat=n=${numScenes}:v=1:a=0[v_moving]`);
+
+    const overlayPngPath = path.join(outDir, `${slotType}_overlay_${Date.now()}.png`);
+    await generateVisualOverlayImage({
+      slotType,
+      outputPath: overlayPngPath,
+      title,
+      headline,
+      epicBadge,
+      topicQuery: visualQuery,
+      hasAvatar: false,
+    });
+
+    ffmpegArgs.push('-loop', '1', '-i', overlayPngPath);
+    filterParts.push(`[v_moving][${numScenes}:v]overlay=0:0:shortest=1,scale=out_range=tv,format=yuv420p[vout]`);
+
+    ffmpegArgs.push(
+      '-filter_complex', filterParts.join(';'),
+      '-map', '[vout]',
+      '-t', String(roundDur),
+      '-c:v', 'libx264',
+      '-preset', 'fast',
+      '-pix_fmt', 'yuv420p',
+      '-movflags', '+faststart',
+      outputPath
+    );
+
+    logger.info(`Rendering animated 1080x1920 Ken Burns background for [${slotType.toUpperCase()}] (${roundDur}s)...`);
+    try {
+      await runFFmpeg(ffmpegArgs);
+      logger.success(`Scene-by-scene Ken Burns background rendered: ${outputPath}`);
+      return {
+        outputPath,
+        visuals: acquiredScenes,
+      };
+    } finally {
+      try {
+        if (fs.existsSync(overlayPngPath)) fs.unlinkSync(overlayPngPath);
+      } catch (_) {}
+      for (const p of preparedPaths) {
+        try {
+          if (fs.existsSync(p)) fs.unlinkSync(p);
+        } catch (_) {}
+      }
+    }
+  }
+
+  // =================================================================
+  // OTHER SLOTS (Disabled for automatic runs; kept unreachable for legacy safety)
   // =================================================================
   const isFastMythologyPacing = slotType === 'slot2' || slotType === 'slot4';
   const targetSceneCount = isFastMythologyPacing

@@ -25,6 +25,38 @@
       "#Ramayana",
       "#JaiShriRam",
       "#HinduMythology"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "giant noble eagle Jatayu spreading mighty golden wings in cloudy sky intercepting Ravana flying golden chariot",
+        "wikimedia_query": "Jatayu Ravana painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "ten-headed Ravana abducting Mata Sita in celestial aerial chariot above dense green Dandaka forest, Sita calling out",
+        "wikimedia_query": "Ravana Sita abduction painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "dramatic mid-air battle between giant divine eagle Jatayu and Ravana wielding blazing sword, golden feathers scattered",
+        "wikimedia_query": "Jatayu Attacks Ravana painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "wounded giant eagle Jatayu resting calmly on mossy forest ground beneath ancient banyan trees in golden light",
+        "wikimedia_query": "Jatayu wounded forest painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "Lord Rama and Lakshmana kneeling gently beside fallen eagle Jatayu in forest clearing as Jatayu points southward",
+        "wikimedia_query": "Rama Jatayu painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "Lord Rama kneeling with folded hands offering flower petals and sacred river water in serene sunset forest",
+        "wikimedia_query": "Ramayana Rama Lakshmana forest painting"
+      }
     ]
   },
   {
@@ -53,6 +85,38 @@
       "#Ramayana",
       "#JaiShriRam",
       "#BhaktiTales"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "humble boatman Kewat standing beside wooden riverboat on calm Ganga shore refusing entry with folded hands to Lord Rama",
+        "wikimedia_query": "Kewat Rama boat painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "boatman Kewat smiling respectfully pointing at his wooden boat while Mata Sita and Lakshmana look on serenely",
+        "wikimedia_query": "Rama Sita Lakshmana Ganga painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "Kewat kneeling gently on riverbank holding brass pot of Ganga water asking permission from Lord Rama",
+        "wikimedia_query": "Rama Kewat Ramayana painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "devout Kewat tenderly washing Lord Rama lotus feet with sacred Ganga water in golden morning light",
+        "wikimedia_query": "Kewat washing Rama feet painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "Lord Rama Mata Sita and Lakshmana seated calmly inside wooden boat as Kewat rows across glowing river",
+        "wikimedia_query": "Rama crossing Ganga boat painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "Kewat bowing deeply on sunlit riverbank as Lord Rama raises hand in serene divine blessing",
+        "wikimedia_query": "Shri Ram blessing painting"
+      }
     ]
   },
   {
@@ -81,6 +145,38 @@
       "#Ramayana",
       "#JaiShriRam",
       "#HinduMythology"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "mighty vanara warriors carrying massive boulders toward sparkling ocean shore to build Ram Setu stone bridge",
+        "wikimedia_query": "Ram Setu monkeys stones painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "tiny striped squirrel rolling small pebbles and grains of golden sand toward edge of stone bridge by the sea",
+        "wikimedia_query": "Rama squirrel bridge painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "vanara soldiers looking down surprised and amused at tiny squirrel carrying sand beside giant boulders",
+        "wikimedia_query": "Ramayana monkeys ocean painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "compassionate Lord Rama smiling gently explaining importance of every tiny sand grain between huge boulders",
+        "wikimedia_query": "Rama vanaras Lanka bridge painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "Lord Rama softly holding tiny squirrel in his palm and stroking three loving finger lines along her back",
+        "wikimedia_query": "Lord Rama squirrel painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "long stone bridge stretching across shimmering blue ocean beneath warm golden sunset sky",
+        "wikimedia_query": "Ram Setu painting"
+      }
     ]
   },
   {
@@ -109,6 +205,38 @@
       "#Ramayana",
       "#Hanuman",
       "#HinduMythology"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "mighty Hanuman standing fearless inside lush Ashoka grove surrounded by towering palace trees and demon guards",
+        "wikimedia_query": "Hanuman Ashoka Vatika painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "warrior Indrajit drawing celestial bow releasing radiant golden Brahmastra arrow in night sky",
+        "wikimedia_query": "Indrajit Hanuman Ramayana painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "golden glowing cosmic cords of Brahmastra encircling mighty Hanuman in bright divine aura",
+        "wikimedia_query": "Hanuman bound Brahmastra painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "Hanuman calmly bowing head with folded hands honoring Lord Brahma weapon without resisting",
+        "wikimedia_query": "Hanuman folded hands painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "captured Hanuman led calmly through ornate golden palace gates of Lanka by demon soldiers",
+        "wikimedia_query": "Hanuman Lanka palace painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "fearless Hanuman standing tall before Ravana throne in grand royal hall of Lanka",
+        "wikimedia_query": "Hanuman Ravana court painting"
+      }
     ]
   },
   {
@@ -137,6 +265,38 @@
       "#Ramayana",
       "#JaiShriRam",
       "#Dharma"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "noble Vibhishana gliding across ocean sky approaching Lord Rama camp with four companions at dawn",
+        "wikimedia_query": "Vibhishana Rama painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "vanara king Sugriva raising hand cautiously warning Lord Rama at ocean shore camp",
+        "wikimedia_query": "Sugriva Rama Lakshmana painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "calm Lord Rama addressing assembled vanara commanders beside ocean waves under golden morning sky",
+        "wikimedia_query": "Rama ocean shore camp painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "Vibhishana bowing humbly with folded hands before radiant Lord Rama on sunlit sea beach",
+        "wikimedia_query": "Vibhishana surrender Rama painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "Lord Rama lifting Vibhishana gently by the shoulders in warm royal embrace before vanara army",
+        "wikimedia_query": "Rama embracing Vibhishana painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "Lakshmana pouring sacred ocean water from golden kalash crowning Vibhishana king on beach",
+        "wikimedia_query": "Ramayana coronation shore painting"
+      }
     ]
   },
   {
@@ -165,6 +325,38 @@
       "#Ramayana",
       "#Lakshmana",
       "#HinduMythology"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "watchful Lakshmana standing guard with bow and arrow outside forest hut at starry night while Rama and Sita rest",
+        "wikimedia_query": "Lakshmana guard forest night painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "ethereal Goddess of Sleep Nidra appearing gently in moonlight before vigilant Prince Lakshmana",
+        "wikimedia_query": "Ramayana forest night painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "Lakshmana bowing politely requesting sleepless vigilance for fourteen years to guard his brother",
+        "wikimedia_query": "Lakshmana bow arrow painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "devoted princess Urmila seated peacefully in quiet royal chamber of Ayodhya palace accepting deep slumber",
+        "wikimedia_query": "Ayodhya palace chamber painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "faithful Lakshmana patrolling serene forest hermitage beneath glowing silver moonbeams",
+        "wikimedia_query": "Panchavati forest hut painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "Lakshmana standing victorious with glowing bow on battlefield fulfilling fourteen-year vow",
+        "wikimedia_query": "Lakshmana Indrajit Ramayana painting"
+      }
     ]
   },
   {
@@ -193,6 +385,38 @@
       "#Ramayana",
       "#HinduMythology",
       "#Dharma"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "royal attendants blowing conches and beating drums to awaken colossal warrior Kumbhakarna in grand chamber",
+        "wikimedia_query": "Kumbhakarna sleeping Ramayana painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "Ravana seated anxiously on golden throne briefing towering brother Kumbhakarna inside Lanka court",
+        "wikimedia_query": "Ravana Kumbhakarna painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "giant Kumbhakarna raising hand speaking honest stern truth about Mata Sita abduction to Ravana",
+        "wikimedia_query": "Ravana court Ramayana painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "Kumbhakarna urging Ravana earnestly to return Sita and seek peace with Lord Rama",
+        "wikimedia_query": "Kumbhakarna Ravana dialogue painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "Ravana shaking head stubbornly turning away from wise brother counsel on golden throne",
+        "wikimedia_query": "Ravana throne painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "mighty Kumbhakarna marching solemnly out of Lanka fort gates beneath twilight clouds",
+        "wikimedia_query": "Kumbhakarna battle Ramayana painting"
+      }
     ]
   },
   {
@@ -221,6 +445,38 @@
       "#Ramayana",
       "#Hanuman",
       "#VedicWisdom"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "mighty Hanuman flying swiftly above vast ocean waves between India and golden Lanka",
+        "wikimedia_query": "Hanuman crossing ocean painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "colossal serpent mother Surasa rising out of ocean foam blocking sky horizon",
+        "wikimedia_query": "Hanuman Surasa painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "Hanuman expanding hugely matching giant serpent jaws in dramatic sky standoff",
+        "wikimedia_query": "Hanuman giant form ocean painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "clever Hanuman shrinking instantly smaller than thumb size darting swiftly in and out",
+        "wikimedia_query": "Hanuman Surasa small form painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "smiling Goddess Surasa blessing quick-witted Hanuman warmly above sparkling waves",
+        "wikimedia_query": "Surasa blessing Hanuman painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "fearless Hanuman soaring onward with glowing mountain peaks of Lanka visible ahead",
+        "wikimedia_query": "Hanuman flying toward Lanka painting"
+      }
     ]
   },
   {
@@ -249,6 +505,38 @@
       "#Ramayana",
       "#JaiShriRam",
       "#VedicWisdom"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "Lord Rama pausing in deep contemplation atop golden chariot amidst intense Lanka battlefield smoke",
+        "wikimedia_query": "Rama battle chariot Lanka painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "radiant Sage Agastya walking gracefully onto Lanka battlefield glowing with serenity",
+        "wikimedia_query": "Sage Agastya painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "Sage Agastya teaching sacred Aditya Hridayam hymn pointing toward blazing golden rising sun",
+        "wikimedia_query": "Surya rising chariot painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "Lord Rama chanting with closed eyes absorbed in brilliant golden solar aura around his chariot",
+        "wikimedia_query": "Rama praying sun painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "golden Surya Dev in seven-horse chariot shining celestial energy down onto Lanka battlefield",
+        "wikimedia_query": "Surya seven horses painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "resolute Lord Rama raising glowing bow ready for final victory beneath bright golden sunbeams",
+        "wikimedia_query": "Rama victory Lanka painting"
+      }
     ]
   },
   {
@@ -277,6 +565,38 @@
       "#Ramayana",
       "#JaiShriRam",
       "#HinduMythology"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "Lord Rama and Lakshmana walking with Sage Vishwamitra toward quiet abandoned forest hermitage at dawn",
+        "wikimedia_query": "Rama Vishwamitra hermitage painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "silent overgrown stone ashram bathed in soft morning rays and falling autumn leaves",
+        "wikimedia_query": "ancient forest hermitage painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "Sage Vishwamitra pointing respectfully toward silent stone slab telling Devi Ahilya story",
+        "wikimedia_query": "Vishwamitra Rama Lakshmana painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "Lord Rama stepping gently forward bowing in humility as dust from his feet touches silent stone",
+        "wikimedia_query": "Rama Ahilya painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "radiant Devi Ahilya rising gracefully in luminous glow with folded hands and serene tears",
+        "wikimedia_query": "Ahilya redemption Rama painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "Lord Rama Lakshmana and Sage Vishwamitra blessing Devi Ahilya in peaceful sunlit grove",
+        "wikimedia_query": "Ramayana Bala Kanda painting"
+      }
     ]
   },
   {
@@ -305,6 +625,38 @@
       "#Ramayana",
       "#Hanuman",
       "#JaiShriRam"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "unconscious Lakshmana resting gently on battlefield lap of anxious Lord Rama surrounded by vanaras",
+        "wikimedia_query": "Lakshmana fainted Rama painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "royal physician Sushena examining wounded Lakshmana pointing urgently toward northern Himalayas",
+        "wikimedia_query": "Sushena Rama Lakshmana painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "mighty Hanuman soaring swiftly across night sky toward snow-clad Himalayan Dronagiri peaks",
+        "wikimedia_query": "Hanuman flying sky painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "glowing Dronagiri mountain slope covered in countless shimmering golden medicinal herbs under moonlight",
+        "wikimedia_query": "Himalayas glowing herbs painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "colossal Hanuman lifting entire glowing Dronagiri peak effortlessly on one mighty palm in flight",
+        "wikimedia_query": "Hanuman carrying mountain painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "vanaras cheering joyfully at dawn as physician prepares Sanjeevani reviving Lakshmana",
+        "wikimedia_query": "Hanuman mountain Lanka painting"
+      }
     ]
   },
   {
@@ -333,6 +685,38 @@
       "#Ramayana",
       "#JaiShriRam",
       "#LordShiva"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "grand royal court of King Janaka in Mithila gathered around gigantic ornate Pinaka bow of Shiva",
+        "wikimedia_query": "Sita swayamvar Shiva bow painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "proud kings straining unsuccessfully to lift heavy celestial bow from ceremonial pedestal",
+        "wikimedia_query": "kings Shiva bow Mithila painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "Guru Vishwamitra gesturing warmly while young Prince Rama steps calmly forward with folded hands",
+        "wikimedia_query": "Rama Vishwamitra Janaka painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "Lord Rama kneeling briefly to touch heavy Pinaka bow with deep reverence before lifting",
+        "wikimedia_query": "Rama lifting Shiva bow painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "Lord Rama effortlessly stringing colossal bow as it snaps mid-air in golden lightning flash",
+        "wikimedia_query": "Rama breaking Shiva bow painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "shy radiant Mata Sita approaching Lord Rama holding fragrant garland of jasmine flowers",
+        "wikimedia_query": "Sita Rama garland painting"
+      }
     ]
   },
   {
@@ -361,6 +745,38 @@
       "#Mahabharata",
       "#HinduMythology",
       "#VedicWisdom"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "young forest boy Ekalavya sculpting lifelike clay statue of Guru Dronacharya beneath forest banyan",
+        "wikimedia_query": "Ekalavya clay statue painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "focused Ekalavya practicing archery relentlessly day and night before clay guru statue",
+        "wikimedia_query": "Ekalavya archery forest painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "Guru Dronacharya and amazed Prince Arjuna discovering Ekalavya unmatched archery in forest",
+        "wikimedia_query": "Dronacharya Arjuna Ekalavya painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "calm Ekalavya kneeling respectfully before Guru Dronacharya in sunlit woodland clearing",
+        "wikimedia_query": "Ekalavya Drona painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "fearless Ekalavya slicing his right thumb cleanly without hesitation as guru dakshina offering",
+        "wikimedia_query": "Ekalavya thumb offering painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "determined Ekalavya continuing archery training gracefully using four remaining fingers",
+        "wikimedia_query": "Mahabharata archery painting"
+      }
     ]
   },
   {
@@ -389,6 +805,38 @@
       "#Mahabharata",
       "#Bhishma",
       "#HinduMythology"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "aging King Shantanu walking thoughtfully beside river Yamuna where fisherfolk boats rest",
+        "wikimedia_query": "King Shantanu river painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "noble young Prince Devavrata visiting fisherman chief Satyavati father to speak respectfully",
+        "wikimedia_query": "Devavrata Satyavati painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "handsome Prince Devavrata standing firm before royal elders renouncing throne for father happiness",
+        "wikimedia_query": "Bhishma oath painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "Devavrata raising right arm heavenward taking lifelong vow of strict celibacy before stunned court",
+        "wikimedia_query": "Bhishma Pratigya painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "celestial blossoms raining softly from glowing clouds above newly named Bhishma",
+        "wikimedia_query": "celestial flowers shower painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "silver-haired Pitamah Bhishma standing dignified as pillar of Hastinapura throne",
+        "wikimedia_query": "Bhishma Pitamah painting"
+      }
     ]
   },
   {
@@ -417,6 +865,38 @@
       "#Mahabharata",
       "#Abhimanyu",
       "#HinduMythology"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "mighty Kaurava army arranged in intricate spiral lotus Chakravyuh formation across Kurukshetra",
+        "wikimedia_query": "Chakravyuh Mahabharata painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "sixteen-year-old Abhimanyu mounting golden chariot boldly volunteering before Yudhishthira",
+        "wikimedia_query": "Abhimanyu chariot painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "fearless young Abhimanyu shattering outer ring of Chakravyuh formation with blazing arrows",
+        "wikimedia_query": "Abhimanyu entering Chakravyuh painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "lone teenage warrior Abhimanyu battling seven veteran Kaurava maharathis at center of spiral",
+        "wikimedia_query": "Abhimanyu battle Kurukshetra painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "Abhimanyu holding broken chariot wheel high above his head fighting bravely until final breath",
+        "wikimedia_query": "Abhimanyu chariot wheel painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "golden sunset casting solemn glow over silent Kurukshetra field honoring immortal young hero",
+        "wikimedia_query": "Kurukshetra sunset painting"
+      }
     ]
   },
   {
@@ -445,6 +925,38 @@
       "#Mahabharata",
       "#LordKrishna",
       "#BhaktiTales"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "Sage Durvasa arriving unexpectedly at Pandava forest hut followed by hundreds of hungry disciples",
+        "wikimedia_query": "Durvasa Pandavas forest painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "anxious Draupadi holding empty golden Akshaya Patra vessel inside quiet ashram kitchen",
+        "wikimedia_query": "Draupadi Akshaya Patra painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "Draupadi closing eyes with folded hands praying desperately to Lord Krishna for rescue",
+        "wikimedia_query": "Draupadi praying Krishna painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "smiling Lord Krishna appearing suddenly inside forest kitchen asking lovingly for one morsel",
+        "wikimedia_query": "Krishna Draupadi forest painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "Krishna finding one tiny cooked rice grain stuck to golden pot lid and eating it blissfully",
+        "wikimedia_query": "Krishna eating grain painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "Sage Durvasa and disciples rubbing full bellies happily by forest river feeling completely satisfied",
+        "wikimedia_query": "Durvasa river disciples painting"
+      }
     ]
   },
   {
@@ -473,6 +985,38 @@
       "#Mahabharata",
       "#LordKrishna",
       "#KhatuShyam"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "valiant youth Barbarika riding blue horse carrying bow and just three radiant divine arrows",
+        "wikimedia_query": "Barbarika three arrows painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "Lord Krishna disguised as elderly brahmin halting Barbarika beneath roadside banyan tree",
+        "wikimedia_query": "Krishna Barbarika painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "Barbarika shooting one arrow marking every single leaf on peepal tree even one under Krishna foot",
+        "wikimedia_query": "Barbarika tree leaves painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "Krishna revealing true divine cosmic form explaining why fighting for losing side ends both armies",
+        "wikimedia_query": "Krishna Vishwaroop painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "devoted Barbarika bowing serenely offering his own head in charity to preserve Dharma",
+        "wikimedia_query": "Barbarika offering head painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "Barbarika head placed atop high hill overlooking Kurukshetra blessed as eternal Khatu Shyam",
+        "wikimedia_query": "Khatu Shyam hill Kurukshetra painting"
+      }
     ]
   },
   {
@@ -501,6 +1045,38 @@
       "#Mahabharata",
       "#Dharma",
       "#HinduMythology"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "aged King Yudhishthira climbing snowy Himalayan ridge quietly accompanied by faithful stray dog",
+        "wikimedia_query": "Yudhishthira Himalayas dog painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "golden celestial chariot descending through sunlit clouds with Lord Indra inviting Yudhishthira",
+        "wikimedia_query": "Indra chariot Yudhishthira painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "noble Yudhishthira gesturing toward loyal dog standing faithfully beside his feet in mountain snow",
+        "wikimedia_query": "Yudhishthira dog heaven painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "Lord Indra raising hand refusing entry to dog while Yudhishthira stands firm on principles",
+        "wikimedia_query": "Yudhishthira Indra painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "Yudhishthira calmly turning away from heaven golden chariot rather than abandon loyal companion",
+        "wikimedia_query": "Mahabharata Himalayas painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "faithful dog transforming gracefully into luminous Lord Dharma blessing righteous Yudhishthira",
+        "wikimedia_query": "Lord Dharma Yudhishthira painting"
+      }
     ]
   },
   {
@@ -529,6 +1105,38 @@
       "#Mahabharata",
       "#LordKrishna",
       "#BhagavadGita"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "sleeping Lord Krishna in Dwarka chamber while Duryodhana sits near his head and Arjuna at his feet",
+        "wikimedia_query": "Krishna Arjuna Duryodhana Dwarka painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "awakening Lord Krishna spotting humble Arjuna standing quietly near his lotus feet first",
+        "wikimedia_query": "Krishna waking Arjuna painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "Krishna offering clear choice between massive Narayani army and unarmed Krishna alone",
+        "wikimedia_query": "Krishna Kurukshetra painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "ambitious Duryodhana smiling triumphantly choosing vast armed Narayani divisions",
+        "wikimedia_query": "Duryodhana army painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "devoted Arjuna bowing gratefully choosing unarmed Lord Krishna as his trusted guide",
+        "wikimedia_query": "Arjuna bowing Krishna painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "radiant Krishna holding golden chariot reins guiding Arjuna across Kurukshetra",
+        "wikimedia_query": "Krishna Arjuna chariot painting"
+      }
     ]
   },
   {
@@ -557,6 +1165,38 @@
       "#Mahabharata",
       "#Karna",
       "#HinduMythology"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "radiant Surya Dev appearing in Karna dream beside riverbank warning of Indra disguise",
+        "wikimedia_query": "Surya warning Karna painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "noble Karna standing knee-deep in sacred river at midday offering daily sun prayers",
+        "wikimedia_query": "Karna river prayer painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "Lord Indra disguised as humble elderly brahmin stretching trembling palm asking divine armor",
+        "wikimedia_query": "Indra begging Karna armor painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "calm unshakeable Karna smiling gently carving golden armor and earrings cleanly off chest",
+        "wikimedia_query": "Karna giving kavach kundal painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "humbled Lord Indra bowing tearfully witnessing unmatched charity gifting radiant Shakti dart",
+        "wikimedia_query": "Indra giving Shakti Karna painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "celestial gods gazing in quiet awe as noble Karna bows peacefully by sunlit river",
+        "wikimedia_query": "Karna river sunrise painting"
+      }
     ]
   },
   {
@@ -585,6 +1225,38 @@
       "#Mahabharata",
       "#HarHarMahadev",
       "#LordShiva"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "ascetic Arjuna standing motionless in deep forest meditation praying to Lord Shiva",
+        "wikimedia_query": "Arjuna tapasya Pashupatastra painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "charging ferocious wild boar rushing through thick woodland trees toward meditating warrior",
+        "wikimedia_query": "Arjuna Kirata boar painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "Arjuna and rugged tribal hunter Kirata releasing arrows striking wild boar simultaneously",
+        "wikimedia_query": "Kirata Arjuna battle painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "fierce hand-to-hand duel in forest clearing between proud Arjuna and smiling Lord Shiva",
+        "wikimedia_query": "Kiratarjuniya Shiva Arjuna painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "tribal hunter transforming luminously into four-armed Mahadev and Maa Parvati",
+        "wikimedia_query": "Shiva revealing form Arjuna painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "grateful Arjuna bowing deeply receiving glowing Pashupatastra trident blessing from Mahadev",
+        "wikimedia_query": "Shiva Pashupatastra Arjuna painting"
+      }
     ]
   },
   {
@@ -613,6 +1285,38 @@
       "#Mahabharata",
       "#Karna",
       "#HinduMythology"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "young warrior Karna serving respectfully as disciple in Sage Parashurama tranquil forest ashram",
+        "wikimedia_query": "Karna Parashurama painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "exhausted Guru Parashurama resting head peacefully in Karna lap beneath shade of tree",
+        "wikimedia_query": "Parashurama sleeping Karna lap painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "fierce stinging beetle biting deep into Karna thigh while Karna sits motionless hiding pain",
+        "wikimedia_query": "Karna beetle thigh painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "warm trickle of blood waking Guru Parashurama instantly from deep afternoon rest",
+        "wikimedia_query": "Parashurama waking Karna painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "angry Parashurama rising sternly upon realizing Karna warrior endurance and hidden identity",
+        "wikimedia_query": "Parashurama cursing Karna painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "sorrowful Karna bowing head respectfully accepting destiny beneath darkening forest canopy",
+        "wikimedia_query": "Karna bowing sunset painting"
+      }
     ]
   },
   {
@@ -641,6 +1345,38 @@
       "#Mahabharata",
       "#Savitri",
       "#HinduMythology"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "devoted princess Savitri supporting weak Satyavan beneath quiet woodland trees as dusk falls",
+        "wikimedia_query": "Savitri Satyavan forest painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "imposing dark-robed Lord Yama holding golden noose arriving calmly in silent forest clearing",
+        "wikimedia_query": "Yama Savitri Satyavan painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "fearless Savitri walking steadily along rocky path right behind Lord Yama conversing wisely",
+        "wikimedia_query": "Savitri following Yama painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "Lord Yama turning impressed offering Savitri three boons excluding Satyavan mortal life",
+        "wikimedia_query": "Yama blessing Savitri painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "clever Savitri bowing respectfully asking for hundred noble sons born of Satyavan",
+        "wikimedia_query": "Savitri Yama dialogue painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "smiling Lord Yama untying soul knot restoring Satyavan warmly back to Savitri",
+        "wikimedia_query": "Satyavan revived forest painting"
+      }
     ]
   },
   {
@@ -669,6 +1405,38 @@
       "#Mahabharata",
       "#LordKrishna",
       "#HinduMythology"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "giant heroic Ghatotkacha rising fearlessly into starry night sky over torch-lit Kurukshetra",
+        "wikimedia_query": "Ghatotkacha night battle painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "Kaurava warriors scattering in panic beneath fiery aerial attack of mighty Ghatotkacha",
+        "wikimedia_query": "Kurukshetra night battle painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "anxious Kaurava commanders pleading desperately with Karna to unleash his last divine weapon",
+        "wikimedia_query": "Karna Vasavi Shakti painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "reluctant Karna lifting blazing celestial Vasavi Shakti spear meant solely for Arjuna",
+        "wikimedia_query": "Karna firing Shakti painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "heroic Ghatotkacha growing colossal in final fall shielding Pandava camp as Shakti vanishes",
+        "wikimedia_query": "Ghatotkacha falling battle painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "serene Lord Krishna smiling gently atop Arjuna chariot knowing Arjuna is safe forever",
+        "wikimedia_query": "Krishna Arjuna chariot night painting"
+      }
     ]
   },
   {
@@ -697,6 +1465,38 @@
       "#BhagavadGita",
       "#LordKrishna",
       "#VedicWisdom"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "troubled Arjuna seated slumped on floor of golden chariot dropping Gandiva bow in despair",
+        "wikimedia_query": "Arjuna dropping bow chariot painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "serene Lord Krishna turning back from driver seat placing reassuring hand on Arjuna shoulder",
+        "wikimedia_query": "Krishna teaching Gita Arjuna painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "luminous cosmic wisdom radiating gently around Krishna as armies stand motionless between lines",
+        "wikimedia_query": "Bhagavad Gita Kurukshetra painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "calm farmer sowing seeds in sunlit fields focused purely on honest daily effort",
+        "wikimedia_query": "Indian farmer sowing seeds painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "rejuvenated Arjuna lifting Gandiva bow calmly with clear eyes and fearless resolve",
+        "wikimedia_query": "Arjuna lifting bow chariot painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "conch shells sounding across golden morning Kurukshetra sky as Krishna blows Panchajanya",
+        "wikimedia_query": "Krishna conch Kurukshetra painting"
+      }
     ]
   },
   {
@@ -725,6 +1525,38 @@
       "#LordKrishna",
       "#Mahabharata",
       "#BhagavadGita"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "Lord of the universe Krishna seated humbly on low wooden footboard holding leather chariot reins",
+        "wikimedia_query": "Parthasarathi Krishna chariot painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "four white warhorses galloping bravely across dusty Kurukshetra field guided by Krishna",
+        "wikimedia_query": "Krishna white horses chariot painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "Krishna leaning forward shielding Arjuna from shower of fierce incoming arrows on chest",
+        "wikimedia_query": "Krishna battle chariot painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "sunset camp where gentle Krishna washes dust and wounds off tired warhorses with water bowl",
+        "wikimedia_query": "Krishna tending horses evening painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "Arjuna watching silently in humble awe as the Supreme tends wounded horses lovingly",
+        "wikimedia_query": "Arjuna Krishna sunset camp painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "radiant Krishna smiling warmly under evening lamps beside parked golden war chariot",
+        "wikimedia_query": "Krishna evening camp painting"
+      }
     ]
   },
   {
@@ -753,6 +1585,38 @@
       "#LordKrishna",
       "#Govardhan",
       "#BhaktiStories"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "young Krishna joyfully explaining to Nandababa and villagers why sacred Govardhan feeds cattle",
+        "wikimedia_query": "Krishna Govardhan villagers painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "village families decorating forested Govardhan hill with garlands and sweet offerings",
+        "wikimedia_query": "Govardhan puja Vrindavan painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "dark thunderclouds and torrential rain summoned by angry Indra flooding Vrindavan fields",
+        "wikimedia_query": "Indra storm clouds painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "smiling seven-year-old Krishna effortlessly lifting vast Govardhan hill on one little finger",
+        "wikimedia_query": "Krishna lifting Govardhan painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "villagers cows and peacocks sheltered dry and peaceful beneath stone hill canopy",
+        "wikimedia_query": "Vrindavan sheltered Govardhan painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "humbled Lord Indra descending on white elephant Airavata bowing before little Krishna",
+        "wikimedia_query": "Indra Airavata Krishna painting"
+      }
     ]
   },
   {
@@ -781,6 +1645,38 @@
       "#LordKrishna",
       "#Bhagavatam",
       "#HinduMythology"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "dark poisoned waters of Yamuna river swirling beneath withered riverbank kadamba tree",
+        "wikimedia_query": "Yamuna river Kaliya painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "fearless boy Krishna diving gracefully from high kadamba branch into dark swirling river",
+        "wikimedia_query": "Krishna jumping Yamuna painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "giant multi-headed serpent Kaliya coiling out of churning waves spitting smoke and fury",
+        "wikimedia_query": "Kaliya serpent Yamuna painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "playful Krishna dancing lightly with flute atop terrifying hoods of humbled Kaliya",
+        "wikimedia_query": "Krishna dancing Kaliya hoods painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "Nagapatnis folding hands tearfully rising from river begging mercy for fallen serpent",
+        "wikimedia_query": "Nagapatnis Krishna painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "merciful Krishna gently blessing Kaliya hood with footprints as serpent swims peacefully away",
+        "wikimedia_query": "Kaliya leaving Yamuna painting"
+      }
     ]
   },
   {
@@ -809,6 +1705,38 @@
       "#LordKrishna",
       "#Bhagavatam",
       "#BhaktiStories"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "playful friends pointing excitedly to Mother Yashoda outside Vrindavan courtyard",
+        "wikimedia_query": "Yashoda little Krishna painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "innocent toddler Krishna shaking head softly while stern loving Yashoda holds his chin",
+        "wikimedia_query": "Yashoda scolding baby Krishna painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "little Krishna opening tiny mouth wide before leaning Mother Yashoda in sunlit yard",
+        "wikimedia_query": "Krishna opening mouth Yashoda painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "astonished Yashoda gazing into toddler mouth glowing with spiraling stars sun moon and galaxies",
+        "wikimedia_query": "Vishwaroop inside Krishna mouth painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "awestruck Mother Yashoda raising trembling hands in silent cosmic reverence",
+        "wikimedia_query": "Yashoda awe cosmic vision painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "gentle Krishna closing mouth smiling sweetly jumping happily into laughing Yashoda embrace",
+        "wikimedia_query": "Yashoda hugging baby Krishna painting"
+      }
     ]
   },
   {
@@ -837,6 +1765,38 @@
       "#HarHarMahadev",
       "#LordShiva",
       "#HinduMythology"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "devas and asuras pulling giant Vasuki serpent around Mount Mandara churning milky ocean",
+        "wikimedia_query": "Samudra Manthan painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "deadly dark violet fumes of Halahala poison erupting from ocean scorching sky",
+        "wikimedia_query": "Halahala poison ocean painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "terrified gods and demons fleeing across horizon praying urgently toward Mount Kailash",
+        "wikimedia_query": "Mount Kailash gods praying painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "compassionate Lord Shiva cupping deadly glowing poison calmly in his sacred palm",
+        "wikimedia_query": "Shiva drinking poison Neelkanth painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "Goddess Parvati gently resting her hand on Shiva throat turning it luminous sapphire blue",
+        "wikimedia_query": "Neelkanth Shiva Parvati painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "serene blue-throated Mahadev seated peacefully atop snowy Kailash saving all worlds",
+        "wikimedia_query": "Shiva Kailash meditation painting"
+      }
     ]
   },
   {
@@ -865,6 +1825,38 @@
       "#HarHarMahadev",
       "#LordShiva",
       "#ShivKatha"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "twenty-armed Ravana standing proudly beneath towering snowy slopes of sacred Mount Kailash",
+        "wikimedia_query": "Ravana lifting Kailash painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "colossal Ravana gripping mountain base shaking Mount Kailash upward in arrogant strength",
+        "wikimedia_query": "Ravana Kailash shaking painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "trembling rocks startling Goddess Parvati beside calm seated Lord Shiva atop Kailash summit",
+        "wikimedia_query": "Shiva Parvati Kailash painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "serene Mahadev pressing down softly with single big toe onto mountain floor",
+        "wikimedia_query": "Shiva pressing toe Kailash painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "humbled Ravana trapped beneath mountain stones crying out in deep remorse",
+        "wikimedia_query": "Ravana trapped Kailash painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "repentant Ravana singing devotional Shiva Tandava hymn with folded hands below Kailash",
+        "wikimedia_query": "Ravana praying Shiva painting"
+      }
     ]
   },
   {
@@ -893,6 +1885,38 @@
       "#HarHarMahadev",
       "#LordShiva",
       "#Jyotirlinga"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "Lord Brahma and Lord Vishnu debating cosmic supremacy amidst vast luminous space",
+        "wikimedia_query": "Brahma Vishnu debate painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "infinite blazing pillar of golden cosmic light piercing infinitely up and down",
+        "wikimedia_query": "Lingodbhava Shiva fire pillar painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "four-headed Brahma soaring upward in swan form seeking top end of fiery pillar",
+        "wikimedia_query": "Brahma swan pillar painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "Lord Vishnu diving deep downward as Varaha seeking hidden base of luminous column",
+        "wikimedia_query": "Vishnu Varaha pillar painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "Vishnu returning humbly bowing before infinite flame acknowledging no beginning or end",
+        "wikimedia_query": "Lingodbhava painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "radiant Lord Shiva emerging serenely inside sacred Jyotirlinga flame blessing Brahma and Vishnu",
+        "wikimedia_query": "Shiva Lingodbhava painting"
+      }
     ]
   },
   {
@@ -921,6 +1945,38 @@
       "#HarHarMahadev",
       "#LordShiva",
       "#MahadevParvati"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "young Goddess Parvati walking gracefully out of royal Himalaya palace into snowy forest",
+        "wikimedia_query": "Parvati leaving palace painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "resolute Devi Parvati meditating motionless amidst Himalayan rain wind and winter frost",
+        "wikimedia_query": "Parvati tapasya Himalayas painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "ascetic Parvati fasting peacefully giving up even fallen dry leaves earning name Aparna",
+        "wikimedia_query": "Parvati meditating forest painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "Lord Shiva disguised as wandering young brahmin testing Parvati steadfast devotion",
+        "wikimedia_query": "Shiva Parvati brahmin test painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "Parvati speaking firmly defending Mahadev with unwavering love before disguised sage",
+        "wikimedia_query": "Parvati devotion Shiva painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "smiling Lord Shiva revealing cosmic form extending hand lovingly to radiant Goddess Parvati",
+        "wikimedia_query": "Shiva Parvati marriage painting"
+      }
     ]
   },
   {
@@ -949,6 +2005,38 @@
       "#LordGanesha",
       "#Mahabharata",
       "#HinduMythology"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "elderly Sage Vedavyasa seated beneath sacred banyan tree requesting Lord Ganesha as scribe",
+        "wikimedia_query": "Vyasa Ganesha Mahabharata painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "wise Lord Ganesha seated calmly holding palm leaf scroll ready to write at lightning speed",
+        "wikimedia_query": "Ganesha writing Mahabharata painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "sage reciting verses rapidly while Ganesha wooden quill suddenly snaps mid-sentence",
+        "wikimedia_query": "Ganesha broken pen painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "quick-thinking Ganesha snapping off half of his own ivory tusk without pausing flow",
+        "wikimedia_query": "Ganesha breaking tusk painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "Lord Ganesha writing tirelessly with broken tusk ink onto glowing palm manuscripts",
+        "wikimedia_query": "Ekadanta Ganesha writing painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "completed Mahabharata palm-leaf volumes shining warmly beside smiling Sage Vyasa and Ganesha",
+        "wikimedia_query": "Mahabharata manuscript painting"
+      }
     ]
   },
   {
@@ -977,6 +2065,38 @@
       "#LordGanesha",
       "#LordShiva",
       "#VedicWisdom"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "wealthy Lord Kubera surrounded by glittering gold treasures in golden Alakapuri palace",
+        "wikimedia_query": "Kubera gold palace painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "little Lord Ganesha seated politely before endless golden platters of festive sweets",
+        "wikimedia_query": "Ganesha sweets feast painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "happy Ganesha finishing every dish rapidly asking politely for much more food",
+        "wikimedia_query": "Ganesha eating Kubera painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "shocked Kubera watching empty golden kitchens and depleted royal storehouses in panic",
+        "wikimedia_query": "Kubera worried palace painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "humbled Kubera rushing to Mount Kailash bowing before calm Lord Shiva for help",
+        "wikimedia_query": "Kubera Shiva Kailash painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "Shiva handing Kubera one humble bowl of roasted rice blessed with love satisfying Ganesha",
+        "wikimedia_query": "Shiva Ganesha rice bowl painting"
+      }
     ]
   },
   {
@@ -1005,6 +2125,38 @@
       "#LordVishnu",
       "#Bhagavatam",
       "#HinduMythology"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "generous King Bali conducting grand yajna gifting treasures freely to all seekers",
+        "wikimedia_query": "King Bali yajna painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "diminutive young brahmin boy Vamana arriving holding wooden umbrella and water pot",
+        "wikimedia_query": "Vamana avatar Bali painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "proud Bali smiling granting tiny boy three simple paces of land against Shukracharya warning",
+        "wikimedia_query": "Vamana asking three steps painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "little Vamana growing colossal spanning earth with one giant step and heavens with second",
+        "wikimedia_query": "Trivikrama Vamana painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "fearless King Bali kneeling serenely offering his own crowned head for third final step",
+        "wikimedia_query": "Bali offering head Vamana painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "radiant Lord Vishnu placing gentle blessing foot on Bali promising to guard Sutala realm",
+        "wikimedia_query": "Vishnu blessing Bali painting"
+      }
     ]
   },
   {
@@ -1033,6 +2185,38 @@
       "#LordVishnu",
       "#MatsyaAvatar",
       "#HinduMythology"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "pious King Satyavrata offering river water in copper vessel at golden sunrise",
+        "wikimedia_query": "Satyavrata river prayer painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "tiny shimmering golden fish swimming inside king cupped palms speaking softly",
+        "wikimedia_query": "Matsya avatar fish painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "giant horned golden fish swimming gracefully across vast stormy ocean waters",
+        "wikimedia_query": "Matsya huge fish ocean painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "King Satyavrata and seven sages boarding sturdy wooden ark loaded with sacred seeds",
+        "wikimedia_query": "Matsya boat sages painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "towering dark deluge waves swirling beneath lightning sky as ark rides storm",
+        "wikimedia_query": "cosmic flood boat painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "gigantic Matsya Vishnu towing golden rope of boat safely through calm dawn waters",
+        "wikimedia_query": "Matsya Vishnu avatar painting"
+      }
     ]
   },
   {
@@ -1061,6 +2245,38 @@
       "#HarHarMahadev",
       "#MaaGanga",
       "#LordShiva"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "determined King Bhagiratha meditating on one leg atop Himalayan peak for ancestors",
+        "wikimedia_query": "Bhagiratha penance painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "luminous Goddess Ganga descending swiftly from celestial skies in roaring white torrent",
+        "wikimedia_query": "Ganga descent Shiva painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "steady Lord Shiva standing firm on mountain ridge catching mighty river inside matted locks",
+        "wikimedia_query": "Shiva catching Ganga hair painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "serene silver waters of Ganga winding softly through Shiva coiled hair locks",
+        "wikimedia_query": "Gangadhara Shiva painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "pure flowing Ganga emerging calmly onto earth plains guided by Bhagiratha conch chariot",
+        "wikimedia_query": "Ganga Bhagiratha chariot painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "sparkling sacred Ganga river flowing warmly past glowing evening temple steps",
+        "wikimedia_query": "Ganga river evening lamps painting"
+      }
     ]
   },
   {
@@ -1089,6 +2305,38 @@
       "#JaiMataDi",
       "#MaaDurga",
       "#HinduMythology"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "demon king Mahishasura storming golden gates of heaven as celestials retreat",
+        "wikimedia_query": "Mahishasura heaven painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "brilliant blinding radiance rising from Trinity forming radiant ten-armed Maa Durga",
+        "wikimedia_query": "Maa Durga emerging light painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "celestial deities presenting golden trident discus bow and fierce lion to Goddess Durga",
+        "wikimedia_query": "Durga receiving weapons painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "fearless Maa Durga riding roaring lion into fierce battle against buffalo-horned demon",
+        "wikimedia_query": "Durga Mahishasura battle painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "gorgeous Goddess Durga raising radiant golden Trishul towering over falling demon",
+        "wikimedia_query": "Mahishasuramardini Durga painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "serene golden dawn breaking peacefully over heaven as devas shower flowers on Maa Durga",
+        "wikimedia_query": "Durga victory flowers painting"
+      }
     ]
   },
   {
@@ -1117,6 +2365,38 @@
       "#HarHarMahadev",
       "#LordShiva",
       "#VedicWisdom"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "young sage Adi Shankaracharya walking along ancient stone Kashi ghats after Ganga bath",
+        "wikimedia_query": "Adi Shankaracharya Kashi painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "humble man accompanied by four dogs approaching quietly along narrow stone steps",
+        "wikimedia_query": "Shankara Chandal Kashi painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "Shankara gesturing respectfully asking space while humble man gazes deeply with calm wisdom",
+        "wikimedia_query": "Adi Shankara dialogue painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "wise stranger speaking calmly questioning difference between mortal body and one universal soul",
+        "wikimedia_query": "Advaita Vedanta sage painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "humbled Adi Shankaracharya bowing low touching ground in sudden realization of truth",
+        "wikimedia_query": "Shankara bowing painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "humble man transforming luminously into four-armed Lord Shiva flanked by four Vedas",
+        "wikimedia_query": "Shiva Kashi Vishwanath painting"
+      }
     ]
   },
   {
@@ -1145,6 +2425,38 @@
       "#Upanishads",
       "#VedicWisdom",
       "#Dharma"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "young boy Satyakama standing reverently inside quiet gurukul courtyard before Guru Gautama",
+        "wikimedia_query": "Satyakama Jabala Upanishad painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "wise bearded Guru Haridrumata Gautama asking boy quietly about his ancestral lineage",
+        "wikimedia_query": "ancient Indian gurukul guru painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "honest young Satyakama speaking fearlessly with folded hands admitting he knows only mother Jabala",
+        "wikimedia_query": "Satyakama speaking truth painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "disciples whispering softly while noble Guru smiles deeply impressed by fearless honesty",
+        "wikimedia_query": "gurukul students Upanishad painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "Guru Gautama embracing Satyakama warmly initiating him into sacred Vedic study",
+        "wikimedia_query": "Guru blessing disciple painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "young sage Satyakama tending sacred fire and cattle peacefully beneath evening banyan grove",
+        "wikimedia_query": "ashram sacred fire cattle painting"
+      }
     ]
   },
   {
@@ -1173,6 +2485,38 @@
       "#Upanishads",
       "#VedicWisdom",
       "#SanatanStories"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "proud young scholar Shvetaketu returning home to wise father Sage Uddalaka Aruni in hermitage",
+        "wikimedia_query": "Uddalaka Shvetaketu painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "gentle father Uddalaka handing Shvetaketu crystal rock salt and clay bowl of pure water",
+        "wikimedia_query": "Indian sage clay bowl water painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "Shvetaketu dropping salt softly into clear bowl watching it dissolve into ripples",
+        "wikimedia_query": "dissolving salt bowl painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "next morning father and son examining crystal-clear bowl with no visible salt left",
+        "wikimedia_query": "sage son ashram morning painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "Shvetaketu sipping tiny drop from bowl surprised at rich salty taste throughout water",
+        "wikimedia_query": "Upanishad father son teaching painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "serene Uddalaka pointing gently toward sunlit nature teaching invisible all-pervading truth",
+        "wikimedia_query": "Vedic sage forest sunrise painting"
+      }
     ]
   },
   {
@@ -1201,6 +2545,38 @@
       "#Bhagavatam",
       "#VedicWisdom",
       "#HinduMythology"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "terrifying clouds of demon Vritrasura darkening skies over helpless celestial army",
+        "wikimedia_query": "Vritrasura Indra battle painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "Indra and worried devas walking humbly into quiet forest ashram of Sage Dadhichi",
+        "wikimedia_query": "Indra Sage Dadhichi painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "compassionate Sage Dadhichi smiling calmly listening to devas plea for universal survival",
+        "wikimedia_query": "Dadhichi forest ashram painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "radiant Sage Dadhichi sitting in serene lotus posture entering peaceful final meditation",
+        "wikimedia_query": "yogi meditation golden aura painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "Vishwakarma forging glowing crackling lightning Vajra weapon from luminous sacred relic",
+        "wikimedia_query": "Indra Vajra weapon painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "devas saluting Sage Dadhichi selfless memory as peaceful golden sunrise returns",
+        "wikimedia_query": "celestial sunrise devas painting"
+      }
     ]
   },
   {
@@ -1229,6 +2605,38 @@
       "#Bhagavatam",
       "#LordVishnu",
       "#BhaktiTales"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "gentle King Rantideva seated simply in palace hall breaking forty-eight-day fast with single meal",
+        "wikimedia_query": "King Rantideva fasting painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "hungry poor traveler arriving at doorway as generous king gladly shares half his food",
+        "wikimedia_query": "king feeding hungry traveler painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "more needy guests arriving one by one receiving every remaining morsel warmly",
+        "wikimedia_query": "charity food giving India painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "exhausted king holding final earthen cup of cool water toward dying thirsty wanderer",
+        "wikimedia_query": "Rantideva giving water painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "poor travelers fading into brilliant golden mist revealing Brahma Vishnu and Shiva",
+        "wikimedia_query": "Trinity blessing king painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "humbled King Rantideva bowing calmly seeking only relief for every suffering creature",
+        "wikimedia_query": "devotee bowing Trinity painting"
+      }
     ]
   },
   {
@@ -1257,6 +2665,38 @@
       "#Hanuman",
       "#Ramayana",
       "#HinduMythology"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "chubby playful baby Hanuman waking hungry beneath dawn clouds in forested mountains",
+        "wikimedia_query": "baby Hanuman sun painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "glowing crimson rising sun shimmering like ripe sweet mango above distant mountain horizon",
+        "wikimedia_query": "sunrise golden sky India painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "fearless little Hanuman springing joyfully straight up into golden morning sky",
+        "wikimedia_query": "baby Hanuman flying sun painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "startled Lord Indra releasing golden bolt as Vayu cradles injured child in clouds",
+        "wikimedia_query": "Indra Vayu Hanuman painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "Brahma Shiva Surya and all gods gathering tenderly blessing little Hanuman with boons",
+        "wikimedia_query": "gods blessing baby Hanuman painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "smiling radiant young Hanuman flexing mighty arms glowing with wisdom and grace",
+        "wikimedia_query": "Bal Hanuman painting"
+      }
     ]
   },
   {
@@ -1285,6 +2725,38 @@
       "#HarHarMahadev",
       "#LordShiva",
       "#BhaktiStories"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "simple forest hunter Kannappa climbing rocky hill joyfully carrying river water and forest blooms",
+        "wikimedia_query": "Kannappa hunter Shiva painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "humble Kannappa bathing ancient stone Vayu Lingam tenderly with fresh river water",
+        "wikimedia_query": "Shiva Lingam forest worship painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "shocked Kannappa seeing crimson tear dripping from stone eye carved upon sacred Lingam",
+        "wikimedia_query": "Kannappa offering eye painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "devoted hunter bravely plucking his own right eye with arrow placing it on bleeding Lingam",
+        "wikimedia_query": "Bhakta Kannappa Shiva painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "blood appearing in second stone eye as fearless Kannappa lifts arrow toward remaining eye",
+        "wikimedia_query": "Kannappa second eye Shiva painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "radiant Lord Shiva emerging directly from Lingam catching Kannappa hand in loving embrace",
+        "wikimedia_query": "Shiva embracing devotee painting"
+      }
     ]
   },
   {
@@ -1313,6 +2785,38 @@
       "#Ramayana",
       "#JaiShriRam",
       "#BhaktiStories"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "devoted poet Tulsidas sitting peacefully on sunny Chitrakoot river steps grinding sandalwood paste",
+        "wikimedia_query": "Tulsidas Chitrakoot painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "two radiant smiling young princes approaching quietly asking for sandalwood tilak on forehead",
+        "wikimedia_query": "Rama Lakshmana Chitrakoot painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "absorbed Tulsidas continuing grinding paste unaware of divine guests standing close",
+        "wikimedia_query": "Tulsidas grinding sandalwood painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "bright green talking parrot perched on tree branch whispering famous devotional couplet aloud",
+        "wikimedia_query": "Tulsidas parrot Chitrakoot painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "little prince Shri Ram dipping playful finger in sandalwood paste touching Tulsidas forehead",
+        "wikimedia_query": "Shri Ram tilak Tulsidas painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "overjoyed Tulsidas bowing tearfully as golden river twilight wraps Chitrakoot ghats",
+        "wikimedia_query": "Chitrakoot river ghat evening painting"
+      }
     ]
   },
   {
@@ -1341,6 +2845,38 @@
       "#LordKrishna",
       "#Vitthala",
       "#BhaktiStories"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "devout Pundalik tenderly massaging feet of his aged blind parents inside modest village home",
+        "wikimedia_query": "Bhakta Pundalik parents painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "radiant dark-complexioned Lord Krishna smiling gracefully standing outside open wooden doorway",
+        "wikimedia_query": "Vitthala Pandharpur painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "busy Pundalik respectfully sliding flat terracotta brick across floor asking Lord to wait",
+        "wikimedia_query": "Pundalik Vitthala brick painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "smiling Lord Krishna stepping calmly onto humble brick resting both hands joyfully on hips",
+        "wikimedia_query": "Lord Vitthala Pandharpur painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "Pundalik finishing parents care rushing outside falling tearfully at Vitthala lotus feet",
+        "wikimedia_query": "Pundalik bowing Vitthala painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "sacred Vitthala idol standing timelessly upon brick glowing with evening temple oil lamps",
+        "wikimedia_query": "Pandharpur Vitthala temple painting"
+      }
     ]
   },
   {
@@ -1369,6 +2905,38 @@
       "#HarHarMahadev",
       "#BhaktiTales",
       "#VedicWisdom"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "walking saint Sant Eknath carrying sealed brass Ganga water pot across dusty sunlit road",
+        "wikimedia_query": "Sant Eknath Ganga pot painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "exhausted dying donkey lying collapsed beside barren rocky trail panting under fierce sun",
+        "wikimedia_query": "Eknath donkey water painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "fellow pilgrims shaking heads warning Eknath not to open sacred temple pot",
+        "wikimedia_query": "Indian pilgrims road painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "compassionate Sant Eknath kneeling gently pouring cool Ganga water into donkey parched mouth",
+        "wikimedia_query": "Sant Eknath giving water painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "revived donkey standing strong looking back gratefully with calm luminous eyes",
+        "wikimedia_query": "kindness animals India painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "serene Sant Eknath bowing joyfully seeing radiant Lord Shiva smiling in golden light",
+        "wikimedia_query": "Lord Shiva blessing saint painting"
+      }
     ]
   },
   {
@@ -1397,6 +2965,38 @@
       "#LordKrishna",
       "#BhaktiStories",
       "#SanatanStories"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "mocking merchants laughing around simple singing saint Narasi Mehta in Junagadh street",
+        "wikimedia_query": "Narasi Mehta bhajan painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "calm Narasi Mehta dipping reed pen writing bank note signed in name of Lord Dwarkadhish",
+        "wikimedia_query": "Narasi Mehta hundi painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "doubtful travelers arriving at bustling golden gates of coastal Dwarka market",
+        "wikimedia_query": "Dwarka ancient market painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "charming merchant Shamalsha Seth stepping out of grand glowing shop welcoming travelers warmly",
+        "wikimedia_query": "Shamalsha Seth Krishna painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "Shamalsha counting bright gold coins honoring every single coin of Narasi Mehta note",
+        "wikimedia_query": "Krishna merchant gold coins painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "amazed travelers bowing gratefully toward glowing Dwarkadhish temple dome at sunset",
+        "wikimedia_query": "Dwarkadhish temple sunset painting"
+      }
     ]
   },
   {
@@ -1425,6 +3025,38 @@
       "#BhaktiTales",
       "#LordKrishna",
       "#VedicWisdom"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "gentle saint Tukaram carrying bundle of fresh tall sugarcane stalks down village lane",
+        "wikimedia_query": "Sant Tukaram sugarcane painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "laughing village children crowding happily as Tukaram hands sugarcane stalks to each child",
+        "wikimedia_query": "Tukaram children village painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "Tukaram entering modest courtyard holding just one single sugarcane stalk left",
+        "wikimedia_query": "village courtyard India painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "frustrated wife snatching lone stalk striking it across patient Tukaram back snapping it cleanly",
+        "wikimedia_query": "Tukaram sugarcane broken painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "smiling saint Tukaram picking up both halves calmly thanking God for dividing it fairly",
+        "wikimedia_query": "Sant Tukaram smiling painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "humbled quiet wife gazing softly at peaceful saint beneath warm courtyard evening lamp",
+        "wikimedia_query": "bhakti saint evening home painting"
+      }
     ]
   },
   {
@@ -1453,6 +3085,38 @@
       "#LordKrishna",
       "#BhaktiStories",
       "#SanatanStories"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "innocent farmer Dhanna Jat plowing green village field listening earnestly to elders",
+        "wikimedia_query": "Dhanna Jat farmer painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "simple Dhanna placing plain round Shaligram stone on wooden stool inside clean mud hut",
+        "wikimedia_query": "Shaligram puja hut painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "Dhanna lovingly serving fresh hot rotis and butter bowl before plain stone idol",
+        "wikimedia_query": "farmer offering roti idol painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "stubborn innocent Dhanna sitting folded-handed vowing not to eat until stone tastes food",
+        "wikimedia_query": "devotee waiting prayer hut painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "radiant smiling Lord Krishna manifesting softly from stone lifting warm roti happily",
+        "wikimedia_query": "Krishna eating Dhanna meal painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "overjoyed Dhanna Jat sharing sacred village meal beside glowing Lord Krishna",
+        "wikimedia_query": "Krishna devotee hut meal painting"
+      }
     ]
   },
   {
@@ -1481,6 +3145,38 @@
       "#LordKrishna",
       "#BhaktiStories",
       "#HinduMythology"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "blind saint-poet Surdas sitting serene beside Vrindavan temple courtyard holding tanpura",
+        "wikimedia_query": "Surdas blind poet Krishna painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "mischievous temple priests dressing Krishna idol exclusively in fresh fragrant flower garlands",
+        "wikimedia_query": "Krishna flower shringar painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "priests stepping outside asking blind Surdas mischievously to describe today royal attire",
+        "wikimedia_query": "Vrindavan temple priests painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "serene Surdas closing eyes smiling deeply tuning tanpura in inner spiritual light",
+        "wikimedia_query": "Surdas singing bhajan painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "radiant dark child Krishna standing visible inside Surdas luminous heart adorned in blossoms",
+        "wikimedia_query": "Krishna inner vision painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "amazed priests bowing humbly before inspired Surdas singing blissful devotional hymns",
+        "wikimedia_query": "Surdas temple courtyard painting"
+      }
     ]
   },
   {
@@ -1509,6 +3205,38 @@
       "#HarHarMahadev",
       "#LordShiva",
       "#ShivKatha"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "devoted sage Nandi sitting motionless on rocky Himalayan slope in deep Shiva meditation",
+        "wikimedia_query": "Nandi meditation Shiva painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "smiling Lord Shiva and Maa Parvati appearing gently offering Nandi any celestial boon",
+        "wikimedia_query": "Shiva Parvati Nandi painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "humble Nandi bowing deeply asking only to remain seated forever gazing upon Mahadev",
+        "wikimedia_query": "Nandi bowing Shiva painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "noble white bull Nandi resting alertly just outside glowing stone Shiva sanctum door",
+        "wikimedia_query": "Nandi Shiva temple painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "devotees whispering quiet prayers gently into Nandi carved ear beside temple bells",
+        "wikimedia_query": "devotee whispering Nandi ear painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "warm diya flame illumination linking serene Nandi directly toward glowing Shiva Lingam",
+        "wikimedia_query": "Nandi facing Shivling painting"
+      }
     ]
   },
   {
@@ -1537,6 +3265,38 @@
       "#LordKrishna",
       "#Tulsi",
       "#BhaktiStories"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "queen Satyabhama standing beside giant golden weighing balance inside Dwarka palace courtyard",
+        "wikimedia_query": "Tulabharam Krishna Satyabhama painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "smiling Lord Krishna seated calmly upon one empty golden pan of royal scale",
+        "wikimedia_query": "Krishna sitting scale painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "mounds of gold jewelry crowns and gems piled high failing to lift Krishna pan",
+        "wikimedia_query": "Tulabharam gold gems painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "calm gentle Mata Rukmini stepping quietly forward holding one single fresh green Tulsi leaf",
+        "wikimedia_query": "Rukmini Tulsi leaf painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "Rukmini placing sacred Tulsi leaf with silent prayer atop heap of glittering gold",
+        "wikimedia_query": "Rukmini Krishna Tulabharam painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "golden weighing scale tipping instantly upward proving pure devotion outweighs all wealth",
+        "wikimedia_query": "Tulabharam scale tipping painting"
+      }
     ]
   },
   {
@@ -1565,6 +3325,38 @@
       "#Mahabharata",
       "#Bhishma",
       "#HinduMythology"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "radiant Goddess Ganga standing beside enchanted river mist meeting young King Shantanu",
+        "wikimedia_query": "Ganga Shantanu river painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "serene Goddess Ganga walking slowly into sunlit river waves cradling newborn infant",
+        "wikimedia_query": "Ganga immersing infant painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "heartbroken King Shantanu watching helplessly from shore bound by silent wedding promise",
+        "wikimedia_query": "Shantanu watching Ganga painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "Ganga stepping into water holding eighth newborn baby as anguished Shantanu finally cries stop",
+        "wikimedia_query": "Shantanu stopping Ganga painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "smiling Goddess Ganga revealing eight celestial Vasus freed from mortal curse",
+        "wikimedia_query": "eight Vasus Ganga painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "graceful Ganga returning later presenting radiant young archer Devavrata to proud Shantanu",
+        "wikimedia_query": "Ganga presenting Bhishma Shantanu painting"
+      }
     ]
   },
   {
@@ -1593,6 +3385,38 @@
       "#Hanuman",
       "#JaiShriRam",
       "#BhaktiStories"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "curious Hanuman watching Mata Sita in sunlit garden courtyard parting hair with bright red sindoor",
+        "wikimedia_query": "Sita sindoor Hanuman painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "Mata Sita smiling warmly explaining sindoor brings long life and joy to Lord Rama",
+        "wikimedia_query": "Mata Sita Hanuman dialogue painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "innocent Hanuman thinking eagerly beside golden courtyard fountain in joyful devotion",
+        "wikimedia_query": "Hanuman thinking courtyard painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "devoted Hanuman covering himself joyfully head to toe in bright orange vermilion sindoor",
+        "wikimedia_query": "Hanuman covered sindoor painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "vermilion-clad Hanuman walking proudly into royal Ayodhya assembly startling smiling courtiers",
+        "wikimedia_query": "Hanuman Ayodhya court painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "delighted Lord Rama stepping down from throne embracing sindoor-covered Hanuman lovingly",
+        "wikimedia_query": "Rama hugging Hanuman painting"
+      }
     ]
   },
   {
@@ -1621,6 +3445,38 @@
       "#LordKrishna",
       "#Bhagavatam",
       "#BhaktiStories"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "anxious princess Rukmini sitting inside Vidarbha palace chamber as brother forces unwanted match",
+        "wikimedia_query": "Rukmini palace Vidarbha painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "brave Rukmini writing seven-verse love letter carefully onto palm leaf scroll",
+        "wikimedia_query": "Rukmini writing letter painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "trusted elderly brahmin messenger speeding swiftly to Dwarka handing scroll to Lord Krishna",
+        "wikimedia_query": "brahmin messenger Krishna Dwarka painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "smiling Krishna reading Rukmini heartfelt words immediately ordering golden chariot harnessed",
+        "wikimedia_query": "Krishna reading Rukmini letter painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "radiant Rukmini walking calmly down temple steps holding garlands before stunned kings",
+        "wikimedia_query": "Rukmini temple Vidarbha painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "Lord Krishna sweeping fearless Rukmini onto golden chariot racing swiftly toward Dwarka",
+        "wikimedia_query": "Krishna Rukmini chariot painting"
+      }
     ]
   },
   {
@@ -1649,6 +3505,38 @@
       "#Ramayana",
       "#HinduMythology",
       "#VedicWisdom"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "young Shravan Kumar crafting strong wooden balance poles and woven baskets in quiet forest village",
+        "wikimedia_query": "Shravan Kumar painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "devoted Shravan Kumar carrying his elderly blind mother and father balanced on his shoulders across forest trail",
+        "wikimedia_query": "Shravan Kumar carrying parents painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "Shravan Kumar kneeling carefully by moonlit Saryu river dipping earthen pot into ripples",
+        "wikimedia_query": "Shravan Kumar river painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "distant King Dasharatha releasing arrow into dark riverbank reeds mistaking splash for deer",
+        "wikimedia_query": "Dasharatha hunting river painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "wounded Shravan Kumar clutching earthen pot calling out for water for his thirsty parents",
+        "wikimedia_query": "Shravan Kumar Dasharatha painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "grieving blind parents holding Shravan water pot beneath quiet starry forest canopy",
+        "wikimedia_query": "Ramayana Ayodhya Kanda painting"
+      }
     ]
   },
   {
@@ -1677,6 +3565,38 @@
       "#Jagannath",
       "#LordKrishna",
       "#HinduMythology"
+    ],
+    "scene_prompts": [
+      {
+        "scene": 1,
+        "prompt": "devout King Indradyumna praying earnestly on sandy Odisha seashore beside floating sacred log",
+        "wikimedia_query": "King Indradyumna Puri painting"
+      },
+      {
+        "scene": 2,
+        "prompt": "celestial architect Vishwakarma entering closed temple hall promising idols in twenty-one days",
+        "wikimedia_query": "Vishwakarma carving Jagannath painting"
+      },
+      {
+        "scene": 3,
+        "prompt": "anxious Queen Gundicha pressing ear against heavy locked sanctum doors hearing silence",
+        "wikimedia_query": "Puri temple locked doors painting"
+      },
+      {
+        "scene": 4,
+        "prompt": "impatient King Indradyumna ordering heavy wooden doors unbolted on fourteenth morning",
+        "wikimedia_query": "opening Puri temple doors painting"
+      },
+      {
+        "scene": 5,
+        "prompt": "divine carpenter vanishing in golden mist leaving half-carved wide-eyed wooden deities",
+        "wikimedia_query": "Jagannath Balabhadra Subhadra painting"
+      },
+      {
+        "scene": 6,
+        "prompt": "grand glowing Jagannath Puri sanctum shining joyfully with vibrant garlands and evening lamps",
+        "wikimedia_query": "Jagannath Puri sanctum painting"
+      }
     ]
   }
 ]
