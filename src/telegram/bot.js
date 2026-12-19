@@ -113,10 +113,10 @@ Welcome to your automated channel publisher! Control your daily slots directly f
     }
   });
 
-  // /slot1 command
-  bot.onText(/\/(slot1|entertainment)/, async (msg) => {
+  // Disabled non-mythology series (baby/comedy, news, cricket)
+  bot.onText(/\/(slot1|entertainment|slot3|news|slot5|cricket|ipl|slot6|explainer|tactical|auction|custom)/, async (msg) => {
     if (!isAuthorized(msg)) return handleUnauthorized(msg);
-    triggerUpload(bot, msg.chat.id, 'slot1');
+    bot.sendMessage(msg.chat.id, '⚠️ Non-mythology series are disabled. Only Hindu mythology (`slot4` / `slot2`) is active.');
   });
 
   // /slot2 command
@@ -125,51 +125,18 @@ Welcome to your automated channel publisher! Control your daily slots directly f
     triggerUpload(bot, msg.chat.id, 'slot2');
   });
 
-  // /slot4 command (Epic Hindu Scriptures & Wisdom Clips)
+  // /slot4 command (Hindu Mythology: Ramayana, Mahabharata, Puranas, Bhakti)
   bot.onText(/\/(slot4|scriptures|epic|gita|mahabharata)/, async (msg) => {
     if (!isAuthorized(msg)) return handleUnauthorized(msg);
     triggerUpload(bot, msg.chat.id, 'slot4');
-  });
-
-  // /slot3 and /news command
-  bot.onText(/\/(slot3|news)(?:\s+(.*))?/, async (msg, match) => {
-    if (!isAuthorized(msg)) return handleUnauthorized(msg);
-    const customTopic = match[2] ? match[2].trim() : null;
-    triggerUpload(bot, msg.chat.id, 'slot3', customTopic);
-  });
-
-  // /slot5 and /cricket command
-  bot.onText(/\/(slot5|cricket|ipl)(?:\s+(.*))?/, async (msg, match) => {
-    if (!isAuthorized(msg)) return handleUnauthorized(msg);
-    const customTopic = match[2] ? match[2].trim() : null;
-    triggerUpload(bot, msg.chat.id, 'slot5', customTopic);
-  });
-
-  // /slot6 and /explainer command
-  bot.onText(/\/(slot6|explainer|tactical|auction)(?:\s+(.*))?/, async (msg, match) => {
-    if (!isAuthorized(msg)) return handleUnauthorized(msg);
-    const customTopic = match[2] ? match[2].trim() : null;
-    triggerUpload(bot, msg.chat.id, 'slot6', customTopic);
-  });
-
-  // /custom command
-  bot.onText(/\/custom\s+(.+)/, async (msg, match) => {
-    if (!isAuthorized(msg)) return handleUnauthorized(msg);
-    const customTopic = match[1].trim();
-    triggerUpload(bot, msg.chat.id, 'slot3', customTopic);
   });
 
   // /preview command (renders and sends MP4 back to user in Telegram)
   bot.onText(/\/preview(?:\s+(.*))?/, async (msg, match) => {
     if (!isAuthorized(msg)) return handleUnauthorized(msg);
 
-    const slotInput = (match[1] || 'slot1').trim().toLowerCase();
-    let slot = 'slot1';
-    if (slotInput.includes('2') || slotInput.includes('devo')) slot = 'slot2';
-    else if (slotInput.includes('4') || slotInput.includes('scrip') || slotInput.includes('epic') || slotInput.includes('gita')) slot = 'slot4';
-    else if (slotInput.includes('3') || slotInput.includes('news')) slot = 'slot3';
-    else if (slotInput.includes('5') || slotInput.includes('cric') || slotInput.includes('ipl')) slot = 'slot5';
-    else if (slotInput.includes('6') || slotInput.includes('explain') || slotInput.includes('tact')) slot = 'slot6';
+    const slotInput = (match[1] || 'slot4').trim().toLowerCase();
+    const slot = slotInput.includes('2') || slotInput.includes('devo') ? 'slot2' : 'slot4';
 
     bot.sendMessage(msg.chat.id, `🎨 Generating video preview for *${slot.toUpperCase()}*...\nPlease wait ~15-20 seconds.`, { parse_mode: 'Markdown' });
 

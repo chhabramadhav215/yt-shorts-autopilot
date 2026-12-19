@@ -3,12 +3,8 @@ import { generateShortVideo } from './src/pipeline.js';
 import { logger } from './src/utils/logger.js';
 
 async function runTest() {
-  const slotArg = (process.argv[2] || 'slot1').toLowerCase();
-  let slot = 'slot1';
-  if (slotArg.includes('2') || slotArg.includes('devo')) slot = 'slot2';
-  else if (slotArg.includes('4') || slotArg.includes('scrip') || slotArg.includes('epic') || slotArg.includes('gita')) slot = 'slot4';
-  else if (slotArg.includes('3') || slotArg.includes('news')) slot = 'slot3';
-  else if (slotArg.includes('5') || slotArg.includes('cric') || slotArg.includes('ipl')) slot = 'slot5';
+  const slotArg = (process.argv[2] || 'slot4').toLowerCase();
+  const slot = slotArg.includes('2') || slotArg.includes('devo') ? 'slot2' : 'slot4';
 
   const customTopic = process.argv[3] || null;
 

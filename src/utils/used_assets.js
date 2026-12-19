@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { config } from '../config.js';
+import { config, isDryRun } from '../config.js';
 import { logger } from './logger.js';
 
 const USED_ASSETS_FILE = path.join(config.assetsDir, 'used_assets.json');
@@ -36,6 +36,7 @@ function loadState() {
  * Save used assets state
  */
 function saveState(state) {
+  if (isDryRun()) return;
   try {
     const dir = path.dirname(USED_ASSETS_FILE);
     if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });

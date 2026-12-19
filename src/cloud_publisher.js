@@ -1,48 +1,31 @@
 import { generateShortVideo } from './pipeline.js';
 import { uploadShort, isUploadLimitExceeded } from './youtube/uploader.js';
-import { config, isYouTubeUploadEnabled } from './config.js';
+import { config, isDryRun, isYouTubeUploadEnabled } from './config.js';
 import { logger } from './utils/logger.js';
 import { checkYouTubeAuth } from './youtube/client.js';
 import { publishToMetaReels } from './social/meta_publisher.js';
 import { recordPublishedTopic } from './utils/publish_history.js';
 
 /**
- * Resolves target slot from CLI args, environment variables, GitHub Actions schedule cron, or IST time.
- * Channel niche is locked to Mythology / Sanatan Stories (slot2 & slot4) for automatic runs,
- * while preserving explicit manual workflow_dispatch slot overrides.
+ * Resolves target slot strictly to Hindu Mythology (slot4 default at 7:30 PM IST, or slot2 if explicitly chosen).
+ * Non-mythology slots (cricket, news, comedy, baby, construction) are permanently disabled.
  */
 function resolveTargetSlot() {
   const explicitSlot = (process.env.TARGET_SLOT || process.argv[2] || '').trim().toLowerCase();
   if (explicitSlot && explicitSlot !== 'auto') {
-    if (explicitSlot.includes('1')) return 'slot1';
-    if (explicitSlot.includes('2') || explicitSlot.includes('devo') || explicitSlot.includes('sanatan')) return 'slot2';
-    if (explicitSlot.includes('3')) return 'slot3';
-    if (explicitSlot.includes('4') || explicitSlot.includes('scrip') || explicitSlot.includes('myth') || explicitSlot.includes('epic')) return 'slot4';
-    if (explicitSlot.includes('5') || explicitSlot.includes('cric') || explicitSlot.includes('ipl')) return 'slot5';
-    if (explicitSlot.includes('6') || explicitSlot.includes('explain') || explicitSlot.includes('tact') || explicitSlot.includes('auction')) return 'slot6';
+    if (explicitSlot === 'slot2' || explicitSlot.includes('devo') || explicitSlot.includes('sanatan') || explicitSlot.includes('bhakti')) {
+      return 'slot2';
+    }
+    if (explicitSlot === 'slot4' || explicitSlot.includes('scrip') || explicitSlot.includes('myth') || explicitSlot.includes('epic')) {
+      return 'slot4';
+    }
+    throw new Error(
+      `Requested slot "${explicitSlot}" is disabled. Only Hindu mythology ('slot4' / 'slot2') is active.`
+    );
   }
 
-  const cronSchedule = (process.env.SCHEDULE_CRON || '').trim();
-  if (cronSchedule) {
-    // 9:30 AM IST (04:00 UTC) -> slot2 (Devotional / Sanatan Dharma)
-    if (cronSchedule.includes('0 4')) return 'slot2';
-    // 7:30 PM IST (14:00 UTC) -> slot4 (Epic Scriptures: Mahabharata, Ramayana, Bhagavad Gita)
-    if (cronSchedule.includes('0 14')) return 'slot4';
-  }
-
-  // Fallback: Resolve by current Indian Standard Time (UTC + 5:30)
-  // Morning / pre-noon runs -> slot2; afternoon / evening runs -> slot4
-  const now = new Date();
-  const utcHours = now.getUTCHours();
-  const utcMinutes = now.getUTCMinutes();
-  const istMinutesTotal = (utcHours * 60 + utcMinutes) + 330;
-  const istHour = Math.floor((istMinutesTotal % 1440) / 60);
-  const istMin = String(istMinutesTotal % 60).padStart(2, '0');
-
-  logger.info(`Resolving Mythology/Sanatan slot based on current IST time: ${String(istHour).padStart(2, '0')}:${istMin}`);
-
-  if (istHour < 12) return 'slot2'; // Morning / Pre-noon peak (09:30 AM IST) -> Devotional / Sanatan Dharma
-  return 'slot4';                     // Afternoon / Evening peak (07:30 PM IST) -> Epic Scriptures
+  // Daily 7:30 PM IST (0 14 * * * UTC) -> slot4 Hindu Mythology
+  return 'slot4';
 }
 
 async function run() {
@@ -50,17 +33,19 @@ async function run() {
   const customTopic = process.env.CUSTOM_TOPIC || process.argv[3] || null;
   const privacyStatus = process.env.PRIVACY_STATUS || process.env.UPLOAD_PRIVACY || 'public';
   const youtubeEnabled = isYouTubeUploadEnabled();
+  const dryRun = isDryRun();
 
   console.log('\n=============================================================');
-  console.log(` 🚀 GITHUB ACTIONS CLOUD SHORTS PUBLISHER `);
+  console.log(` 🕉️ SANATAN & HINDU MYTHOLOGY REELS PUBLISHER `);
   console.log(` Target Slot:    [${slot.toUpperCase()}]`);
+  console.log(` Dry Run:        [${dryRun ? 'TRUE (No Upload / No Log Writes)' : 'FALSE'}]`);
   console.log(` Privacy Status: [${privacyStatus.toUpperCase()}]`);
   console.log(` YouTube Upload: [${youtubeEnabled ? 'ENABLED' : 'DISABLED (Meta Reels Only)'}]`);
-  if (customTopic) console.log(` Custom Topic:   "${customTopic}"`);
+  if (customTopic) console.log(` Topic Filter:   "${customTopic}"`);
   console.log('=============================================================\n');
 
-  // Verify YouTube Authentication headlessly before starting heavy rendering only when enabled
-  if (youtubeEnabled) {
+  // Verify YouTube Authentication headlessly ONLY when YouTube upload is enabled AND not in DRY_RUN
+  if (youtubeEnabled && !dryRun) {
     logger.info('Verifying YouTube OAuth authentication credentials...');
     const authStatus = await checkYouTubeAuth();
     if (!authStatus.authenticated) {
@@ -68,12 +53,36 @@ async function run() {
     }
     logger.success(`Authenticated Channel: "${authStatus.channelTitle}" (ID: ${authStatus.channelId})`);
   } else {
-    logger.info('YouTube upload disabled (ENABLE_YOUTUBE_UPLOAD !== "true"). Skipping YouTube OAuth credential verification.');
+    logger.info(
+      dryRun
+        ? 'DRY_RUN=true -> skipping YouTube OAuth verification.'
+        : 'YouTube upload disabled (ENABLE_YOUTUBE_UPLOAD !== "true"). Skipping YouTube OAuth verification.'
+    );
   }
 
-  // 1. Run media pipeline: content -> TTS -> subtitles -> video synthesis
+  // 1. Generate script, TTS, safe-zone overlay/subtitles, and 20-30s video
   const startTime = Date.now();
   const generated = await generateShortVideo(slot, customTopic);
+  const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
+
+  if (dryRun) {
+    console.log('\n==================== DRY RUN SUMMARY ====================');
+    console.log(`• Topic ID:        ${generated.topic_id}`);
+    console.log(`• Scripture:       ${generated.source_scripture}`);
+    console.log(`• Video Path:      ${generated.videoPath}`);
+    console.log(`• Duration:        ${generated.duration.toFixed(2)}s`);
+    console.log(`• File Size:       ${(generated.fileSize / (1024 * 1024)).toFixed(2)} MB`);
+    console.log(`• On-Screen Hook:  ${generated.headline}`);
+    console.log(`• Voice Script:    ${generated.voiceScript}`);
+    console.log('\n--- Instagram & Facebook Caption ---');
+    console.log(generated.metaCaption || generated.description);
+    console.log('\n--- YouTube Metadata (when ENABLE_YOUTUBE_UPLOAD=true) ---');
+    console.log(`Title (${(generated.youtubeTitle || '').length} chars): ${generated.youtubeTitle}`);
+    console.log(`Description:\n${generated.youtubeDescription}`);
+    console.log('\n[DRY_RUN=true] Skipped YouTube, Instagram, Facebook, Telegram, and data/posted_log.json writes.');
+    console.log('===========================================================\n');
+    return;
+  }
 
   // 2. Upload to YouTube only when ENABLE_YOUTUBE_UPLOAD === 'true'
   let uploadResult = null;
@@ -88,6 +97,9 @@ async function run() {
         categoryId: generated.categoryId,
         privacyStatus: privacyStatus || config.youtube.privacyStatus,
         slot: generated.slot || slot,
+        topicId: generated.topic_id,
+        youtubeTitle: generated.youtubeTitle,
+        youtubeDescription: generated.youtubeDescription,
       });
     } catch (err) {
       if (isUploadLimitExceeded(err)) {
@@ -119,29 +131,26 @@ async function run() {
     ...generated,
     upload: uploadResult,
   };
-  const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
 
   console.log('\n-------------------------------------------------------------');
   if (result.upload?.success) {
     logger.success(`🎉 Video Published Successfully to YouTube in ${elapsed}s!`);
-    console.log(`• Slot:         ${result.slotName}`);
-    console.log(`• Title:        ${result.title}`);
-    console.log(`• Privacy:      ${result.upload.privacyStatus.toUpperCase()}`);
+    console.log(`• Topic ID:     ${result.topic_id}`);
+    console.log(`• Title:        ${result.youtubeTitle || result.title}`);
     console.log(`• YouTube URL:  ${result.upload.url}`);
   } else if (result.upload?.reason === 'disabled') {
-    logger.info(`🎬 Video Generated in ${elapsed}s! YouTube upload disabled; publishing directly to Instagram and Facebook Reels.`);
-    console.log(`• Slot:         ${result.slotName}`);
-    console.log(`• Title:        ${result.title}`);
+    logger.info(`🎬 Video Generated in ${elapsed}s! YouTube upload disabled; publishing directly to Instagram & Facebook Reels.`);
+    console.log(`• Topic ID:     ${result.topic_id}`);
+    console.log(`• Hook:         ${result.hook}`);
     console.log(`• YouTube:      Skipped (disabled via ENABLE_YOUTUBE_UPLOAD)`);
   } else {
-    logger.warn('⚠️ YouTube daily upload limit reached. Skipping YouTube upload and continuing with Instagram and Facebook Reels.');
-    console.log(`• Slot:         ${result.slotName}`);
-    console.log(`• Title:        ${result.title}`);
-    console.log(`• YouTube:      Skipped (YouTube daily upload limit reached)`);
+    logger.warn(`⚠️ YouTube skipped (${result.upload?.reason || 'unknown'}). Continuing with Instagram and Facebook Reels.`);
+    console.log(`• Topic ID:     ${result.topic_id}`);
+    console.log(`• YouTube:      ${result.upload?.url}`);
   }
   console.log('-------------------------------------------------------------\n');
 
-  // Immediately publish to Instagram Reels & Facebook Reels if Meta credentials configured
+  // 3. Publish to Instagram Reels & Facebook Reels (meta_publisher records each platform into data/posted_log.json immediately)
   let metaResult = null;
   try {
     metaResult = await publishToMetaReels({
@@ -150,12 +159,14 @@ async function run() {
       description: result.description,
       tags: result.tags,
       slot: result.slot || slot,
-      captionHook: result.captionHook || '',
-      commentQuestion: result.commentQuestion || '',
+      topicId: result.topic_id,
+      captionHook: result.captionHook || result.hook || '',
+      moral: result.moral || '',
+      sourceScripture: result.source_scripture || '',
+      ctaWord: result.cta_word || '',
       hashtags: result.hashtags || [],
     });
 
-    // Explicitly print status for each platform so no failures or skips are silent
     if (metaResult.instagram?.permalink) {
       console.log(`• Instagram:    ${metaResult.instagram.permalink}`);
     } else if (metaResult.instagramError) {
@@ -181,7 +192,7 @@ async function run() {
     console.log(`• Facebook:     FAILED -> ${err.message}`);
   }
 
-  // Record published URLs (YouTube and/or Meta Reels) into publish_history.json
+  // Record published URLs into publish_history.json as well
   const youtubeUrl = result.upload?.success ? result.upload.url : '';
   const instagramUrl = metaResult?.instagram?.permalink || '';
   const facebookUrl = metaResult?.facebook?.permalink || '';
@@ -203,15 +214,13 @@ async function run() {
   if (process.env.TELEGRAM_BOT_TOKEN && (process.env.TELEGRAM_ALLOWED_USER_ID || process.env.TELEGRAM_CHAT_ID)) {
     try {
       const chatId = process.env.TELEGRAM_ALLOWED_USER_ID || process.env.TELEGRAM_CHAT_ID;
-      let text = `🎬 *Short Published Across Platforms*\n\n` +
-        `*Slot:* ${result.slotName}\n` +
-        `*Title:* ${result.title}\n`;
+      let text = `🕉️ *Mythology Reel Published*\n\n` +
+        `*Topic:* ${result.hook || result.title}\n` +
+        `*Source:* ${result.source_scripture || 'Sanatan Dharma'}\n`;
       if (result.upload?.success) {
         text += `*YouTube:* ${result.upload.url}\n`;
-      } else if (result.upload?.reason === 'disabled') {
-        text += `*YouTube:* Disabled (Meta Reels mode)\n`;
       } else {
-        text += `*YouTube:* ${result.upload?.url || 'Skipped'}\n`;
+        text += `*YouTube:* Disabled (Meta Reels only)\n`;
       }
       if (metaResult?.instagram?.permalink) {
         text += `*Instagram Reel:* ${metaResult.instagram.permalink}\n`;

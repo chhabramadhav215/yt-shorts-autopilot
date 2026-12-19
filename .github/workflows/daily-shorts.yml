@@ -1,33 +1,33 @@
-name: Daily Automated Sanatan & Mythology Reels Publisher
+name: Daily Hindu Mythology Reels Publisher
 
 on:
-  schedule:
-    # 2 Daily Peak IST Slots (IST = UTC + 5:30):
-    # Slot 2: 09:30 AM IST -> 04:00 AM UTC (Devotional / Sanatan Dharma)
-    - cron: '0 4 * * *'
-    # Slot 4: 07:30 PM IST -> 02:00 PM UTC (Epic Scriptures: Mahabharata, Ramayana, Bhagavad Gita)
-    - cron: '0 14 * * *'
+  # PAUSED UNTIL OWNER REVIEW — To re-enable 1 post/day at 7:30 PM IST (0 14 * * * UTC),
+  # uncomment the 3 lines immediately below (schedule + cron):
+  # schedule:
+  #   # Daily 7:30 PM IST -> 02:00 PM UTC (Hindu Mythology: Ramayana, Mahabharata, Puranas, Bhakti)
+  #   - cron: '0 14 * * *'
 
   workflow_dispatch:
     inputs:
       slot:
-        description: 'Target Slot to publish'
+        description: 'Mythology Slot (slot4 = Epics/All Mythology, slot2 = Devotional/Bhakti)'
         required: true
-        default: 'slot2'
+        default: 'slot4'
         type: choice
         options:
-          - slot2
           - slot4
-          - slot1
-          - slot3
-          - slot5
-          - slot6
+          - slot2
+      dryRun:
+        description: 'Dry Run (generate video & captions without uploading or updating posted_log.json)'
+        required: true
+        default: false
+        type: boolean
       customTopic:
-        description: 'Optional custom topic'
+        description: 'Optional topic filter (keyword from data/topics.json)'
         required: false
         default: ''
       privacy:
-        description: 'Upload privacy status'
+        description: 'YouTube privacy status (only used when ENABLE_YOUTUBE_UPLOAD=true)'
         required: true
         default: 'public'
         type: choice
@@ -35,6 +35,10 @@ on:
           - public
           - unlisted
           - private
+
+concurrency:
+  group: daily-reels-publisher
+  cancel-in-progress: false
 
 jobs:
   publish-short:
@@ -69,12 +73,13 @@ jobs:
           cp -f /usr/bin/ffmpeg node_modules/ffmpeg-static/ffmpeg || true
           chmod +x node_modules/ffmpeg-static/ffmpeg || true
 
-      - name: Run Cloud Shorts Publisher
+      - name: Run Cloud Mythology Reels Publisher
         env:
           FFMPEG_PATH: ${{ env.FFMPEG_PATH }}
           FFPROBE_PATH: ${{ env.FFPROBE_PATH }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ENABLE_YOUTUBE_UPLOAD: ${{ vars.ENABLE_YOUTUBE_UPLOAD || 'false' }}
+          DRY_RUN: ${{ github.event.inputs.dryRun || 'false' }}
           YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
@@ -89,16 +94,20 @@ jobs:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID || secrets.FACEBOOK_PAGE_ID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          TARGET_SLOT: ${{ github.event.inputs.slot }}
+          TARGET_SLOT: ${{ github.event.inputs.slot || 'slot4' }}
           SCHEDULE_CRON: ${{ github.event.schedule }}
           CUSTOM_TOPIC: ${{ github.event.inputs.customTopic }}
           PRIVACY_STATUS: ${{ github.event.inputs.privacy || 'public' }}
         run: node src/cloud_publisher.js
 
-      - name: Commit and Push Publish History
-        if: always()
+      - name: Commit and Push Posted Log & History
+        if: always() && github.event.inputs.dryRun != true
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/publish_history.json assets/used_assets.json assets/history_tracker.json || true
-          git diff --staged --quiet || (git commit -m "chore: update publish history [skip ci]" && git push)
+          git add data/posted_log.json data/publish_history.json assets/used_assets.json assets/history_tracker.json || true
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update posted log and publish history [skip ci]"
+            git pull --rebase origin main || true
+            git push
+          fi

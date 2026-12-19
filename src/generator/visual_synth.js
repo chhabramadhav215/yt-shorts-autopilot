@@ -98,10 +98,12 @@ export async function generateVisualOverlayImage({
     textColor = '#ffd700';
   }
 
-  // For Mythology / Sanatan slots (slot2 & slot4), render a bold high-contrast scroll-stopper headline
-  // inside the Instagram Reels top-center safe zone (x=70..910, y=68..288), leaving right-side icons clear.
+  // For Mythology / Sanatan slots (slot2 & slot4), render the surprising Hinglish hook question
+  // in big, bold high-contrast text inside the Instagram Reels top-center safe zone (x=70..895, y=72..315),
+  // leaving right-side icons (x>910) and center visuals completely clear.
   const isMythologySlot = slotType === 'slot2' || slotType === 'slot4';
   let hookBannerSvg = '';
+  let hookFontSize = 44;
   if (isMythologySlot) {
     const cleanHeadline = (headline || title || '')
       .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
@@ -110,15 +112,21 @@ export async function generateVisualOverlayImage({
       .trim();
 
     if (cleanHeadline) {
-      const wrapped = wrapText(cleanHeadline.toUpperCase(), 21).slice(0, 2);
+      const wrapped = wrapText(cleanHeadline, 25).slice(0, 3);
       if (wrapped.length > 0) {
-        const boxHeight = wrapped.length === 2 ? 132 : 78;
-        const line1 = escapeXml(wrapped[0]);
-        const line2 = wrapped[1] ? escapeXml(wrapped[1]) : '';
+        hookFontSize = wrapped.length === 3 ? 38 : 44;
+        const lineHeight = wrapped.length === 3 ? 48 : 54;
+        const boxHeight = wrapped.length * lineHeight + 30;
+        const firstBaselineY = 136 + 48;
+        const linesSvg = wrapped
+          .map((line, idx) => {
+            const fill = idx === wrapped.length - 1 && wrapped.length > 1 ? textColor : '#ffffff';
+            return `<text x="482" y="${firstBaselineY + idx * lineHeight}" class="hook-line" fill="${fill}" text-anchor="middle">${escapeXml(line)}</text>`;
+          })
+          .join('\n          ');
         hookBannerSvg = `
-          <rect x="75" y="138" width="830" height="${boxHeight}" rx="22" fill="#000000" fill-opacity="0.72" stroke="${borderColor}" stroke-opacity="0.65" stroke-width="2" />
-          <text x="490" y="${wrapped.length === 2 ? 194 : 192}" class="hook-line-1" text-anchor="middle">${line1}</text>
-          ${line2 ? `<text x="490" y="250" class="hook-line-2" fill="${textColor}" text-anchor="middle">${line2}</text>` : ''}
+          <rect x="70" y="136" width="825" height="${boxHeight}" rx="22" fill="#000000" fill-opacity="0.76" stroke="${borderColor}" stroke-opacity="0.75" stroke-width="2.5" />
+          ${linesSvg}
         `;
       }
     }
@@ -131,38 +139,31 @@ export async function generateVisualOverlayImage({
           .pill-text {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             font-weight: 900;
-            font-size: 22px;
+            font-size: 21px;
             letter-spacing: 0.8px;
           }
-          .hook-line-1 {
+          .hook-line {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             font-weight: 900;
-            font-size: 46px;
-            fill: #ffffff;
-            letter-spacing: 0.4px;
-          }
-          .hook-line-2 {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            font-weight: 900;
-            font-size: 46px;
-            letter-spacing: 0.4px;
+            font-size: ${hookFontSize}px;
+            letter-spacing: 0.3px;
           }
         </style>
         <!-- Sleek Top Vignette Gradient for badge & headline readability -->
         <linearGradient id="topVignette" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#000000" stop-opacity="0.82" />
-          <stop offset="65%" stop-color="#000000" stop-opacity="0.32" />
+          <stop offset="0%" stop-color="#000000" stop-opacity="0.84" />
+          <stop offset="68%" stop-color="#000000" stop-opacity="0.34" />
           <stop offset="100%" stop-color="#000000" stop-opacity="0.0" />
         </linearGradient>
       </defs>
 
       <!-- Top Subtle Gradient -->
-      <rect x="0" y="0" width="1080" height="330" fill="url(#topVignette)" />
+      <rect x="0" y="0" width="1080" height="360" fill="url(#topVignette)" />
 
-      <!-- Sleek Top Hook Pill (shifted slightly left-centered inside Instagram safe zone x=140..840) -->
-      <rect x="140" y="72" width="700" height="48" rx="24" fill="#000000" fill-opacity="0.78" stroke="${borderColor}" stroke-width="2" />
-      <circle cx="176" cy="96" r="7" fill="${dotColor}" />
-      <text x="490" y="104" class="pill-text" fill="${textColor}" text-anchor="middle">${badgeText}</text>
+      <!-- Sleek Top Scripture Pill inside Instagram safe zone (x=132..832) -->
+      <rect x="132" y="72" width="700" height="46" rx="23" fill="#000000" fill-opacity="0.80" stroke="${borderColor}" stroke-width="2" />
+      <circle cx="166" cy="95" r="7" fill="${dotColor}" />
+      <text x="482" y="102" class="pill-text" fill="${textColor}" text-anchor="middle">${badgeText}</text>
       ${hookBannerSvg}
     </svg>
   `;
@@ -253,7 +254,7 @@ export async function generateVisualBackground({
   // =================================================================
   const isFastMythologyPacing = slotType === 'slot2' || slotType === 'slot4';
   const targetSceneCount = isFastMythologyPacing
-    ? Math.max(8, Math.min(12, Math.round(roundDur / 3.0)))
+    ? Math.max(7, Math.min(10, Math.round(roundDur / 2.8)))
     : 4;
 
   logger.info(`Fetching multi-clip moving video sequence for [${slotType.toUpperCase()}] (${roundDur}s, ${targetSceneCount} scenes)...`);

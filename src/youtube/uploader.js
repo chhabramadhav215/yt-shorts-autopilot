@@ -1,8 +1,9 @@
 import fs from 'fs';
 import { getYouTubeService } from './client.js';
-import { config } from '../config.js';
+import { config, isDryRun } from '../config.js';
 import { logger } from '../utils/logger.js';
-import { sanitizeCaptionAndAttribution, getSlotTrendingHashtags, formatCaptionWithFollow } from '../utils/text_utils.js';
+import { isPlatformAlreadyPosted, recordPostedLogEntry } from '../utils/posted_log.js';
+import { sanitizeCaptionAndAttribution, getFocusedSlotHashtags } from '../utils/text_utils.js';
 
 /**
  * Checks whether an error is a YouTube uploadLimitExceeded error
@@ -58,10 +59,37 @@ export async function uploadShort({
   title,
   description,
   tags = [],
-  categoryId = '24',
+  categoryId = '22',
   privacyStatus = config.youtube.privacyStatus,
   slot = null,
+  topicId = null,
+  youtubeTitle = null,
+  youtubeDescription = null,
 }) {
+  if (isDryRun()) {
+    logger.info('[YouTube Shorts] DRY_RUN=true -> skipping YouTube upload.');
+    return {
+      success: false,
+      skipped: true,
+      reason: 'DRY_RUN=true',
+      url: 'Skipped (DRY_RUN=true)',
+      title: youtubeTitle || title,
+      privacyStatus,
+    };
+  }
+
+  if (topicId && isPlatformAlreadyPosted(topicId, 'youtube')) {
+    logger.warn(`[YouTube Shorts] Topic "${topicId}" already posted to YouTube in data/posted_log.json. Skipping duplicate upload.`);
+    return {
+      success: false,
+      skipped: true,
+      reason: 'Already recorded in posted_log.json',
+      url: 'Skipped (already posted)',
+      title: youtubeTitle || title,
+      privacyStatus,
+    };
+  }
+
   if (!fs.existsSync(videoPath)) {
     throw new Error(`Video file does not exist: ${videoPath}`);
   }
@@ -71,14 +99,10 @@ export async function uploadShort({
     throw new Error(`Invalid video file size (${fileSize} bytes) at ${videoPath}`);
   }
 
-  // Ensure #Shorts is present in title
-  let finalTitle = title.trim();
-  if (!finalTitle.toLowerCase().includes('#shorts')) {
-    finalTitle = `${finalTitle} #Shorts`;
-  }
-  // YouTube title limit is 100 characters
-  if (finalTitle.length > 100) {
-    finalTitle = finalTitle.substring(0, 92) + '... #Shorts';
+  // Title = Hinglish hook (under 70 characters)
+  let finalTitle = sanitizeCaptionAndAttribution(youtubeTitle || title || '').trim();
+  if (finalTitle.length >= 70) {
+    finalTitle = finalTitle.slice(0, 69).replace(/\s+\S*$/, '').trim();
   }
 
   const youtube = getYouTubeService();
@@ -86,39 +110,86 @@ export async function uploadShort({
   logger.info(`Starting YouTube Short upload: "${finalTitle}" (${(fileSize / (1024 * 1024)).toFixed(2)} MB)`);
   logger.info(`Privacy: ${privacyStatus.toUpperCase()}`);
 
-  // Format clean description ending with "Follow" (removing any generic "Video by ..." or channel credits)
-  const finalDescription = formatCaptionWithFollow({ title: finalTitle, description });
-  const trendingTags = getSlotTrendingHashtags(slot, tags);
+  // Description = one-line moral, scripture source, one-word CTA, and #Shorts
+  let finalDescription = sanitizeCaptionAndAttribution(youtubeDescription || description || '').trim();
+  if (!/#shorts\b/i.test(finalDescription)) {
+    finalDescription = `${finalDescription}\n#Shorts`.trim();
+  }
+  const cleanTags = getFocusedSlotHashtags(slot, tags, `${finalTitle} ${finalDescription}`).map((t) =>
+    t.replace(/^#+/, '').toLowerCase()
+  );
+
+  const insertStatus = {
+    privacyStatus: privacyStatus || 'public',
+    selfDeclaredMadeForKids: false,
+    embeddable: true,
+    publicStatsViewable: false,
+    containsSyntheticMedia: true,
+  };
 
   try {
-    const res = await youtube.videos.insert({
-      part: ['snippet', 'status'],
-      requestBody: {
-        snippet: {
-          title: finalTitle,
-          description: finalDescription,
-          tags: Array.from(new Set(['shorts', 'youtube shorts', ...trendingTags.map((t) => t.toLowerCase())])),
-          categoryId,
-          defaultLanguage: 'en',
-          defaultAudioLanguage: 'en',
+    let res;
+    try {
+      res = await youtube.videos.insert({
+        part: ['snippet', 'status'],
+        requestBody: {
+          snippet: {
+            title: finalTitle,
+            description: finalDescription,
+            tags: Array.from(new Set(['shorts', 'youtube shorts', ...cleanTags])),
+            categoryId,
+            defaultLanguage: 'hi',
+            defaultAudioLanguage: 'hi',
+          },
+          status: insertStatus,
         },
-        status: {
-          privacyStatus: privacyStatus || 'public',
-          selfDeclaredMadeForKids: false,
-          embeddable: true,
-          publicStatsViewable: false,
+        media: {
+          body: fs.createReadStream(videoPath),
         },
-      },
-      media: {
-        body: fs.createReadStream(videoPath),
-      },
-    });
+      });
+      logger.info('[YouTube Shorts] Applied official AI-content disclosure flag (containsSyntheticMedia: true).');
+    } catch (insertErr) {
+      const errMsg = (insertErr?.message || '').toLowerCase();
+      if (errMsg.includes('containssyntheticmedia') || errMsg.includes('synthetic')) {
+        logger.warn('[YouTube Shorts] API rejected containsSyntheticMedia; retrying upload without it (manual YouTube Studio AI disclosure required).');
+        const fallbackStatus = { ...insertStatus };
+        delete fallbackStatus.containsSyntheticMedia;
+        res = await youtube.videos.insert({
+          part: ['snippet', 'status'],
+          requestBody: {
+            snippet: {
+              title: finalTitle,
+              description: finalDescription,
+              tags: Array.from(new Set(['shorts', 'youtube shorts', ...cleanTags])),
+              categoryId,
+              defaultLanguage: 'hi',
+              defaultAudioLanguage: 'hi',
+            },
+            status: fallbackStatus,
+          },
+          media: {
+            body: fs.createReadStream(videoPath),
+          },
+        });
+      } else {
+        throw insertErr;
+      }
+    }
 
     const videoId = res.data.id;
     const shortsUrl = `https://youtube.com/shorts/${videoId}`;
 
     logger.success(`Upload complete! Video ID: ${videoId}`);
     logger.success(`Shorts URL: ${shortsUrl}`);
+
+    if (topicId && videoId) {
+      recordPostedLogEntry({
+        topic_id: topicId,
+        title: finalTitle,
+        platform: 'youtube',
+        post_id: videoId,
+      });
+    }
 
     // Enforce publicStatsViewable: false on post-upload update if needed
     try {

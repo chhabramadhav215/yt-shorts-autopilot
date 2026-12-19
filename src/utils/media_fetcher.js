@@ -350,8 +350,9 @@ export async function fetchMultiClipSequence({
 
     // STRICT DEITY & KATHA VISUAL LOCK FOR SLOTS 2 & 4
     if (slotType === 'slot2' || slotType === 'slot4') {
+      const explicitRealm = deity ? detectDevotionalRealm(String(deity)) : 'universal_sacred';
       const storyContext = `${deity || ''} ${epic || ''} ${title || ''} ${(visualSceneQueries || []).join(' ')}`;
-      const targetRealm = detectDevotionalRealm(storyContext);
+      const targetRealm = explicitRealm !== 'universal_sacred' ? explicitRealm : detectDevotionalRealm(storyContext);
       logger.info(`[Multi-Clip] Enforcing strict spiritual visual lock: target realm [${targetRealm.toUpperCase()}] for [${slotType}]`);
 
       const primaryMatches = [];

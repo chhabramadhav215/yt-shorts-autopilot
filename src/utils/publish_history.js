@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import { logger } from './logger.js';
+import { isDryRun } from '../config.js';
 
 const ROOT_DIR = process.cwd();
 const HISTORY_FILE = path.join(ROOT_DIR, 'data', 'publish_history.json');
@@ -68,6 +69,9 @@ export function loadPublishHistory() {
  * Saves publication history to data/publish_history.json after purging expired entries (>60 days)
  */
 export function savePublishHistory(data) {
+  if (isDryRun()) {
+    return data;
+  }
   try {
     const cutoff = Date.now() - RETENTION_MS;
     const cleaned = {

@@ -20,6 +20,14 @@ const tokenPath = process.env.YOUTUBE_TOKEN_PATH
   : path.join(ROOT_DIR, 'token.json');
 
 /**
+ * Checks whether DRY_RUN mode is enabled via DRY_RUN=true env var
+ * @returns {boolean}
+ */
+export function isDryRun() {
+  return String(process.env.DRY_RUN || '').trim().toLowerCase() === 'true';
+}
+
+/**
  * Checks whether YouTube upload is enabled via ENABLE_YOUTUBE_UPLOAD env var (default: false)
  * @returns {boolean}
  */
@@ -51,18 +59,15 @@ export const config = {
   },
 
   cron: {
-    slot1: process.env.SLOT1_CRON || '0 9 * * *',   // 9:00 AM Morning (manual override only)
-    slot2: process.env.SLOT2_CRON || '30 9 * * *',  // 9:30 AM IST Peak (Devotional / Sanatan Dharma)
-    slot4: process.env.SLOT4_CRON || '30 19 * * *', // 7:30 PM IST Peak (Epic Scriptures: Mahabharata, Ramayana, Gita)
-    slot3: process.env.SLOT3_CRON || '30 19 * * *', // Manual override only
-    slot5: process.env.SLOT5_CRON || '0 21 * * *',  // Manual override only
-    slot6: process.env.SLOT6_CRON || '30 22 * * *', // Manual override only
+    slot2: process.env.SLOT2_CRON || '30 19 * * *', // Legacy slot2 alias (when manually triggered)
+    slot4: process.env.SLOT4_CRON || '30 19 * * *', // 7:30 PM IST (0 14 * * * UTC) - 1 Reel/day Hindu Mythology
     timezone: process.env.TIMEZONE || 'Asia/Kolkata',
   },
 
   nicheLock: {
-    enabled: process.env.NICHE_LOCK !== 'false',
+    enabled: true,
     allowedSlots: ['slot2', 'slot4'],
+    defaultSlot: 'slot4',
   },
 
   voices: {

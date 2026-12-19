@@ -3,7 +3,8 @@ import path from 'path';
 import { execFile } from 'child_process';
 import ffmpegStatic from 'ffmpeg-static';
 import { logger } from '../utils/logger.js';
-import { config } from '../config.js';
+import { config, isDryRun } from '../config.js';
+import { isPlatformAlreadyPosted, recordPostedLogEntry } from '../utils/posted_log.js';
 import { sanitizeCaptionAndAttribution, getSlotTrendingHashtags, formatHighDiscoveryCaption } from '../utils/text_utils.js';
 
 const META_GRAPH_VERSION = 'v20.0';
@@ -362,6 +363,7 @@ async function uploadInstagramReel({ igAccountId, accessToken, videoPath, captio
     const maxContainerAttempts = 3;
 
     for (let containerAttempt = 1; containerAttempt <= maxContainerAttempts; containerAttempt++) {
+      let igPublished = false;
       try {
         if (containerAttempt > 1) {
           logger.warn(
@@ -378,22 +380,36 @@ async function uploadInstagramReel({ igAccountId, accessToken, videoPath, captio
           `[Instagram Reels] Initializing upload container (attempt ${containerAttempt}/${maxContainerAttempts}) for ${path.basename(igVideoPath)} (${(fileSize / 1024 / 1024).toFixed(2)} MB)...`
         );
 
-        // Step 1: Initialize container via /media (with media_type=REELS, upload_type=resumable)
+        // Step 1: Initialize container via /media (with media_type=REELS, upload_type=resumable, and is_ai_generated=true)
         const initEndpoint = `${GRAPH_API_BASE}/${igAccountId}/media`;
-        const initBody = new URLSearchParams({
+        const initParams = {
           media_type: 'REELS',
           upload_type: 'resumable',
           caption,
           share_to_feed: 'true',
+          is_ai_generated: 'true',
           access_token: accessToken,
-        });
+        };
 
-        const initRes = await fetch(initEndpoint, {
+        let initRes = await fetch(initEndpoint, {
           method: 'POST',
-          body: initBody,
+          body: new URLSearchParams(initParams),
         });
+        let initData = await initRes.json();
 
-        const initData = await initRes.json();
+        // Fallback safely if Graph API endpoint/version rejects is_ai_generated
+        if (!initRes.ok && (initData?.error?.code === 100 || JSON.stringify(initData).toLowerCase().includes('is_ai_generated'))) {
+          logger.warn('[Instagram Reels] Graph API rejected is_ai_generated parameter; retrying container creation without it (manual "AI info" label in Instagram app required).');
+          delete initParams.is_ai_generated;
+          initRes = await fetch(initEndpoint, {
+            method: 'POST',
+            body: new URLSearchParams(initParams),
+          });
+          initData = await initRes.json();
+        } else if (initRes.ok) {
+          logger.info('[Instagram Reels] Applied official AI-content disclosure flag (is_ai_generated: true).');
+        }
+
         if (!initRes.ok || !initData.id || !initData.uri) {
           const formattedErr = formatMetaErrorPayload(initData, initRes.status);
           logger.error(`[Instagram Reels] Container initialization failed: ${formattedErr}`);
@@ -497,6 +513,7 @@ async function uploadInstagramReel({ igAccountId, accessToken, videoPath, captio
         }
 
         const mediaId = pubData.id;
+        igPublished = true;
         logger.success(`[Instagram Reels] Published successfully! Media ID: ${mediaId}`);
 
         // Best-effort attempt to disable public like & view counts on the published Reel
@@ -516,7 +533,8 @@ async function uploadInstagramReel({ igAccountId, accessToken, videoPath, captio
 
         return { id: mediaId, permalink };
       } catch (err) {
-        if (containerAttempt < maxContainerAttempts && isRetryableMetaError(err.message)) {
+        // NEVER retry container creation if media_publish already succeeded
+        if (!igPublished && containerAttempt < maxContainerAttempts && isRetryableMetaError(err.message)) {
           const backoffMs = containerAttempt === 1 ? 3000 : 6000;
           logger.warn(
             `[Instagram Reels] Transient error during container attempt ${containerAttempt}: ${err.message}. Recreating container in ${backoffMs / 1000}s...`
@@ -640,6 +658,7 @@ async function uploadFacebookVideoFallback({ fbPageId, accessToken, videoPath, t
   logger.info(
     `[Facebook Video Fallback] Attempting direct Page video upload on Page ${pageName ? `"${pageName}" (ID: ${fbPageId})` : fbPageId}...`
   );
+  logger.info('[Facebook Video Fallback] Note: /{page-id}/videos endpoint does not support programmatic AI disclosure; manual AI disclosure via Meta Business Suite is required.');
 
   const endpoint = `https://graph-video.facebook.com/${META_GRAPH_VERSION}/${fbPageId}/videos`;
   const videoBuffer = fs.readFileSync(videoPath);
@@ -740,23 +759,36 @@ async function uploadFacebookReel({ fbPageId, accessToken, videoPath, title, cap
     return await uploadFacebookVideoFallback({ fbPageId, accessToken, videoPath, title, caption, pageName });
   }
 
-  // Step 3: Finish and publish Reel
+  // Step 3: Finish and publish Reel (with official AI disclosure flag is_ai_generated=true, falling back safely if unsupported)
   logger.info(`[Facebook Reels] Publishing Reel ${videoId}...`);
-  const finishBody = new URLSearchParams({
+  const finishParams = {
     upload_phase: 'finish',
     video_id: videoId,
     video_state: 'PUBLISHED',
     description: caption,
     title: (title || '').slice(0, 100),
+    is_ai_generated: 'true',
     access_token: accessToken,
-  });
+  };
 
-  const finishRes = await fetch(startEndpoint, {
+  let finishRes = await fetch(startEndpoint, {
     method: 'POST',
-    body: finishBody,
+    body: new URLSearchParams(finishParams),
   });
+  let finishData = await finishRes.json();
 
-  const finishData = await finishRes.json();
+  if (!finishRes.ok && (finishData?.error?.code === 100 || JSON.stringify(finishData).toLowerCase().includes('is_ai_generated'))) {
+    logger.warn('[Facebook Reels] Graph API rejected is_ai_generated on video_reels; retrying finish publish without it (manual AI disclosure via Meta Business Suite recommended).');
+    delete finishParams.is_ai_generated;
+    finishRes = await fetch(startEndpoint, {
+      method: 'POST',
+      body: new URLSearchParams(finishParams),
+    });
+    finishData = await finishRes.json();
+  } else if (finishRes.ok && finishData.success !== false) {
+    logger.info('[Facebook Reels] Applied official AI-content disclosure flag (is_ai_generated: true).');
+  }
+
   if (!finishRes.ok || finishData.success === false) {
     const formattedErr = formatMetaErrorPayload(finishData, finishRes.status);
     logger.warn(`[Facebook Reels] Finish publish failed: ${formattedErr}. Attempting fallback...`);
@@ -891,10 +923,19 @@ export async function publishToMetaReels({
   tags = [],
   customCaption = null,
   slot = null,
+  topicId = null,
   captionHook = '',
+  moral = '',
+  sourceScripture = '',
+  ctaWord = '',
   commentQuestion = '',
   hashtags = [],
 }) {
+  if (isDryRun()) {
+    logger.info('[Meta Reels] DRY_RUN=true -> skipping Instagram & Facebook Reels uploads.');
+    return { published: false, skipped: true, reason: 'DRY_RUN=true' };
+  }
+
   const accessToken =
     process.env.META_ACCESS_TOKEN ||
     process.env.PAGE_ACCESS_TOKEN ||
@@ -934,7 +975,7 @@ export async function publishToMetaReels({
     };
   }
 
-  // Format clean high-discovery 3-part caption (Hook -> Comment-trigger + Follow CTA -> 4-5 focused hashtags)
+  // Format clean 4-line mythology / high-discovery caption (strips Video by & banned IG hashtags)
   const caption = formatHighDiscoveryCaption({
     title,
     description,
@@ -942,14 +983,25 @@ export async function publishToMetaReels({
     slot,
     tags,
     captionHook,
+    moral,
+    sourceScripture,
+    ctaWord,
     commentQuestion,
     hashtags,
   });
 
-  const results = { published: true };
+  const results = { published: true, caption };
 
-  // 1. Publish to Instagram Reels (if configured)
-  if (igAccountId) {
+  // 1. Publish to Instagram Reels (if configured and not already posted for this topic_id)
+  if (!igAccountId) {
+    logger.info('[Instagram Reels] INSTAGRAM_ACCOUNT_ID / IG_USER_ID is not configured. Skipping Instagram Reels.');
+    results.instagramSkipped = true;
+    results.instagramSkipReason = 'INSTAGRAM_ACCOUNT_ID / IG_USER_ID not configured';
+  } else if (topicId && isPlatformAlreadyPosted(topicId, 'instagram')) {
+    logger.warn(`[Instagram Reels] Topic "${topicId}" already posted to Instagram in data/posted_log.json. Skipping duplicate upload.`);
+    results.instagramSkipped = true;
+    results.instagramSkipReason = 'Already recorded in posted_log.json';
+  } else {
     try {
       logger.info(`=== Starting Meta Instagram Reels Publishing ===`);
       const igResult = await uploadInstagramReel({
@@ -960,17 +1012,21 @@ export async function publishToMetaReels({
       });
       results.instagram = igResult;
       logger.success(`🎉 Instagram Reel live: ${igResult.permalink}`);
+      if (topicId && igResult?.id) {
+        recordPostedLogEntry({
+          topic_id: topicId,
+          title: captionHook || title,
+          platform: 'instagram',
+          post_id: igResult.id,
+        });
+      }
     } catch (err) {
       logger.error(`Instagram Reels publishing failed: ${err.message}`);
       results.instagramError = err.message;
     }
-  } else {
-    logger.info('[Instagram Reels] INSTAGRAM_ACCOUNT_ID / IG_USER_ID is not configured. Skipping Instagram Reels.');
-    results.instagramSkipped = true;
-    results.instagramSkipReason = 'INSTAGRAM_ACCOUNT_ID / IG_USER_ID not configured';
   }
 
-  // 2. Publish / Cross-post to Facebook Page Reels (if configured and enabled)
+  // 2. Publish / Cross-post to Facebook Page Reels (if configured, enabled, and not already posted)
   if (!fbPageId) {
     logger.info('[Facebook Reels] FACEBOOK_PAGE_ID / FB_PAGE_ID is not configured. Skipping Facebook Reels.');
     results.facebookSkipped = true;
@@ -979,6 +1035,10 @@ export async function publishToMetaReels({
     logger.info('[Facebook Reels] ENABLE_FACEBOOK_REELS is set to false. Skipping Facebook Reels.');
     results.facebookSkipped = true;
     results.facebookSkipReason = 'ENABLE_FACEBOOK_REELS is set to false';
+  } else if (topicId && isPlatformAlreadyPosted(topicId, 'facebook')) {
+    logger.warn(`[Facebook Reels] Topic "${topicId}" already posted to Facebook in data/posted_log.json. Skipping duplicate upload.`);
+    results.facebookSkipped = true;
+    results.facebookSkipReason = 'Already recorded in posted_log.json';
   } else {
     logger.info(`=== Starting Meta Facebook Page Reels Publishing ===`);
     try {
@@ -993,7 +1053,7 @@ export async function publishToMetaReels({
         fbPageId,
         accessToken: tokenToUse,
         videoPath,
-        title,
+        title: captionHook || title,
         caption,
         pageName,
       });
@@ -1001,6 +1061,14 @@ export async function publishToMetaReels({
       if (fbResult) {
         results.facebook = fbResult;
         logger.success(`🎉 Facebook Reel live: ${fbResult.permalink}`);
+        if (topicId && fbResult?.id) {
+          recordPostedLogEntry({
+            topic_id: topicId,
+            title: captionHook || title,
+            platform: 'facebook',
+            post_id: fbResult.id,
+          });
+        }
       }
     } catch (err) {
       logger.error(`Facebook Reels publishing failed: ${err.message}`);

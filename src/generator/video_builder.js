@@ -92,7 +92,7 @@ function runFFmpeg(args) {
  * @param {string} options.visualVideoPath - 1080x1920 visual track
  * @param {string} options.voiceoverPath - TTS MP3 audio (Hindi commentary)
  * @param {string} [options.backgroundMusicPath] - Background music fallback MP3
- * @param {string} [options.clipAudioPath] - Original serial video clip containing authentic audio
+ * @param {string} [options.clipAudioPath] - Optional secondary clip audio track
  * @param {string} [options.subtitlesPath] - ASS subtitle file
  * @param {string} options.outputPath - Destination MP4
  * @param {boolean} [options.isDualAudio] - Whether to use dual-audio ducking logic

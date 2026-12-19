@@ -1,14 +1,10 @@
 import fs from 'fs';
 import path from 'path';
-import { config, isYouTubeUploadEnabled } from './config.js';
+import { config, isDryRun, isYouTubeUploadEnabled } from './config.js';
 import { logger } from './utils/logger.js';
 import { ensureAudioBeds } from './utils/audio_beds.js';
-import { generateSlot1Content } from './content/slot1_entertainment.js';
 import { generateSlot2Content } from './content/slot2_devotional.js';
-import { generateSlot3Content } from './content/slot3_news.js';
 import { generateSlot4Content } from './content/slot4_scriptures.js';
-import { generateSlot5Content } from './content/slot5_cricket.js';
-import { generateSlot6Content } from './content/slot6_explainer.js';
 import { generateVoiceover, generateDialogueVoiceover } from './generator/tts.js';
 import { generateAssSubtitles } from './generator/subtitles.js';
 import { generateVisualBackground } from './generator/visual_synth.js';
@@ -18,29 +14,31 @@ import { publishToMetaReels } from './social/meta_publisher.js';
 import { recordPublishedTopic, recordUsedClip } from './utils/publish_history.js';
 
 /**
- * Resolves automatic Mythology/Sanatan slot based on IST time (morning/pre-noon -> slot2, afternoon/evening -> slot4).
- * Keeps explicit manual slot overrides intact when specified.
- * @param {string} [slot='auto']
- * @param {Date} [now=new Date()]
- * @returns {string}
+ * Resolves slot locked strictly to Hindu Mythology (Ramayana, Mahabharata, Puranas, Bhakti tales).
+ * Non-mythology slots (cricket, news, comedy, baby, construction) are permanently disabled.
+ * @param {string} [slot='slot4']
+ * @returns {'slot2'|'slot4'}
  */
-export function resolvePipelineSlot(slot = 'auto', now = new Date()) {
-  const normalized = String(slot || 'auto').trim().toLowerCase();
-  if (normalized && normalized !== 'auto') {
-    return normalized;
+export function resolvePipelineSlot(slot = 'slot4') {
+  const normalized = String(slot || 'slot4').trim().toLowerCase();
+  if (!normalized || normalized === 'auto' || normalized === 'slot4' || normalized.includes('scrip') || normalized.includes('myth') || normalized.includes('epic')) {
+    return 'slot4';
   }
-  const istMinutesTotal = now.getUTCHours() * 60 + now.getUTCMinutes() + 330;
-  const istHour = Math.floor((istMinutesTotal % 1440) / 60);
-  return istHour < 12 ? 'slot2' : 'slot4';
+  if (normalized === 'slot2' || normalized.includes('devo') || normalized.includes('sanatan') || normalized.includes('bhakti')) {
+    return 'slot2';
+  }
+  throw new Error(
+    `Slot "${slot}" is disabled. Only Hindu mythology slots ('slot4' / 'slot2') are enabled.`
+  );
 }
 
 /**
- * Generates the complete 1080x1920 Short video without uploading
- * @param {string} slot - 'slot1' | 'slot2' | 'slot3' | 'slot4' | 'slot5' | 'slot6' | 'auto'
- * @param {string} [customTopic] - Optional user override
+ * Generates the complete 1080x1920 Hindu Mythology Reel video without uploading.
+ * @param {string} slot - 'slot4' | 'slot2' | 'auto'
+ * @param {string} [customTopic] - Optional topic filter
  * @returns {Promise<Object>} Generated video details and metadata
  */
-export async function generateShortVideo(slot, customTopic = null) {
+export async function generateShortVideo(slot = 'slot4', customTopic = null) {
   slot = resolvePipelineSlot(slot);
   // Ensure background audio beds exist
   await ensureAudioBeds();
@@ -51,23 +49,10 @@ export async function generateShortVideo(slot, customTopic = null) {
 
   logger.info(`=== Starting Media Pipeline for [${slot.toUpperCase()}] ===`);
 
-  // 1. Generate Slot Content
-  let content;
-  if (slot === 'slot1') {
-    content = await generateSlot1Content(customTopic);
-  } else if (slot === 'slot2') {
-    content = await generateSlot2Content(customTopic);
-  } else if (slot === 'slot3') {
-    content = await generateSlot3Content(customTopic);
-  } else if (slot === 'slot4') {
-    content = await generateSlot4Content(customTopic);
-  } else if (slot === 'slot5') {
-    content = await generateSlot5Content(customTopic);
-  } else if (slot === 'slot6') {
-    content = await generateSlot6Content(customTopic);
-  } else {
-    throw new Error(`Unknown slot identifier: ${slot}. Use 'slot1', 'slot2', 'slot3', 'slot4', 'slot5', or 'slot6'.`);
-  }
+  // 1. Generate Slot Content (Hindu Mythology only)
+  const content = slot === 'slot2'
+    ? await generateSlot2Content(customTopic)
+    : await generateSlot4Content(customTopic);
 
   logger.slot(slot, `Title: "${content.title}"`);
 
@@ -155,48 +140,65 @@ export async function generateShortVideo(slot, customTopic = null) {
     introDuration,
   });
 
-  // Record published topic and primary video clip into publish_history.json
-  try {
-    recordPublishedTopic({
-      slot,
-      title: content.title,
-      headline: content.headline || content.title,
-    });
-    if (content.clipPath) {
-      recordUsedClip(path.basename(content.clipPath), slot);
+  // Record published topic and primary video clip into publish_history.json (skipped when DRY_RUN=true)
+  if (!isDryRun()) {
+    try {
+      recordPublishedTopic({
+        slot,
+        title: content.title,
+        headline: content.headline || content.title,
+      });
+      if (content.clipPath) {
+        recordUsedClip(path.basename(content.clipPath), slot);
+      }
+    } catch (err) {
+      logger.warn(`Failed to record publish history: ${err.message}`);
     }
-  } catch (err) {
-    logger.warn(`Failed to record publish history: ${err.message}`);
   }
 
   return {
     slot,
     slotName: content.slotName,
+    topic_id: content.topic_id || null,
     title: content.title,
+    hook: content.hook || content.headline || content.title,
     headline: content.headline || content.title,
+    moral: content.moral || '',
+    source_scripture: content.source_scripture || '',
+    cta_word: content.cta_word || '',
     description: content.description,
-    captionHook: content.captionHook || '',
-    commentQuestion: content.commentQuestion || '',
+    metaCaption: content.metaCaption || content.description,
+    youtubeTitle: content.youtubeTitle || content.hook || content.title,
+    youtubeDescription: content.youtubeDescription || content.description,
+    captionHook: content.captionHook || content.hook || '',
     hashtags: content.hashtags || [],
     tags: content.tags,
+    voiceScript: content.voiceScript || '',
     categoryId: content.categoryId,
     videoPath: finalVideoPath,
     coverPath: buildResult.coverPath,
-    duration: audioDuration,
+    duration: buildResult.duration || audioDuration,
+    fileSize: buildResult.fileSize || (fs.existsSync(finalVideoPath) ? fs.statSync(finalVideoPath).size : 0),
     slotDir,
   };
 }
 
 /**
- * Generates and publishes a Short across configured platforms.
- * YouTube upload is controlled by ENABLE_YOUTUBE_UPLOAD (default: false).
- * Proceeds directly to Meta Reels (Instagram & Facebook) when YouTube upload is disabled.
- * @param {string} slot - 'slot1' | 'slot2' | 'slot3' | 'slot4' | 'slot5' | 'slot6'
- * @param {string} [customTopic] - Optional topic
- * @param {string} [privacyStatus] - Optional privacy override
+ * Generates and publishes a Reel across configured platforms.
+ * Respects DRY_RUN=true and ENABLE_YOUTUBE_UPLOAD (default: false).
  */
-export async function publishShort(slot, customTopic = null, privacyStatus = null) {
+export async function publishShort(slot = 'slot4', customTopic = null, privacyStatus = null) {
   const generated = await generateShortVideo(slot, customTopic);
+  if (isDryRun()) {
+    logger.info('[Pipeline] DRY_RUN=true -> skipping all uploads and posted_log.json updates.');
+    return {
+      ...generated,
+      dryRun: true,
+      upload: { success: false, skipped: true, reason: 'DRY_RUN=true' },
+      meta: { published: false, skipped: true, reason: 'DRY_RUN=true' },
+    };
+  }
+
   const youtubeEnabled = isYouTubeUploadEnabled();
 
   let uploadResult = null;
@@ -211,6 +213,9 @@ export async function publishShort(slot, customTopic = null, privacyStatus = nul
         categoryId: generated.categoryId,
         privacyStatus: privacyStatus || config.youtube.privacyStatus,
         slot: generated.slot || slot,
+        topicId: generated.topic_id,
+        youtubeTitle: generated.youtubeTitle,
+        youtubeDescription: generated.youtubeDescription,
       });
     } catch (err) {
       if (isUploadLimitExceeded(err)) {
@@ -247,8 +252,11 @@ export async function publishShort(slot, customTopic = null, privacyStatus = nul
       description: generated.description,
       tags: generated.tags,
       slot: generated.slot || slot,
+      topicId: generated.topic_id,
       captionHook: generated.captionHook || '',
-      commentQuestion: generated.commentQuestion || '',
+      moral: generated.moral || '',
+      sourceScripture: generated.source_scripture || '',
+      ctaWord: generated.cta_word || '',
       hashtags: generated.hashtags || [],
     });
   } catch (metaErr) {
@@ -263,7 +271,7 @@ export async function publishShort(slot, customTopic = null, privacyStatus = nul
   if (youtubeUrl || instagramUrl || facebookUrl) {
     try {
       recordPublishedTopic({
-        slot,
+        slot: generated.slot || slot,
         title: generated.title,
         headline: generated.headline || generated.title,
         url: youtubeUrl || instagramUrl || facebookUrl,
