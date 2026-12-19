@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-19T09:53:42.407Z",
+  "lastUpdated": "2026-12-19T11:23:28.820Z",
   "publishedTopics": [
     {
       "hash": "db622f8691f867816be2fce231dce821",
@@ -1470,6 +1470,16 @@
       "publishedAt": "2026-12-19T09:53:42.407Z",
       "instagramUrl": "https://www.instagram.com/reel/DhIDOdTiwO6/",
       "facebookUrl": "https://www.facebook.com/watch/?v=2669906523437866"
+    },
+    {
+      "hash": "201346a9ce69186213f99a19b9346abe",
+      "slot": "slot4",
+      "title": "Jatayu's Last Stand for Mata Sita",
+      "headline": "Budhe Jatayu ne akela Ravana ka rath kyun roka?",
+      "url": "https://www.instagram.com/reel/DhINgyEJX7v/",
+      "publishedAt": "2026-12-19T11:23:28.820Z",
+      "instagramUrl": "https://www.instagram.com/reel/DhINgyEJX7v/",
+      "facebookUrl": "https://www.facebook.com/watch/?v=5547623798797329"
     }
   ],
   "usedVideoClips": [
@@ -4146,6 +4156,36 @@
       "slot": "slot2",
       "type": "video",
       "usedAt": "2026-12-19T09:51:57.743Z"
+    },
+    {
+      "id": "ramayana_rama.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-19T11:21:49.743Z"
+    },
+    {
+      "id": "ramayana_lanka_vijay.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-19T11:21:49.942Z"
+    },
+    {
+      "id": "ganga_haridwar_aarti.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-19T11:21:50.149Z"
+    },
+    {
+      "id": "ram_mandir_divine_jyoti.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-19T11:21:50.353Z"
+    },
+    {
+      "id": "temple_sacred_aarti.mp4",
+      "slot": "slot4",
+      "type": "video",
+      "usedAt": "2026-12-19T11:21:50.561Z"
     }
   ],
   "usedScriptures": [],
